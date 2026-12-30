@@ -1,5 +1,11 @@
-const STARTUP_ERROR: &str =
-    "RustyLeet app is not wired yet: the GPUI shell has not been built. \
+#[allow(dead_code)]
+mod keymap;
+#[allow(dead_code)]
+mod state;
+#[allow(dead_code)]
+mod theme;
+
+const STARTUP_ERROR: &str = "RustyLeet app is not wired yet: the GPUI shell has not been built. \
      Run `cargo check --workspace` to verify crates; the app binary arrives in a later task.";
 
 fn main() {
