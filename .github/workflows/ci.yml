@@ -46,6 +46,12 @@ jobs:
             exit 1
           fi
           sudo apt-get install -y --no-install-recommends "libclang-rt-${clang_major}-dev"
+          if ! command -v clang >/dev/null 2>&1 || ! command -v clang++ >/dev/null 2>&1; then
+            echo "::error::clang and clang++ are required for compiler parity"
+            exit 1
+          fi
+          clang --version
+          clang++ --version
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -227,24 +233,41 @@ jobs:
 
       - name: Ensure WiX Toolset
         run: |
+          $wixBin = $null
           if (Get-Command candle.exe -ErrorAction SilentlyContinue) {
             Write-Host "WiX Toolset is on PATH"
-            exit 0
-          }
-          if ($env:WIX -and (Test-Path (Join-Path $env:WIX 'bin\candle.exe'))) {
+          } elseif ($env:WIX -and (Test-Path (Join-Path $env:WIX 'bin\candle.exe'))) {
+            $wixBin = Join-Path $env:WIX 'bin'
             Write-Host "WiX Toolset found via WIX environment variable"
-            exit 0
+          } else {
+            choco install wixtoolset -y --no-progress
+            $wixBin = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset*" -Directory -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1 |
+              ForEach-Object { Join-Path $_.FullName 'bin' }
+            if (-not $wixBin -or -not (Test-Path (Join-Path $wixBin 'candle.exe'))) {
+              throw "WiX Toolset candle.exe not found after installation"
+            }
           }
-          choco install wixtoolset -y --no-progress
-          $wixBin = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset*" -Directory -ErrorAction SilentlyContinue |
-            Sort-Object FullName -Descending |
-            Select-Object -First 1 |
-            ForEach-Object { Join-Path $_.FullName 'bin' }
-          if (-not $wixBin -or -not (Test-Path (Join-Path $wixBin 'candle.exe'))) {
-            throw "WiX Toolset candle.exe not found after installation"
+          if ($wixBin) {
+            $normalizedWixBin = $wixBin.TrimEnd('\')
+            $pathEntries = @($env:Path -split ';' |
+              ForEach-Object { $_.Trim().TrimEnd('\') } |
+              Where-Object { $_ })
+            if ($pathEntries -notcontains $normalizedWixBin) {
+              $env:Path = "$normalizedWixBin;$env:Path"
+            }
+            $githubPathEntries = @()
+            if ($env:GITHUB_PATH -and (Test-Path $env:GITHUB_PATH)) {
+              $githubPathEntries = @(Get-Content -Path $env:GITHUB_PATH -ErrorAction SilentlyContinue |
+                ForEach-Object { $_.Trim().TrimEnd('\') } |
+                Where-Object { $_ })
+            }
+            if ($env:GITHUB_PATH -and ($githubPathEntries -notcontains $normalizedWixBin)) {
+              $normalizedWixBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            }
+            Write-Host "Using WiX Toolset bin: $normalizedWixBin"
           }
-          $wixBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-          $env:Path = "$wixBin;$env:Path"
 
       - name: Build release app
         run: cargo build --release -p dsa-app

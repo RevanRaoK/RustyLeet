@@ -44,8 +44,8 @@ cleanup() {
 trap cleanup EXIT
 
 # Icon generation is best-effort: skip cleanly when the conversion tools are absent
-# (e.g. stock GitHub macOS runners without rsvg-convert). Never point cargo-bundle
-# at the source SVG; omit CFBundleIconFile instead of shipping an invalid icon.
+# (e.g. stock GitHub macOS runners without rsvg-convert). Omit CFBundleIconFile
+# instead of shipping an invalid icon.
 ICON_FILE=""
 if command -v rsvg-convert >/dev/null 2>&1 \
   && command -v sips >/dev/null 2>&1 \

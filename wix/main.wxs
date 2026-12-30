@@ -36,7 +36,7 @@
         <Directory Id='TARGETDIR' Name='SourceDir'>
             <Directory Id='$(var.PlatformProgramFilesFolder)' Name='PFiles'>
                 <Directory Id='APPLICATIONFOLDER' Name='RustyLeet'>
-                    <Component Id='MainExecutable' Guid='*'>
+                    <Component Id='MainExecutable' Guid='8CE29566-2227-470E-B2B4-0BC7F65B008E'>
                         <File
                             Id='RustyLeetExe'
                             Name='RustyLeet.exe'
