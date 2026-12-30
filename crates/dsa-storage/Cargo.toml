@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
-dsa-core.workspace = true
 rusqlite.workspace = true
 dirs.workspace = true
 anyhow.workspace = true
