@@ -1,0 +1,2901 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 36,
+        "java": 36,
+        "py": 4
+      },
+      "markers": {
+        "l": 0,
+        "r": 7
+      },
+      "narration": "Start merge sort on the full array.",
+      "step_index": 0,
+      "variables": {
+        "n": 7
+      }
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Split [0, 7) at m=3; sort each half before merging.",
+      "step_index": 1,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      }
+    },
+    {
+      "active": [
+        0,
+        1,
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Split [0, 3) at m=1; sort each half before merging.",
+      "step_index": 2,
+      "variables": {
+        "depth": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 0,
+        "r": 1
+      },
+      "narration": "Base case: interval [0, 1) holds one value, so it is already sorted.",
+      "step_index": 3,
+      "variables": {
+        "depth": 2,
+        "l": 0,
+        "r": 1
+      }
+    },
+    {
+      "active": [
+        1,
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 1,
+        "m": 2,
+        "r": 3
+      },
+      "narration": "Split [1, 3) at m=2; sort each half before merging.",
+      "step_index": 4,
+      "variables": {
+        "depth": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 1,
+        "r": 2
+      },
+      "narration": "Base case: interval [1, 2) holds one value, so it is already sorted.",
+      "step_index": 5,
+      "variables": {
+        "depth": 3,
+        "l": 1,
+        "r": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 2,
+        "r": 3
+      },
+      "narration": "Base case: interval [2, 3) holds one value, so it is already sorted.",
+      "step_index": 6,
+      "variables": {
+        "depth": 3,
+        "l": 2,
+        "r": 3
+      }
+    },
+    {
+      "active": [
+        1,
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        2
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 1,
+        "j": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3
+      },
+      "narration": "Compare left 27 at index 1 with right 43 at index 2.",
+      "step_index": 7,
+      "variables": {
+        "depth": 2,
+        "i": 1,
+        "j": 2,
+        "l": 1,
+        "left": 27,
+        "m": 2,
+        "r": 3,
+        "right": 43
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 1,
+        "j": 2,
+        "k": 1,
+        "l": 1,
+        "m": 2,
+        "r": 3
+      },
+      "narration": "Left value 27 is no larger, so copy it into merged slot 1.",
+      "step_index": 8,
+      "variables": {
+        "depth": 2,
+        "i": 1,
+        "j": 2,
+        "k": 1,
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 2,
+        "k": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3
+      },
+      "narration": "Left half is exhausted; append remaining right value 43 at slot 2.",
+      "step_index": 9,
+      "variables": {
+        "depth": 2,
+        "j": 2,
+        "k": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "t": 1
+      },
+      "narration": "Write merged value 27 from the buffer back to position 1.",
+      "step_index": 10,
+      "variables": {
+        "depth": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "t": 1,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "t": 2
+      },
+      "narration": "Write merged value 43 from the buffer back to position 2.",
+      "step_index": 11,
+      "variables": {
+        "depth": 2,
+        "l": 1,
+        "m": 2,
+        "r": 3,
+        "t": 2,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Compare left 38 at index 0 with right 27 at index 1.",
+      "step_index": 12,
+      "variables": {
+        "depth": 1,
+        "i": 0,
+        "j": 1,
+        "l": 0,
+        "left": 38,
+        "m": 1,
+        "r": 3,
+        "right": 27
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 16,
+        "java": 16,
+        "py": 18
+      },
+      "markers": {
+        "i": 0,
+        "j": 1,
+        "k": 0,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Right value 27 is smaller, so copy it into merged slot 0.",
+      "step_index": 13,
+      "variables": {
+        "depth": 1,
+        "i": 0,
+        "j": 1,
+        "k": 0,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        0,
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27
+      ],
+      "compare": [
+        0,
+        2
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 2,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Compare left 38 at index 0 with right 43 at index 2.",
+      "step_index": 14,
+      "variables": {
+        "depth": 1,
+        "i": 0,
+        "j": 2,
+        "l": 0,
+        "left": 38,
+        "m": 1,
+        "r": 3,
+        "right": 43
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        38
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 0,
+        "j": 2,
+        "k": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Left value 38 is no larger, so copy it into merged slot 1.",
+      "step_index": 15,
+      "variables": {
+        "depth": 1,
+        "i": 0,
+        "j": 2,
+        "k": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "value": 38
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        38,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        38,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 2,
+        "k": 2,
+        "l": 0,
+        "m": 1,
+        "r": 3
+      },
+      "narration": "Left half is exhausted; append remaining right value 43 at slot 2.",
+      "step_index": 16,
+      "variables": {
+        "depth": 1,
+        "j": 2,
+        "k": 2,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        27,
+        27,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        38,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 0
+      },
+      "narration": "Write merged value 27 from the buffer back to position 0.",
+      "step_index": 17,
+      "variables": {
+        "depth": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 0,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        38,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 1
+      },
+      "narration": "Write merged value 38 from the buffer back to position 1.",
+      "step_index": 18,
+      "variables": {
+        "depth": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 1,
+        "value": 38
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        27,
+        38,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 2
+      },
+      "narration": "Write merged value 43 from the buffer back to position 2.",
+      "step_index": 19,
+      "variables": {
+        "depth": 1,
+        "l": 0,
+        "m": 1,
+        "r": 3,
+        "t": 2,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Split [3, 7) at m=5; sort each half before merging.",
+      "step_index": 20,
+      "variables": {
+        "depth": 1,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      }
+    },
+    {
+      "active": [
+        3,
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 3,
+        "m": 4,
+        "r": 5
+      },
+      "narration": "Split [3, 5) at m=4; sort each half before merging.",
+      "step_index": 21,
+      "variables": {
+        "depth": 2,
+        "l": 3,
+        "m": 4,
+        "r": 5
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 3,
+        "r": 4
+      },
+      "narration": "Base case: interval [3, 4) holds one value, so it is already sorted.",
+      "step_index": 22,
+      "variables": {
+        "depth": 3,
+        "l": 3,
+        "r": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 4,
+        "r": 5
+      },
+      "narration": "Base case: interval [4, 5) holds one value, so it is already sorted.",
+      "step_index": 23,
+      "variables": {
+        "depth": 3,
+        "l": 4,
+        "r": 5
+      }
+    },
+    {
+      "active": [
+        3,
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 3,
+        "j": 4,
+        "l": 3,
+        "m": 4,
+        "r": 5
+      },
+      "narration": "Compare left 3 at index 3 with right 9 at index 4.",
+      "step_index": 24,
+      "variables": {
+        "depth": 2,
+        "i": 3,
+        "j": 4,
+        "l": 3,
+        "left": 3,
+        "m": 4,
+        "r": 5,
+        "right": 9
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 3,
+        "j": 4,
+        "k": 3,
+        "l": 3,
+        "m": 4,
+        "r": 5
+      },
+      "narration": "Left value 3 is no larger, so copy it into merged slot 3.",
+      "step_index": 25,
+      "variables": {
+        "depth": 2,
+        "i": 3,
+        "j": 4,
+        "k": 3,
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 4,
+        "k": 4,
+        "l": 3,
+        "m": 4,
+        "r": 5
+      },
+      "narration": "Left half is exhausted; append remaining right value 9 at slot 4.",
+      "step_index": 26,
+      "variables": {
+        "depth": 2,
+        "j": 4,
+        "k": 4,
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "t": 3
+      },
+      "narration": "Write merged value 3 from the buffer back to position 3.",
+      "step_index": 27,
+      "variables": {
+        "depth": 2,
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "t": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "t": 4
+      },
+      "narration": "Write merged value 9 from the buffer back to position 4.",
+      "step_index": 28,
+      "variables": {
+        "depth": 2,
+        "l": 3,
+        "m": 4,
+        "r": 5,
+        "t": 4,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        5,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 41,
+        "java": 40,
+        "py": 7
+      },
+      "markers": {
+        "l": 5,
+        "m": 6,
+        "r": 7
+      },
+      "narration": "Split [5, 7) at m=6; sort each half before merging.",
+      "step_index": 29,
+      "variables": {
+        "depth": 2,
+        "l": 5,
+        "m": 6,
+        "r": 7
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 5,
+        "r": 6
+      },
+      "narration": "Base case: interval [5, 6) holds one value, so it is already sorted.",
+      "step_index": 30,
+      "variables": {
+        "depth": 3,
+        "l": 5,
+        "r": 6
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 38,
+        "java": 37,
+        "py": 5
+      },
+      "markers": {
+        "l": 6,
+        "r": 7
+      },
+      "narration": "Base case: interval [6, 7) holds one value, so it is already sorted.",
+      "step_index": 31,
+      "variables": {
+        "depth": 3,
+        "l": 6,
+        "r": 7
+      }
+    },
+    {
+      "active": [
+        5,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        6
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 5,
+        "j": 6,
+        "l": 5,
+        "m": 6,
+        "r": 7
+      },
+      "narration": "Compare left 82 at index 5 with right 10 at index 6.",
+      "step_index": 32,
+      "variables": {
+        "depth": 2,
+        "i": 5,
+        "j": 6,
+        "l": 5,
+        "left": 82,
+        "m": 6,
+        "r": 7,
+        "right": 10
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        10
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 16,
+        "java": 16,
+        "py": 18
+      },
+      "markers": {
+        "i": 5,
+        "j": 6,
+        "k": 5,
+        "l": 5,
+        "m": 6,
+        "r": 7
+      },
+      "narration": "Right value 10 is smaller, so copy it into merged slot 5.",
+      "step_index": 33,
+      "variables": {
+        "depth": 2,
+        "i": 5,
+        "j": 6,
+        "k": 5,
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        82,
+        10
+      ],
+      "aux": [
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 22,
+        "cpp": 22,
+        "java": 22,
+        "py": 22
+      },
+      "markers": {
+        "i": 5,
+        "k": 6,
+        "l": 5,
+        "m": 6,
+        "r": 7
+      },
+      "narration": "Right half is exhausted; append remaining left value 82 at slot 6.",
+      "step_index": 34,
+      "variables": {
+        "depth": 2,
+        "i": 5,
+        "k": 6,
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "value": 82
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        10
+      ],
+      "aux": [
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "t": 5
+      },
+      "narration": "Write merged value 10 from the buffer back to position 5.",
+      "step_index": 35,
+      "variables": {
+        "depth": 2,
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "t": 5,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "t": 6
+      },
+      "narration": "Write merged value 82 from the buffer back to position 6.",
+      "step_index": 36,
+      "variables": {
+        "depth": 2,
+        "l": 5,
+        "m": 6,
+        "r": 7,
+        "t": 6,
+        "value": 82
+      }
+    },
+    {
+      "active": [
+        3,
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        5
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 3,
+        "j": 5,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Compare left 3 at index 3 with right 10 at index 5.",
+      "step_index": 37,
+      "variables": {
+        "depth": 1,
+        "i": 3,
+        "j": 5,
+        "l": 3,
+        "left": 3,
+        "m": 5,
+        "r": 7,
+        "right": 10
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 3,
+        "j": 5,
+        "k": 3,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Left value 3 is no larger, so copy it into merged slot 3.",
+      "step_index": 38,
+      "variables": {
+        "depth": 1,
+        "i": 3,
+        "j": 5,
+        "k": 3,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3
+      ],
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 4,
+        "j": 5,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Compare left 9 at index 4 with right 10 at index 5.",
+      "step_index": 39,
+      "variables": {
+        "depth": 1,
+        "i": 4,
+        "j": 5,
+        "l": 3,
+        "left": 9,
+        "m": 5,
+        "r": 7,
+        "right": 10
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 4,
+        "j": 5,
+        "k": 4,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Left value 9 is no larger, so copy it into merged slot 4.",
+      "step_index": 40,
+      "variables": {
+        "depth": 1,
+        "i": 4,
+        "j": 5,
+        "k": 4,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 5,
+        "k": 5,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Left half is exhausted; append remaining right value 10 at slot 5.",
+      "step_index": 41,
+      "variables": {
+        "depth": 1,
+        "j": 5,
+        "k": 5,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 6,
+        "k": 6,
+        "l": 3,
+        "m": 5,
+        "r": 7
+      },
+      "narration": "Left half is exhausted; append remaining right value 82 at slot 6.",
+      "step_index": 42,
+      "variables": {
+        "depth": 1,
+        "j": 6,
+        "k": 6,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "value": 82
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 3
+      },
+      "narration": "Write merged value 3 from the buffer back to position 3.",
+      "step_index": 43,
+      "variables": {
+        "depth": 1,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 4
+      },
+      "narration": "Write merged value 9 from the buffer back to position 4.",
+      "step_index": 44,
+      "variables": {
+        "depth": 1,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 4,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 5
+      },
+      "narration": "Write merged value 10 from the buffer back to position 5.",
+      "step_index": 45,
+      "variables": {
+        "depth": 1,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 5,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 6
+      },
+      "narration": "Write merged value 82 from the buffer back to position 6.",
+      "step_index": 46,
+      "variables": {
+        "depth": 1,
+        "l": 3,
+        "m": 5,
+        "r": 7,
+        "t": 6,
+        "value": 82
+      }
+    },
+    {
+      "active": [
+        0,
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        3
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 3,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 27 at index 0 with right 3 at index 3.",
+      "step_index": 47,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 3,
+        "l": 0,
+        "left": 27,
+        "m": 3,
+        "r": 7,
+        "right": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 16,
+        "java": 16,
+        "py": 18
+      },
+      "markers": {
+        "i": 0,
+        "j": 3,
+        "k": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Right value 3 is smaller, so copy it into merged slot 0.",
+      "step_index": 48,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 3,
+        "k": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        0,
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3
+      ],
+      "compare": [
+        0,
+        4
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 4,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 27 at index 0 with right 9 at index 4.",
+      "step_index": 49,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 4,
+        "l": 0,
+        "left": 27,
+        "m": 3,
+        "r": 7,
+        "right": 9
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 16,
+        "java": 16,
+        "py": 18
+      },
+      "markers": {
+        "i": 0,
+        "j": 4,
+        "k": 1,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Right value 9 is smaller, so copy it into merged slot 1.",
+      "step_index": 50,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 4,
+        "k": 1,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        0,
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9
+      ],
+      "compare": [
+        0,
+        5
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 5,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 27 at index 0 with right 10 at index 5.",
+      "step_index": 51,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 5,
+        "l": 0,
+        "left": 27,
+        "m": 3,
+        "r": 7,
+        "right": 10
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 16,
+        "java": 16,
+        "py": 18
+      },
+      "markers": {
+        "i": 0,
+        "j": 5,
+        "k": 2,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Right value 10 is smaller, so copy it into merged slot 2.",
+      "step_index": 52,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 5,
+        "k": 2,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        0,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10
+      ],
+      "compare": [
+        0,
+        6
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 0,
+        "j": 6,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 27 at index 0 with right 82 at index 6.",
+      "step_index": 53,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 6,
+        "l": 0,
+        "left": 27,
+        "m": 3,
+        "r": 7,
+        "right": 82
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 0,
+        "j": 6,
+        "k": 3,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Left value 27 is no larger, so copy it into merged slot 3.",
+      "step_index": 54,
+      "variables": {
+        "depth": 0,
+        "i": 0,
+        "j": 6,
+        "k": 3,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        1,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27
+      ],
+      "compare": [
+        1,
+        6
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 1,
+        "j": 6,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 38 at index 1 with right 82 at index 6.",
+      "step_index": 55,
+      "variables": {
+        "depth": 0,
+        "i": 1,
+        "j": 6,
+        "l": 0,
+        "left": 38,
+        "m": 3,
+        "r": 7,
+        "right": 82
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 1,
+        "j": 6,
+        "k": 4,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Left value 38 is no larger, so copy it into merged slot 4.",
+      "step_index": 56,
+      "variables": {
+        "depth": 0,
+        "i": 1,
+        "j": 6,
+        "k": 4,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 38
+      }
+    },
+    {
+      "active": [
+        2,
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38
+      ],
+      "compare": [
+        2,
+        6
+      ],
+      "line_map": {
+        "c": 12,
+        "cpp": 12,
+        "java": 12,
+        "py": 14
+      },
+      "markers": {
+        "i": 2,
+        "j": 6,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Compare left 43 at index 2 with right 82 at index 6.",
+      "step_index": 57,
+      "variables": {
+        "depth": 0,
+        "i": 2,
+        "j": 6,
+        "l": 0,
+        "left": 43,
+        "m": 3,
+        "r": 7,
+        "right": 82
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 13,
+        "java": 13,
+        "py": 15
+      },
+      "markers": {
+        "i": 2,
+        "j": 6,
+        "k": 5,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Left value 43 is no larger, so copy it into merged slot 5.",
+      "step_index": 58,
+      "variables": {
+        "depth": 0,
+        "i": 2,
+        "j": 6,
+        "k": 5,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        27,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 27,
+        "java": 27,
+        "py": 26
+      },
+      "markers": {
+        "j": 6,
+        "k": 6,
+        "l": 0,
+        "m": 3,
+        "r": 7
+      },
+      "narration": "Left half is exhausted; append remaining right value 82 at slot 6.",
+      "step_index": 59,
+      "variables": {
+        "depth": 0,
+        "j": 6,
+        "k": 6,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "value": 82
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        3,
+        38,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 0
+      },
+      "narration": "Write merged value 3 from the buffer back to position 0.",
+      "step_index": 60,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 0,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        3,
+        9,
+        43,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 1
+      },
+      "narration": "Write merged value 9 from the buffer back to position 1.",
+      "step_index": 61,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 1,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        3,
+        9,
+        10,
+        3,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 2
+      },
+      "narration": "Write merged value 10 from the buffer back to position 2.",
+      "step_index": 62,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 2,
+        "value": 10
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        3,
+        9,
+        10,
+        27,
+        9,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 3
+      },
+      "narration": "Write merged value 27 from the buffer back to position 3.",
+      "step_index": 63,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 3,
+        "value": 27
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        10,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 4
+      },
+      "narration": "Write merged value 38 from the buffer back to position 4.",
+      "step_index": 64,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 4,
+        "value": 38
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 5
+      },
+      "narration": "Write merged value 43 from the buffer back to position 5.",
+      "step_index": 65,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 5,
+        "value": 43
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "aux": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 32,
+        "java": 32,
+        "py": 30
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 6
+      },
+      "narration": "Write merged value 82 from the buffer back to position 6.",
+      "step_index": 66,
+      "variables": {
+        "depth": 0,
+        "l": 0,
+        "m": 3,
+        "r": 7,
+        "t": 6,
+        "value": 82
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        3,
+        9,
+        10,
+        27,
+        38,
+        43,
+        82
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 71,
+        "cpp": 60,
+        "java": 65,
+        "py": 41
+      },
+      "markers": {
+        "sorted": 7
+      },
+      "narration": "Every half has been merged; the array is sorted.",
+      "step_index": 67,
+      "variables": {
+        "comparisons": 13,
+        "n": 7,
+        "writes": 20
+      }
+    }
+  ]
+}
