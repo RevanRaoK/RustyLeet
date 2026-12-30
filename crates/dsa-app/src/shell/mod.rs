@@ -10,8 +10,8 @@ use dsa_core::curriculum::{Curriculum, Track};
 use dsa_core::sheet::SheetProblem;
 use dsa_runner::Language;
 use dsa_storage::date::CivilDate;
-use dsa_storage::repo::Storage;
-use gpui_kit::component::input::InputState;
+use dsa_storage::repo::{MistakeTag, Storage};
+use gpui_kit::component::input::{InputState, TextareaState};
 use gpui_kit::component::theme::{Theme as ComponentTheme, ThemeMode as ComponentThemeMode};
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
@@ -27,6 +27,7 @@ use crate::state::{LessonSession, Route, SheetFilter, SplitRatio};
 use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
 use crate::views::hub::HeatmapFocus;
 use crate::views::lesson::resolve_toc_section;
+use crate::views::mistakes::MistakeForm;
 use crate::views::topics::TopicFilterState;
 
 pub mod quick_ref;
@@ -200,6 +201,12 @@ pub struct RustyLeetApp {
     pub(crate) topics_filter: TopicFilterState,
     pub(crate) topics_search: Option<Entity<InputState>>,
     pub(crate) mistakes_query: String,
+    pub(crate) mistake_form: MistakeForm,
+    pub(crate) mistake_topic_input: Option<Entity<InputState>>,
+    pub(crate) mistake_problem_input: Option<Entity<InputState>>,
+    pub(crate) mistake_note_input: Option<Entity<TextareaState>>,
+    pub(crate) mistake_tag_filter: Option<MistakeTag>,
+    pub(crate) mistake_error: Option<String>,
     pub(crate) toasts: Vec<String>,
     pub(crate) errors: Vec<String>,
     pub(crate) expanded_volumes: HashSet<String>,
@@ -304,6 +311,12 @@ impl RustyLeetApp {
             topics_filter: TopicFilterState::default(),
             topics_search: None,
             mistakes_query: String::new(),
+            mistake_form: MistakeForm::default(),
+            mistake_topic_input: None,
+            mistake_problem_input: None,
+            mistake_note_input: None,
+            mistake_tag_filter: None,
+            mistake_error: None,
             toasts: Vec::new(),
             errors: Vec::new(),
             expanded_volumes,
@@ -448,11 +461,7 @@ impl RustyLeetApp {
             Route::Hub => self.render_hub(tokens, cx),
             Route::Topics => self.render_topics(tokens, window, cx),
             Route::Sheet => self.render_sheet(tokens, window, cx),
-            Route::Mistakes => placeholder_view(
-                tokens,
-                "Mistake Log",
-                "Log and review mistakes to turn them into lasting recall.",
-            ),
+            Route::Mistakes => self.render_mistakes(tokens, window, cx),
             Route::Lesson => {
                 if self.active_chapter.is_some()
                     && self.lesson_session.is_none()
