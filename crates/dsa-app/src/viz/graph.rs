@@ -15,7 +15,9 @@ const PLOT_PAD: f32 = 52.0;
 const EDGE_STROKE: f32 = 1.5;
 const ACTIVE_EDGE_STROKE: f32 = 2.5;
 const ARROW_PAD: f32 = 5.0;
-const ON_ACCENT: u32 = 0xFFFFFF;
+/// Text inside the accent-filled active circle only; theme tests verify
+/// white/accent contrast >= 4.5 in both themes.
+const ON_ACCENT_TEXT: u32 = 0xFFFFFF;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GraphNodeState {
@@ -120,6 +122,11 @@ pub fn graph_node_tag(state: GraphNodeState) -> &'static str {
         GraphNodeState::Frontier => "frontier",
         GraphNodeState::Active => "active",
     }
+}
+
+/// Canvas-safe tag color for the active node (drawn on `surface_code`).
+pub fn active_tag_color(tokens: &ThemeTokens) -> u32 {
+    tokens.accent_text
 }
 
 fn paint_edges(
@@ -347,9 +354,12 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
         let (cx, cy) = positions[i];
         let state = graph_node_state(step, i);
         let (fill, border, text, tag_color) = match state {
-            GraphNodeState::Active => {
-                (palette.active, palette.ink, ON_ACCENT, ON_ACCENT)
-            }
+            GraphNodeState::Active => (
+                palette.active,
+                palette.ink,
+                ON_ACCENT_TEXT,
+                active_tag_color(tokens),
+            ),
             GraphNodeState::Visited => (
                 palette.surface_2,
                 palette.accent,
@@ -544,41 +554,64 @@ mod tests {
     }
 
     #[test]
+    fn active_tag_color_is_surface_safe_in_both_themes() {
+        use crate::theme::{ThemeMode, contrast_ratio};
+        for mode in [ThemeMode::Dark, ThemeMode::Light] {
+            let tokens = mode.tokens();
+            let tag = active_tag_color(&tokens);
+            assert_eq!(tag, tokens.accent_text);
+            assert_ne!(tag, tokens.surface_code);
+            assert!(
+                contrast_ratio(tag, tokens.surface_code) >= 4.5,
+                "{mode:?} active tag/surface_code = {}",
+                contrast_ratio(tag, tokens.surface_code)
+            );
+            assert!(
+                contrast_ratio(ON_ACCENT_TEXT, tokens.accent) >= 4.5,
+                "{mode:?} on-accent/accent = {}",
+                contrast_ratio(ON_ACCENT_TEXT, tokens.accent)
+            );
+        }
+    }
+
+    #[test]
     fn graph_render_handles_empty_and_populated_without_panicking() {
-        let tokens = crate::theme::ThemeMode::Dark.tokens();
-        let empty = step(Vec::new(), Vec::new(), Vec::new(), Vec::new(), None, None);
-        let _ = render(&empty, &tokens);
-        let mut populated = step(
-            vec![node("a", 0.0, 0.0), node("b", 1.0, 1.0), node("c", 0.5, 1.0)],
-            vec![
-                GraphEdge {
-                    from: 0,
-                    to: 1,
-                    weight: Some(7),
-                    directed: true,
-                    label: Some("e".to_string()),
-                },
-                GraphEdge {
-                    from: 1,
-                    to: 2,
-                    weight: None,
-                    directed: false,
-                    label: None,
-                },
-                GraphEdge {
-                    from: 2,
-                    to: 9,
-                    weight: None,
-                    directed: false,
-                    label: None,
-                },
-            ],
-            vec![0],
-            vec![1],
-            Some(0),
-            Some(0),
-        );
-        populated.distances = vec![Some(0), Some(7), None];
-        let _ = render(&populated, &tokens);
+        for mode in [crate::theme::ThemeMode::Dark, crate::theme::ThemeMode::Light] {
+            let tokens = mode.tokens();
+            let empty = step(Vec::new(), Vec::new(), Vec::new(), Vec::new(), None, None);
+            let _ = render(&empty, &tokens);
+            let mut populated = step(
+                vec![node("a", 0.0, 0.0), node("b", 1.0, 1.0), node("c", 0.5, 1.0)],
+                vec![
+                    GraphEdge {
+                        from: 0,
+                        to: 1,
+                        weight: Some(7),
+                        directed: true,
+                        label: Some("e".to_string()),
+                    },
+                    GraphEdge {
+                        from: 1,
+                        to: 2,
+                        weight: None,
+                        directed: false,
+                        label: None,
+                    },
+                    GraphEdge {
+                        from: 2,
+                        to: 9,
+                        weight: None,
+                        directed: false,
+                        label: None,
+                    },
+                ],
+                vec![0],
+                vec![1],
+                Some(0),
+                Some(0),
+            );
+            populated.distances = vec![Some(0), Some(7), None];
+            let _ = render(&populated, &tokens);
+        }
     }
 }

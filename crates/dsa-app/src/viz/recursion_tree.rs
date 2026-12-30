@@ -487,17 +487,19 @@ mod tests {
 
     #[test]
     fn recursion_render_handles_empty_and_populated_without_panicking() {
-        let tokens = crate::theme::ThemeMode::Dark.tokens();
-        let empty = step(Vec::new(), None, Vec::new());
-        let _ = render(&empty, &tokens);
-        let mut frames = vec![
-            frame("f(3)", None, FrameState::Returned),
-            frame("f(2)", Some(0), FrameState::Active),
-            frame("f(1)", Some(1), FrameState::Pending),
-        ];
-        frames[1].args = vec!["2".to_string(), "x".to_string()];
-        frames[0].return_value = Some("6".to_string());
-        let populated = step(frames, Some(1), vec![0, 1, 99]);
-        let _ = render(&populated, &tokens);
+        for mode in [crate::theme::ThemeMode::Dark, crate::theme::ThemeMode::Light] {
+            let tokens = mode.tokens();
+            let empty = step(Vec::new(), None, Vec::new());
+            let _ = render(&empty, &tokens);
+            let mut frames = vec![
+                frame("f(3)", None, FrameState::Returned),
+                frame("f(2)", Some(0), FrameState::Active),
+                frame("f(1)", Some(1), FrameState::Pending),
+            ];
+            frames[1].args = vec!["2".to_string(), "x".to_string()];
+            frames[0].return_value = Some("6".to_string());
+            let populated = step(frames, Some(1), vec![0, 1, 99]);
+            let _ = render(&populated, &tokens);
+        }
     }
 }
