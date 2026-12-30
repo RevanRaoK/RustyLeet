@@ -26,7 +26,7 @@ public class Solution {
         long a = Long.parseLong(tokens[0]);
         long b = Long.parseLong(tokens[1]);
         if (a < 0 || b < 0) {
-            return;
+            System.exit(1);
         }
         System.out.println(gcd(a, b));
     }

@@ -55,7 +55,7 @@ def emit_trace() -> dict[str, Any]:
         "start",
         f"The answer lies between the heaviest item {lo} and the total weight {hi}.",
         active=list(range(n)),
-        markers={"lo": lo, "hi": hi},
+        markers={},
         variables={"n": n, "days": DAYS, "lo": lo, "hi": hi},
     )
 
@@ -66,7 +66,7 @@ def emit_trace() -> dict[str, Any]:
             "probe",
             f"Test capacity mid={mid} between lo={lo} and hi={hi}.",
             active=list(range(n)),
-            markers={"lo": lo, "hi": hi, "mid": mid},
+            markers={},
             variables={"lo": lo, "hi": hi, "mid": mid, "days": DAYS},
         )
 
@@ -83,9 +83,12 @@ def emit_trace() -> dict[str, Any]:
                     "new_day",
                     f"Capacity {mid} cannot fit {weight} after load {previous_load}; open day {used_days}.",
                     active=list(range(day_start, i + 1)),
-                    markers={"lo": lo, "hi": hi, "mid": mid, "i": i},
+                    markers={"i": i},
                     variables={
                         "i": i,
+                        "lo": lo,
+                        "hi": hi,
+                        "mid": mid,
                         "weight": weight,
                         "load": load,
                         "used_days": used_days,
@@ -97,9 +100,12 @@ def emit_trace() -> dict[str, Any]:
                     "fit",
                     f"Pack weight {weight} onto day {used_days}; running load is {load}.",
                     active=list(range(day_start, i + 1)),
-                    markers={"lo": lo, "hi": hi, "mid": mid, "i": i},
+                    markers={"i": i},
                     variables={
                         "i": i,
+                        "lo": lo,
+                        "hi": hi,
+                        "mid": mid,
                         "weight": weight,
                         "load": load,
                         "used_days": used_days,
@@ -111,8 +117,15 @@ def emit_trace() -> dict[str, Any]:
             "check",
             f"Packing with capacity {mid} needs {used_days} day(s), so feasible={str(feasible).lower()}.",
             active=[],
-            markers={"lo": lo, "hi": hi, "mid": mid},
-            variables={"mid": mid, "used_days": used_days, "days": DAYS, "feasible": feasible},
+            markers={},
+            variables={
+                "lo": lo,
+                "hi": hi,
+                "mid": mid,
+                "used_days": used_days,
+                "days": DAYS,
+                "feasible": feasible,
+            },
         )
         if feasible:
             hi = mid
@@ -120,7 +133,7 @@ def emit_trace() -> dict[str, Any]:
                 "accept",
                 f"Capacity {mid} works; tighten the upper bound to hi={hi} to look for a smaller one.",
                 active=[],
-                markers={"lo": lo, "hi": hi, "mid": mid},
+                markers={},
                 variables={"lo": lo, "hi": hi, "mid": mid},
             )
         else:
@@ -129,7 +142,7 @@ def emit_trace() -> dict[str, Any]:
                 "reject",
                 f"Capacity {mid} fails within {DAYS} days; raise the lower bound to lo={lo}.",
                 active=[],
-                markers={"lo": lo, "hi": hi, "mid": mid},
+                markers={},
                 variables={"lo": lo, "hi": hi, "mid": mid},
             )
 
@@ -138,8 +151,8 @@ def emit_trace() -> dict[str, Any]:
         "done",
         f"The bounds meet at {result}, the smallest capacity that ships everything on time.",
         active=[],
-        markers={"lo": lo, "hi": hi, "result": result},
-        variables={"result": result, "days": DAYS},
+        markers={},
+        variables={"lo": lo, "hi": hi, "result": result, "days": DAYS},
     )
     return {"kind": "array_1d", "steps": steps}
 

@@ -24,6 +24,12 @@ OP_LINES: dict[str, dict[str, int]] = {
 }
 
 
+def fmt_range(start: int, end: int) -> str:
+    if start > end:
+        return "none"
+    return f"[{start}, {end}]"
+
+
 def emit_trace() -> dict[str, Any]:
     array = list(INPUT_VALUES)
     n = len(array)
@@ -159,7 +165,7 @@ def emit_trace() -> dict[str, Any]:
         equal_region = list(range(lt, gt + 1)) if lt <= gt else []
         add_step(
             "partition_done",
-            f"Partition finished: values below {pivot} in [{lo}, {lt - 1}], equals in [{lt}, {gt}], values above in [{gt + 1}, {hi}].",
+            f"Partition finished: values below {pivot}: {fmt_range(lo, lt - 1)}, equals: {fmt_range(lt, gt)}, values above: {fmt_range(gt + 1, hi)}.",
             active=equal_region,
             compare=None,
             markers={"l": lo, "r": hi, "lt": lt, "gt": gt},

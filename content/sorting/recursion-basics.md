@@ -44,23 +44,27 @@ its state from active to returned as it finishes.
 
 ## Brute Force: Checking Divisors One by One
 
-A direct definition of greatest common divisor looks at every candidate
-divisor. Start at `min(a, b)` and count downward until a value divides both
-inputs:
+A direct definition of greatest common divisor handles zero inputs first and
+then checks every candidate divisor of the remaining positive values:
 
 ```text
-best = 1
+if a == 0:
+    return b
+if b == 0:
+    return a
 for d from min(a, b) down to 1:
     if a % d == 0 and b % d == 0:
         return d
-return best
+return 1
 ```
 
-The answer is correct and easy to test, especially for small numbers. The cost
-is proportional to the smaller input: `O(min(a, b))` checks in the worst case
-when the inputs are coprime, such as two consecutive integers. For 64-bit
-values near a trillion, that loop can run a trillion iterations for a pair
-whose true gcd is just one.
+The zero guards give the required `gcd(0, 0) = 0`, `gcd(0, 42) = 42`, and
+`gcd(42, 0) = 42`, and ensure the loop only runs on positive inputs. The
+answer is correct and easy to test, especially for small numbers. For two
+positive inputs the cost is proportional to the smaller one: `O(min(a, b))`
+checks in the worst case when the inputs are coprime, such as two consecutive
+integers. For 64-bit values near a trillion, that loop can run a trillion
+iterations for a pair whose true gcd is just one.
 
 ## Bottleneck: Linear Work in the Input Values
 
@@ -106,7 +110,7 @@ frames. Time is `O(log min(a, b))` and stack space is `O(log min(a, b))`.
 The stdin contract is one line with two nonnegative integers `a` and `b`.
 Output is their greatest common divisor as a single integer followed by a
 newline. `gcd(0, 0)` is defined as `0`, and negative inputs are rejected with a
-non-zero exit status in compiled languages.
+non-zero exit status in all four implementations.
 
 - **C++20** (`solution.cpp`): `std::int64_t` arguments and a direct recursive
   helper; portable headers only.

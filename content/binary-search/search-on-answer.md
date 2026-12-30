@@ -33,9 +33,11 @@ is an integer, and each day carries a consecutive slice of the list.
 
 The visualizer runs on weights `[3, 2, 2, 4, 1, 4]` with `D = 3` across 38
 steps. The row of values is the fixed package list; there is no sorted prefix
-because the array is never required to be sorted. Instead the pointer badges
-`lo`, `hi`, and `mid` show the capacity interval, and the highlighted items
-are the packages loaded onto the current day while the feasibility check runs.
+because the array is never required to be sorted. The capacity bounds `lo`,
+`hi`, `mid` and the running load are numeric answers rather than bar indices,
+so they appear in the step variables panel, not as bar pointers. The `i` badge
+marks the package being packed, and the highlighted items are the packages
+loaded onto the current day while the feasibility check runs.
 
 Watch how each candidate capacity is tested left to right. The algorithm only
 opens a new day when adding the next package would exceed `mid`; packing a
@@ -98,6 +100,8 @@ can_ship(capacity):
             load = load + w
     return used_days <= days
 
+if weights is empty:
+    return 0
 lo = max(weights)
 hi = sum(weights)
 while lo < hi:
@@ -108,6 +112,9 @@ while lo < hi:
         lo = mid + 1
 return lo
 ```
+
+An empty list has no packages to ship, so the function returns `0` before
+calling `max` or `sum` on an empty collection.
 
 Each check costs `O(n)`, and the interval of integer capacities shrinks by half
 each round, so there are `O(log S)` checks. Total time is `O(n log S)`, where

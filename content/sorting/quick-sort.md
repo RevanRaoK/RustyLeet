@@ -69,9 +69,10 @@ sort(values):
 
 This is easy to reason about and handles duplicates correctly because `equal`
 is never recursed into. The cost is memory: every level allocates new lists
-holding all the elements of that level, so `O(n)` extra space is live along the
-recursion path, and the repeated copying adds constants that in-place
-partitioning avoids.
+holding all the elements of that level, so `O(n)` extra space is live along a
+balanced recursion path, but ordered input can produce `n` nested levels whose
+unfreed lists hold `O(n^2)` values in total. The repeated copying also adds
+constants that in-place partitioning avoids.
 
 Worse, choosing the first element as the pivot is fragile. On already sorted
 input, every pivot is the minimum, so `lower` is empty and `higher` has `n - 1`
@@ -384,10 +385,14 @@ applies, and concatenating the three ordered regions leaves `a[lo..hi]` sorted.
 - **Advancing `i` after swapping from the right.** When `a[i] > pivot`, the
   value swapped in from `gt` has not been examined yet. Incrementing `i` there
   skips an element and can misplace it permanently.
-- **Recursing on the pivot position.** Recursing on `[lo, lt]` instead of
-  `[lo, lt - 1]` keeps the equal region in the next call and can loop forever
-  on all-equal input. Recurse only on the strictly smaller and strictly larger
-  sides.
+- **Recursing on the pivot position.** Recursing on `[lo, lt]` or `[gt, hi]`
+  instead of `[lo, lt - 1]` and `[gt + 1, hi]` leaves equal pivot elements
+  inside the next call, adding redundant partition work and breaking the
+  strict-shrink argument used in the proof. With the three-way loop an
+  all-equal range has `lt == lo`, so `[lo, lt]` happens to hit the base case
+  rather than loop forever, but the extra calls still waste work and two-way
+  variants can degrade badly. Recurse only on the strictly smaller and
+  strictly larger sides.
 - **First-element pivot on ordered data.** Sorted and reverse-sorted inputs
   drive first- or last-element pivots to `O(n^2)` depth. Median-of-three avoids
   the common ordered cases, though adversarial inputs still require randomized

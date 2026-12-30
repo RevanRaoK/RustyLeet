@@ -14,7 +14,7 @@ def main() -> None:
     a = int(data[0])
     b = int(data[1])
     if a < 0 or b < 0:
-        return
+        raise SystemExit(1)
     sys.stdout.write(f"{gcd(a, b)}\n")
 
 

@@ -299,11 +299,11 @@ The sum of those prefix counts is the inversion total.
 
 Values can be huge or negative, so first coordinate-compress them: sort a copy
 of the array, remove duplicates, and replace each element by its 1-based rank
-in that sorted order. Processing from right to left, the number of elements
-larger than `x` that appear to its right is the number of inversions where `x`
-is the left endpoint; equivalently, count how many processed values have rank
-strictly less than `rank(x)` for inversions where the processing order is
-reversed. At each step query the prefix sum up to `rank(x) - 1`, add it to the
+in that sorted order. Processing from right to left, the already-processed
+elements are exactly the ones to the right of `x`; the number of those elements
+strictly smaller than `x` is the number of inversions where `x` is the left
+endpoint. In rank terms, at each step query the prefix sum up to
+`rank(x) - 1` (all processed values with strictly smaller rank), add it to the
 64-bit answer, then increment the tree at `rank(x)`. Each query and update
 costs `O(log n)` for a total of `O(n log n)` time and `O(n)` space.
 

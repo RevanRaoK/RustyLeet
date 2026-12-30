@@ -692,7 +692,7 @@
         "lt": 3,
         "r": 6
       },
-      "narration": "Partition finished: values below 5 in [0, 2], equals in [3, 3], values above in [4, 6].",
+      "narration": "Partition finished: values below 5: [0, 2], equals: [3, 3], values above: [4, 6].",
       "step_index": 18,
       "variables": {
         "depth": 0,
@@ -1059,7 +1059,7 @@
         "lt": 1,
         "r": 2
       },
-      "narration": "Partition finished: values below 2 in [0, 0], equals in [1, 1], values above in [2, 2].",
+      "narration": "Partition finished: values below 2: [0, 0], equals: [1, 1], values above: [2, 2].",
       "step_index": 28,
       "variables": {
         "depth": 1,
@@ -1559,7 +1559,7 @@
         "lt": 5,
         "r": 6
       },
-      "narration": "Partition finished: values below 9 in [4, 4], equals in [5, 6], values above in [7, 6].",
+      "narration": "Partition finished: values below 9: [4, 4], equals: [5, 6], values above: none.",
       "step_index": 42,
       "variables": {
         "depth": 1,
