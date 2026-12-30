@@ -17,13 +17,16 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyElement, App, AssetSource, Bounds, ClickEvent, Context, ElementId, Entity, FocusHandle,
-    FontWeight, Result, Rgba, ScrollHandle, SharedString, Subscription, Text, Window, div, px, rgb,
+    FontWeight, Result, Rgba, Role, ScrollHandle, SharedString, Subscription, Text, Window, div,
+    px, rgb,
 };
 
 use crate::keymap::{
     CloseOverlay, GoHub, GoLesson, GoMistakes, GoSheet, GoTopics, ToggleQuickRef, ToggleSidebar,
 };
-use crate::state::{LessonSession, Route, SheetFilter, SplitRatio};
+use crate::state::{
+    LessonSession, Route, SheetFilter, SplitRatio, default_lesson_chapter,
+};
 use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
 use crate::views::hub::HeatmapFocus;
 use crate::views::lesson::resolve_toc_section;
@@ -142,6 +145,40 @@ fn parse_split_ratio(value: Option<&str>) -> SplitRatio {
 
 fn parse_route(value: Option<&str>) -> Route {
     value.and_then(Route::parse).unwrap_or_default()
+}
+
+pub(crate) fn write_pref(storage: &Storage, key: &str, value: &str) -> anyhow::Result<()> {
+    storage.set_pref(key, value)
+}
+
+pub fn persist_route(storage: &Storage, route: Route) -> anyhow::Result<()> {
+    write_pref(storage, "last_route", route.as_str())
+}
+
+/// Closes the topmost overlay: Quick-Ref wins over the mobile sidebar drawer.
+/// Returns whether anything was open.
+pub fn close_topmost_overlay(quick_ref_open: &mut bool, overlay_sidebar_open: &mut bool) -> bool {
+    if *quick_ref_open {
+        *quick_ref_open = false;
+        true
+    } else if *overlay_sidebar_open {
+        *overlay_sidebar_open = false;
+        true
+    } else {
+        false
+    }
+}
+
+/// Toggles the sidebar for the current width. Returns whether `collapsed`
+/// changed (and therefore needs persisting).
+pub fn toggle_sidebar_state(width: f32, collapsed: &mut bool, overlay_open: &mut bool) -> bool {
+    if width <= OVERLAY_BREAKPOINT {
+        *overlay_open = !*overlay_open;
+        false
+    } else {
+        *collapsed = !*collapsed;
+        true
+    }
 }
 
 pub fn restore_prefs(storage: &Storage) -> RestoredPrefs {
@@ -273,6 +310,12 @@ impl RustyLeetApp {
             expanded_volumes.insert(first.slug.clone());
         }
         let today = CivilDate::today_utc();
+        let route = data.prefs.last_route;
+        let active_chapter = if route == Route::Lesson {
+            default_lesson_chapter(&data.curriculum, data.prefs.track)
+        } else {
+            None
+        };
         sync_component_theme(data.prefs.theme, cx);
         Self {
             paths: data.paths,
@@ -281,8 +324,8 @@ impl RustyLeetApp {
             storage: data.storage,
             theme: data.prefs.theme,
             track: data.prefs.track,
-            route: data.prefs.last_route,
-            active_chapter: None,
+            route,
+            active_chapter,
             sidebar_collapsed: data.prefs.sidebar_collapsed,
             overlay_sidebar_open: false,
             quick_ref_open: false,
@@ -339,16 +382,18 @@ impl RustyLeetApp {
     }
 
     pub(crate) fn persist_pref(&mut self, key: &str, value: &str) {
-        if let Err(err) = self.storage.set_pref(key, value) {
+        if let Err(err) = write_pref(&self.storage, key, value) {
             self.errors.push(format!("failed to save {key}: {err:#}"));
         }
     }
 
     pub(crate) fn toggle_sidebar(&mut self, cx: &mut Context<Self>) {
-        if self.window_width <= OVERLAY_BREAKPOINT {
-            self.overlay_sidebar_open = !self.overlay_sidebar_open;
-        } else {
-            self.sidebar_collapsed = !self.sidebar_collapsed;
+        let collapsed_changed = toggle_sidebar_state(
+            self.window_width,
+            &mut self.sidebar_collapsed,
+            &mut self.overlay_sidebar_open,
+        );
+        if collapsed_changed {
             let value = if self.sidebar_collapsed { "true" } else { "false" };
             self.persist_pref("sidebar_collapsed", value);
         }
@@ -366,10 +411,7 @@ impl RustyLeetApp {
     }
 
     pub(crate) fn close_overlay(&mut self, cx: &mut Context<Self>) {
-        let sidebar = self.overlay_sidebar_open;
-        self.overlay_sidebar_open = false;
-        let quick_ref = quick_ref::close_on_escape(&mut self.quick_ref_open);
-        if sidebar || quick_ref {
+        if close_topmost_overlay(&mut self.quick_ref_open, &mut self.overlay_sidebar_open) {
             cx.notify();
         }
     }
@@ -377,6 +419,10 @@ impl RustyLeetApp {
     pub(crate) fn navigate(&mut self, route: Route, cx: &mut Context<Self>) {
         self.route = route;
         if route == Route::Lesson {
+            if self.active_chapter.is_none() {
+                self.active_chapter = default_lesson_chapter(&self.curriculum, self.track);
+                self.lesson_error = None;
+            }
             self.lesson_focus_pending = true;
         } else {
             self.playback_token = self.playback_token.wrapping_add(1);
@@ -384,7 +430,9 @@ impl RustyLeetApp {
                 session.playing = false;
             }
         }
-        self.persist_pref("last_route", route.as_str());
+        if let Err(err) = persist_route(&self.storage, route) {
+            self.errors.push(format!("failed to save last_route: {err:#}"));
+        }
         self.overlay_sidebar_open = false;
         cx.notify();
     }
@@ -446,7 +494,10 @@ impl RustyLeetApp {
     pub(crate) fn open_chapter(&mut self, slug: &str, cx: &mut Context<Self>) {
         self.active_chapter = Some(slug.to_string());
         self.route = Route::Lesson;
-        self.persist_pref("last_route", Route::Lesson.as_str());
+        self.lesson_error = None;
+        if let Err(err) = persist_route(&self.storage, Route::Lesson) {
+            self.errors.push(format!("failed to save last_route: {err:#}"));
+        }
         self.overlay_sidebar_open = false;
         self.load_active_lesson(cx);
     }
@@ -550,6 +601,16 @@ pub(crate) fn text_label(
     Text::new(ElementId::from(id.into()), value.into())
 }
 
+fn route_label(route: Route) -> &'static str {
+    match route {
+        Route::Hub => "Hub",
+        Route::Topics => "Topics",
+        Route::Lesson => "Lesson",
+        Route::Sheet => "Sheet",
+        Route::Mistakes => "Mistakes",
+    }
+}
+
 fn placeholder_view(tokens: &ThemeTokens, title: &str, subtitle: &str) -> AnyElement {
     div()
         .id("placeholder-view")
@@ -593,6 +654,66 @@ impl Render for RustyLeetApp {
         let topbar = self.render_topbar(&tokens, cx);
         let view = self.render_current_view(&tokens, window, cx);
 
+        let mut content_area = div()
+            .id("app-content-panel")
+            .role(Role::TabPanel)
+            .aria_label(format!("{} view", route_label(self.route)))
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_h(px(0.))
+            .overflow_hidden()
+            .bg(rgb(tokens.bg));
+        if !self.errors.is_empty() {
+            let error_text = self.errors.join(" · ");
+            let dismiss_hover = rgb(tokens.surface_2);
+            content_area = content_area.child(
+                div()
+                    .id("app-error-banner")
+                    .role(Role::Alert)
+                    .aria_label(format!("Error: {error_text}"))
+                    .flex_shrink_0()
+                    .h_flex()
+                    .justify_between()
+                    .gap(px(12.))
+                    .px(px(16.))
+                    .py(px(8.))
+                    .bg(rgb(tokens.danger).opacity(0.12))
+                    .border_b_1()
+                    .border_color(rgb(tokens.danger))
+                    .text_size(px(12.))
+                    .text_color(rgb(tokens.danger))
+                    .child(
+                        div()
+                            .min_w(px(0.))
+                            .child(text_label("app-error-banner-text", error_text)),
+                    )
+                    .child(
+                        div()
+                            .id("app-error-dismiss")
+                            .role(Role::Button)
+                            .aria_label("Dismiss error")
+                            .tab_index(0)
+                            .rounded(px(4.))
+                            .px(px(8.))
+                            .py(px(2.))
+                            .cursor_pointer()
+                            .border_1()
+                            .border_color(rgb(tokens.danger))
+                            .hover(move |style| style.bg(dismiss_hover))
+                            .focus_visible(move |style| {
+                                style.shadow(crate::theme::focus_ring(rgb(tokens.accent_text)))
+                            })
+                            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                                this.errors.clear();
+                                cx.notify();
+                            }))
+                            .child(text_label("app-error-dismiss-label", "Dismiss")),
+                    ),
+            );
+        }
+        content_area = content_area.child(view);
+
         let main_column = div()
             .flex()
             .flex_col()
@@ -600,16 +721,7 @@ impl Render for RustyLeetApp {
             .min_w(px(0.))
             .h_full()
             .child(topbar)
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .flex_1()
-                    .min_h(px(0.))
-                    .overflow_hidden()
-                    .bg(rgb(tokens.bg))
-                    .child(view),
-            );
+            .child(content_area);
 
         let scrim_color = rgb(0x000000).alpha(0.55);
         let scrim = div()
@@ -692,6 +804,7 @@ impl Render for RustyLeetApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::{SplitKey, apply_split_key, format_split_ratio};
     use dsa_storage::repo::Storage;
     use std::path::PathBuf;
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -721,7 +834,7 @@ mod tests {
     }
 
     #[test]
-    fn restore_prefs_maps_valid_and_invalid_values() {
+    fn restore_prefs_defaults_and_invalid_fallback() {
         let storage = Storage::open_in_memory().unwrap();
         let defaults = restore_prefs(&storage);
         assert_eq!(defaults, RestoredPrefs::default());
@@ -826,5 +939,183 @@ mod tests {
         let svg = String::from_utf8_lossy(&bytes);
         assert!(svg.trim_start().starts_with("<svg"));
         assert!(svg.contains("rl-bg"));
+    }
+
+    #[test]
+    fn route_switching_persists_last_route() {
+        let storage = Storage::open_in_memory().unwrap();
+        for route in [
+            Route::Hub,
+            Route::Topics,
+            Route::Lesson,
+            Route::Sheet,
+            Route::Mistakes,
+        ] {
+            persist_route(&storage, route).unwrap();
+            assert_eq!(restore_prefs(&storage).last_route, route);
+        }
+    }
+
+    #[test]
+    fn split_ratio_persisted_roundtrip() {
+        let storage = Storage::open_in_memory().unwrap();
+        let stepped = apply_split_key(SplitKey::Right, true, SplitRatio::new(0.48));
+        let raw = format_split_ratio(stepped);
+        storage.set_pref("split_ratio", &raw).unwrap();
+        let restored = restore_prefs(&storage).split_ratio;
+        assert!((restored.as_f32() - 0.53).abs() < 1e-4, "got {}", restored.as_f32());
+
+        storage.set_pref("split_ratio", "9.0").unwrap();
+        assert!((restore_prefs(&storage).split_ratio.as_f32() - 0.62).abs() < 1e-6);
+        storage.set_pref("split_ratio", "0.1").unwrap();
+        assert!((restore_prefs(&storage).split_ratio.as_f32() - 0.36).abs() < 1e-6);
+    }
+
+    #[test]
+    fn close_overlay_closes_quick_ref_before_sidebar() {
+        let mut quick_ref = true;
+        let mut sidebar = true;
+        assert!(close_topmost_overlay(&mut quick_ref, &mut sidebar));
+        assert!(!quick_ref);
+        assert!(sidebar);
+        assert!(close_topmost_overlay(&mut quick_ref, &mut sidebar));
+        assert!(!sidebar);
+        assert!(!close_topmost_overlay(&mut quick_ref, &mut sidebar));
+    }
+
+    #[test]
+    fn sidebar_toggle_state_respects_overlay_breakpoint() {
+        let mut collapsed = false;
+        let mut overlay = false;
+        assert!(toggle_sidebar_state(1200.0, &mut collapsed, &mut overlay));
+        assert!(collapsed);
+        assert!(!overlay);
+        assert!(!toggle_sidebar_state(820.0, &mut collapsed, &mut overlay));
+        assert!(overlay);
+        assert!(collapsed);
+        assert!(!toggle_sidebar_state(600.0, &mut collapsed, &mut overlay));
+        assert!(!overlay);
+    }
+
+    #[test]
+    fn toggle_track_filters_everywhere() {
+        use dsa_content::parse_lesson;
+        use dsa_core::curriculum::{Chapter, Curriculum, TopicCard, Volume};
+        use dsa_storage::repo::LessonProgress;
+
+        use crate::views::hub::{DSA_SHEET_TOTAL, track_combo};
+        use crate::views::topics::{topic_volume_progress, visible_topics};
+
+        let chapter = |slug: &str, advanced: bool| Chapter {
+            slug: slug.to_string(),
+            title: slug.to_string(),
+            summary: String::new(),
+            est_minutes: 10,
+            advanced,
+            snippet_dir: slug.to_string(),
+        };
+        let curriculum = Curriculum {
+            volumes: vec![Volume {
+                number: 1,
+                slug: "sorting".to_string(),
+                title: "Sorting".to_string(),
+                summary: String::new(),
+                chapters: vec![
+                    chapter("sorting/merge-sort", false),
+                    chapter("sorting/advanced-sort", true),
+                ],
+            }],
+            topics: vec![
+                TopicCard {
+                    id: "t1".to_string(),
+                    title: "Merge Sort".to_string(),
+                    blurb: String::new(),
+                    volume_slug: "sorting".to_string(),
+                    art: "figures/topic-01.svg".to_string(),
+                    advanced: false,
+                },
+                TopicCard {
+                    id: "t2".to_string(),
+                    title: "Tries".to_string(),
+                    blurb: String::new(),
+                    volume_slug: "sorting".to_string(),
+                    art: "figures/topic-02.svg".to_string(),
+                    advanced: true,
+                },
+            ],
+        };
+        let doc = parse_lesson(
+            "---\ntitle: Merge Sort\nvolume: sorting\nslug: sorting/merge-sort\nsummary: x\nest_minutes: 10\nadvanced: false\n---\n## Why\n\nBody.\n\n:::advanced\n## Deep Dive\n\nBonus.\n:::\n",
+        )
+        .unwrap();
+
+        let complete_volumes = Track::Complete.filtered_volumes(&curriculum);
+        assert_eq!(complete_volumes[0].chapters.len(), 2);
+        assert_eq!(Track::Sprint.filtered_volumes(&curriculum)[0].chapters.len(), 1);
+        assert_eq!(visible_topics(&curriculum, Track::Complete, "").len(), 2);
+        assert_eq!(visible_topics(&curriculum, Track::Sprint, "").len(), 1);
+        assert_eq!(doc.visible_sections(Track::Complete).len(), 2);
+        assert_eq!(doc.visible_sections(Track::Sprint).len(), 1);
+        assert_eq!(
+            resolve_toc_section(&doc, Track::Sprint, Some("deep-dive")).as_deref(),
+            Some("why")
+        );
+        let rows = vec![LessonProgress {
+            chapter_slug: "sorting/advanced-sort".to_string(),
+            scroll_pct: 100.0,
+            completed_at: Some(1),
+            last_section_id: None,
+        }];
+        let combo = track_combo(&curriculum, &rows, 0, DSA_SHEET_TOTAL);
+        assert_eq!(combo.complete.total, 2);
+        assert_eq!(combo.sprint.total, 1);
+        assert_eq!(
+            topic_volume_progress(&curriculum.volumes[0], &rows, Track::Complete),
+            (1, 2, 50)
+        );
+        assert_eq!(
+            topic_volume_progress(&curriculum.volumes[0], &rows, Track::Sprint),
+            (0, 1, 0)
+        );
+    }
+
+    #[test]
+    fn lesson_navigation_defaults_to_first_visible_chapter() {
+        use dsa_core::curriculum::{Chapter, Curriculum, Volume};
+
+        let chapter = |slug: &str, advanced: bool| Chapter {
+            slug: slug.to_string(),
+            title: slug.to_string(),
+            summary: String::new(),
+            est_minutes: 10,
+            advanced,
+            snippet_dir: slug.to_string(),
+        };
+        let curriculum = Curriculum {
+            volumes: vec![Volume {
+                number: 1,
+                slug: "sorting".to_string(),
+                title: "Sorting".to_string(),
+                summary: String::new(),
+                chapters: vec![
+                    chapter("sorting/adv-only", true),
+                    chapter("sorting/merge-sort", false),
+                ],
+            }],
+            topics: Vec::new(),
+        };
+        assert_eq!(
+            default_lesson_chapter(&curriculum, Track::Complete).as_deref(),
+            Some("sorting/adv-only")
+        );
+        assert_eq!(
+            default_lesson_chapter(&curriculum, Track::Sprint).as_deref(),
+            Some("sorting/merge-sort")
+        );
+        let empty = Curriculum {
+            volumes: Vec::new(),
+            topics: Vec::new(),
+        };
+        assert_eq!(default_lesson_chapter(&empty, Track::Complete), None);
     }
 }

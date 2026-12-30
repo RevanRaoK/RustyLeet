@@ -30,8 +30,12 @@ gpui_kit::actions!(
 );
 
 pub const CONTEXT_LESSON: &str = "Lesson";
+pub const CONTEXT_BUTTON: &str = "Button";
 pub const CONTEXT_SPLIT_HANDLE: &str = "SplitHandle";
 pub const CONTEXT_HEATMAP: &str = "Heatmap";
+
+/// Lesson shortcuts stay off while a control inside the lesson is focused.
+const LESSON_KEY_CONTEXT: &str = "Lesson && !Button";
 
 const K_QUICK_REF: &str = if cfg!(target_os = "macos") {
     "cmd-/"
@@ -81,9 +85,9 @@ pub fn app_bindings() -> Vec<KeyBinding> {
         KeyBinding::new(K_SHEET, GoSheet, None),
         KeyBinding::new(K_MISTAKES, GoMistakes, None),
         KeyBinding::new("escape", CloseOverlay, None),
-        KeyBinding::new("left", StepBackward, Some(CONTEXT_LESSON)),
-        KeyBinding::new("right", StepForward, Some(CONTEXT_LESSON)),
-        KeyBinding::new("space", TogglePlay, Some(CONTEXT_LESSON)),
+        KeyBinding::new("left", StepBackward, Some(LESSON_KEY_CONTEXT)),
+        KeyBinding::new("right", StepForward, Some(LESSON_KEY_CONTEXT)),
+        KeyBinding::new("space", TogglePlay, Some(LESSON_KEY_CONTEXT)),
         KeyBinding::new("left", SplitLeft, Some(CONTEXT_SPLIT_HANDLE)),
         KeyBinding::new("right", SplitRight, Some(CONTEXT_SPLIT_HANDLE)),
         KeyBinding::new("shift-left", SplitLeftLarge, Some(CONTEXT_SPLIT_HANDLE)),
@@ -185,15 +189,19 @@ mod tests {
         let m = close[0].keystrokes()[0].modifiers();
         assert!(!m.control && !m.platform && !m.alt && !m.shift);
 
-        let lesson = find("StepBackward", Some(CONTEXT_LESSON));
+        let lesson = find("StepBackward", Some(LESSON_KEY_CONTEXT));
         assert_eq!(lesson.len(), 1);
         assert_eq!(key_of(lesson[0]), "left");
-        let lesson = find("StepForward", Some(CONTEXT_LESSON));
+        let lesson = find("StepForward", Some(LESSON_KEY_CONTEXT));
         assert_eq!(lesson.len(), 1);
         assert_eq!(key_of(lesson[0]), "right");
-        let lesson = find("TogglePlay", Some(CONTEXT_LESSON));
+        let lesson = find("TogglePlay", Some(LESSON_KEY_CONTEXT));
         assert_eq!(lesson.len(), 1);
         assert_eq!(key_of(lesson[0]), "space");
+        assert!(
+            CONTEXT_BUTTON == "Button",
+            "Button context keeps lesson shortcuts off focused controls"
+        );
 
         for (action, key, shift) in [
             ("SplitLeft", "left", false),

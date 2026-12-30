@@ -8,11 +8,12 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Entity, FontWeight, Role, Window, div, px, rgb, svg,
+    AnyElement, ClickEvent, Context, Entity, FontWeight, Role, Window, div, px,
+    rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, text_label};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 use crate::views::hub::card;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -252,6 +253,7 @@ impl RustyLeetApp {
         let form = self.mistake_form.clone();
         let active_filter = self.mistake_tag_filter;
         let form_error = self.mistake_error.clone();
+        let ring_color = rgb(tokens.accent_text);
 
         let (mistakes, list_error) = match self.storage.list_mistakes() {
             Ok(mistakes) => (mistakes, None),
@@ -325,8 +327,10 @@ impl RustyLeetApp {
                         .text_size(px(12.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(rgb(fg_hex))
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                             this.mistake_form.tag = tag;
                             cx.notify();
@@ -358,8 +362,10 @@ impl RustyLeetApp {
             .text_size(px(13.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(0xFFFFFF))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(save_hover_bg).border_color(save_hover_border))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
                 this.save_mistake(window, cx);
             }))
@@ -530,8 +536,10 @@ impl RustyLeetApp {
                 .text_size(px(12.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(rgb(fg_hex))
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(all_hover_bg).border_color(all_hover_border))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                     this.mistake_tag_filter = None;
                     cx.notify();
@@ -571,8 +579,10 @@ impl RustyLeetApp {
                     .text_size(px(12.))
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(rgb(fg_hex))
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                         this.mistake_tag_filter = Some(tag);
                         cx.notify();
@@ -643,8 +653,10 @@ impl RustyLeetApp {
                         .text_size(px(13.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(rgb(tokens.ink_secondary))
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(clear_hover_bg).border_color(clear_hover_border))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                             this.mistake_tag_filter = None;
                             cx.notify();
@@ -689,6 +701,7 @@ fn render_mistake_entry(
     mistake: &Mistake,
     cx: &mut Context<RustyLeetApp>,
 ) -> AnyElement {
+    let ring_color = rgb(tokens.accent_text);
     let topic = mistake
         .chapter_slug
         .as_deref()
@@ -815,8 +828,10 @@ fn render_mistake_entry(
                 .text_size(px(12.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(rgb(tokens.ink_secondary))
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(resolve_hover_bg).border_color(resolve_hover_border))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                     this.resolve_mistake_entry(id, cx);
                 }))
@@ -844,8 +859,10 @@ fn render_mistake_entry(
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.danger))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(delete_hover_bg).border_color(delete_hover_border))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                 this.delete_mistake_entry(delete_id, cx);
             }))

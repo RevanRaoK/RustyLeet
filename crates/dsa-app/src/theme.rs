@@ -1,11 +1,17 @@
 //! Full Dota 2 theme tokens (spec §6.1) and WCAG contrast helpers.
 
+use gpui_kit::{BoxShadow, Rgba, px};
 use serde::{Deserialize, Serialize};
 
 pub const FONT_DISPLAY: &str = "Bricolage Grotesque";
 pub const FONT_SANS: &str = "IBM Plex Sans";
 pub const FONT_MONO: &str = "JetBrains Mono";
 pub const MIN_FONT_PX: f32 = 12.0;
+
+/// 2px focus ring in the accent text token (≥3:1 on both themes).
+pub fn focus_ring(color: Rgba) -> Vec<BoxShadow> {
+    vec![BoxShadow::new(px(0.), px(0.), color.into()).spread_radius(px(2.))]
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]

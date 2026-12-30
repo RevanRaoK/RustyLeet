@@ -7,12 +7,12 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation, div, img,
-    px, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation,
+    div, img, px, rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 
 impl RustyLeetApp {
     fn completed_chapters(&self) -> HashSet<String> {
@@ -33,6 +33,7 @@ impl RustyLeetApp {
         cx: &mut Context<Self>,
         id_prefix: &str,
     ) -> Div {
+        let ring_color = rgb(tokens.accent_text);
         let active_bg = rgb(tokens.accent);
         let active_fg = rgb(0xFFFFFF);
         let idle_fg = rgb(tokens.ink_secondary);
@@ -71,8 +72,10 @@ impl RustyLeetApp {
                 .text_size(px(13.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(fg)
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(hover))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                     this.set_track(track, cx)
                 }))
@@ -88,6 +91,7 @@ impl RustyLeetApp {
         layout: SidebarLayout,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        let ring_color = rgb(tokens.accent_text);
         let volumes = self.track.filtered_volumes(&self.curriculum);
         let completed_set = self.completed_chapters();
         let visible_total: usize = volumes.iter().map(|volume| volume.chapters.len()).sum();
@@ -143,8 +147,10 @@ impl RustyLeetApp {
                     .h_flex()
                     .justify_center()
                     .rounded(px(6.))
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(collapse_hover_bg))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                         this.collapse_sidebar(cx)
                     }))
@@ -224,11 +230,13 @@ impl RustyLeetApp {
                 .px(px(8.))
                 .py(px(5.))
                 .rounded(px(6.))
+                .tab_index(0)
                 .cursor_pointer()
                 .text_size(px(13.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(rgb(tokens.ink))
                 .hover(move |style| style.bg(hover_bg))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                     this.toggle_volume(&volume_slug, cx)
                 }))
@@ -297,8 +305,10 @@ impl RustyLeetApp {
                         .bg(row_bg)
                         .text_size(px(13.))
                         .text_color(row_fg)
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(row_hover_bg))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                             this.open_chapter(&chapter_slug, cx)
                         }))

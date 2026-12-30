@@ -60,13 +60,41 @@ RustyLeet/
   - Python: `python3` (3.12+) or `uv`
   - Java: `javac` + `java` (OpenJDK 17–25+)
 
-> **Linux Vulkan note:** `gpui` renders via Vulkan on Linux. On headless machines, VMs, or older GPUs without hardware Vulkan drivers, install Mesa's software Vulkan ICD (**`lavapipe`** / `mesa-vulkan-drivers`) so RustyLeet launches cleanly without GPU acceleration.
+> **Linux Vulkan note:** `gpui` renders via Vulkan on Linux. On headless machines, VMs, or older GPUs without hardware Vulkan drivers, install Mesa's software Vulkan ICD (**`lavapipe`** / `mesa-vulkan-drivers`) so RustyLeet launches cleanly without GPU acceleration:
+>
+> ```bash
+> sudo apt install mesa-vulkan-drivers
+> VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json cargo run -p dsa-app
+> ```
+>
+> With the usual distro build packages installed (`libxkbcommon-x11-dev`, `libxkbcommon-dev`, `libwayland-dev`, `libxcb1-dev`, `pkg-config`), no `LIBRARY_PATH` workaround is needed.
 
 > **Execution boundary:** User code runs inside a scoped temporary directory with a `2 s` timeout and `64 KB` output cap, **with your local user permissions** (it is not VM/container sandboxed).
 
+## Running Locally
+
+```bash
+cargo run -p dsa-app
+# optional headless launch check (~300 ms, prints "smoke ok"):
+cargo run -p dsa-app -- --smoke
+# point at a different data root (or content dir) containing content/curriculum.json:
+DSA_CONTENT_DIR=/path/to/rustyleet-data cargo run -p dsa-app
+```
+
+The app loads `content/curriculum.json`, `content/topics.json`, `sheet/problems.json`, lesson Markdown, snippets, icons, and assets from the resolved data root (repo root during development, or `DSA_CONTENT_DIR`). Content and the validated 520-problem sheet are populated by the curriculum/sheet tasks; until those files exist, bootstrap exits with an actionable path error.
+
+## Verification & CI
+
+```bash
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+Linux CI installs `mesa-vulkan-drivers` (`lavapipe`) and runs the `--smoke` check headlessly with `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`.
+
 ## Current Status
 
-Design specification, brand logo, 26-icon library, bundled offline fonts, and interactive mockup are finalized. Next step: implement the 5-crate Cargo workspace (`cargo build`) starting with the **Merge Sort** golden chapter checkpoint — see [AGENTS.md](AGENTS.md) and [docs/superpowers/specs/2026-12-30-rustyleet-design.md](docs/superpowers/specs/2026-12-30-rustyleet-design.md).
+The 5-crate Cargo workspace (`dsa-core`, `dsa-content`, `dsa-runner`, `dsa-storage`, `dsa-app`) and the native GPUI application shell are implemented: Study Hub, Topics, Lesson split-pane IDE with all six visualizers and local runner, Sheet, Mistake Log, Quick-Ref drawer, keyboard shortcuts, SQLite persistence, dark/light Full Dota 2 theme, accessibility roles, reduced-motion handling, and `--smoke` mode. The Complete Course lessons/snippets and the 520-problem `sheet/problems.json` are authored and verified in the upcoming content tasks; the app and tooling are ready for them — see [AGENTS.md](AGENTS.md) and [docs/superpowers/specs/2026-12-30-rustyleet-design.md](docs/superpowers/specs/2026-12-30-rustyleet-design.md).
 
 ## Previewing Design References
 

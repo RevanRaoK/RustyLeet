@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use dsa_content::{LessonDoc, TestCase};
+use dsa_core::curriculum::{Curriculum, Track};
 use dsa_core::sheet::{Difficulty, SheetProblem};
 use dsa_core::trace::Trace;
 use dsa_runner::Language;
@@ -80,6 +81,31 @@ impl Default for SplitRatio {
     fn default() -> Self {
         Self(SPLIT_DEFAULT)
     }
+}
+
+pub fn format_split_ratio(ratio: SplitRatio) -> String {
+    format!("{:.4}", ratio.as_f32())
+}
+
+/// Reduced motion is opt-in through `RUSTYLEET_REDUCED_MOTION=1|true|yes`.
+/// GPUI has no CSS media query, so the app reads this environment variable.
+pub fn parse_reduced_motion(value: Option<&str>) -> bool {
+    matches!(
+        value.map(str::trim).map(str::to_ascii_lowercase).as_deref(),
+        Some("1" | "true" | "yes")
+    )
+}
+
+pub fn reduced_motion() -> bool {
+    parse_reduced_motion(std::env::var("RUSTYLEET_REDUCED_MOTION").ok().as_deref())
+}
+
+pub fn default_lesson_chapter(curriculum: &Curriculum, track: Track) -> Option<String> {
+    track
+        .filtered_volumes(curriculum)
+        .first()
+        .and_then(|volume| volume.chapters.first())
+        .map(|chapter| chapter.slug.clone())
 }
 
 pub const SPEEDS: [f32; 4] = [0.5, 1.0, 1.5, 2.0];
@@ -544,5 +570,16 @@ mod tests {
             volume: Some("sorting".to_string()),
         };
         assert_eq!(ids(&filter_sheet(&problems, &filter)), vec![3]);
+    }
+
+    #[test]
+    fn reduced_motion_env_parser() {
+        for raw in ["1", "true", "TRUE", " yes ", "Yes"] {
+            assert!(parse_reduced_motion(Some(raw)), "{raw:?} should enable");
+        }
+        for raw in ["0", "false", "no", "", "  ", "off"] {
+            assert!(!parse_reduced_motion(Some(raw)), "{raw:?} should disable");
+        }
+        assert!(!parse_reduced_motion(None));
     }
 }

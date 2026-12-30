@@ -20,7 +20,7 @@ use gpui_kit::{
 use crate::keymap::{CONTEXT_HEATMAP, HeatmapDown, HeatmapLeft, HeatmapRight, HeatmapUp};
 use crate::shell::{RustyLeetApp, text_label};
 use crate::state::HeatmapKey;
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 
 pub const HEATMAP_CELL_PX: f32 = 11.0;
 pub const HEATMAP_GAP_PX: f32 = 3.0;
@@ -675,6 +675,7 @@ impl RustyLeetApp {
         cx: &mut Context<Self>,
     ) -> Div {
         let focus = self.heatmap_focus;
+        let ring_color = rgb(tokens.accent_text);
         let readout = focus.label(activity);
         let stats = format!(
             "{} sessions · {} active days · {} max streak",
@@ -690,6 +691,9 @@ impl RustyLeetApp {
             )
             .key_context(CONTEXT_HEATMAP)
             .track_focus(&self.heatmap_focus_handle)
+            .tab_index(0)
+            .rounded(px(8.))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_key_down(cx.listener(|this, event: &KeyDownEvent, _window, cx| {
                 let key = match event.keystroke.key.as_str() {
                     "up" => HeatmapKey::Up,

@@ -14,19 +14,19 @@ use dsa_storage::date::CivilDate;
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent,
-    MouseMoveEvent, MouseUpEvent, Orientation, Role, ScrollEvent, StyledText, TextRun, Window,
-    canvas, div, img, px, relative, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, Font, FontStyle, FontWeight, MouseButton,
+    MouseDownEvent, MouseMoveEvent, MouseUpEvent, Orientation, Role, ScrollEvent, StyledText,
+    TextRun, Window, canvas, div, img, px, relative, rgb, svg,
 };
 
 use crate::keymap::{
-    CONTEXT_LESSON, CONTEXT_SPLIT_HANDLE, SplitEnd, SplitHome, SplitLeft, SplitLeftLarge,
-    SplitRight, SplitRightLarge, StepBackward, StepForward, TogglePlay,
+    CONTEXT_BUTTON, CONTEXT_LESSON, CONTEXT_SPLIT_HANDLE, SplitEnd, SplitHome, SplitLeft,
+    SplitLeftLarge, SplitRight, SplitRightLarge, StepBackward, StepForward, TogglePlay,
 };
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
-use crate::state::{SplitKey, SplitRatio, apply_split_key};
+use crate::state::{SplitKey, SplitRatio, apply_split_key, format_split_ratio};
 pub use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens, focus_ring};
 use crate::viz;
 
 // ~68ch at the 15px body size.
@@ -568,6 +568,7 @@ fn render_run_drawer(
     cx: &mut Context<RustyLeetApp>,
 ) -> gpui_kit::Stateful<Div> {
     let close_hover_bg = rgb(tokens.surface);
+    let ring_color = rgb(tokens.accent_text);
     let header = div()
         .h_flex()
         .justify_between()
@@ -605,8 +606,11 @@ fn render_run_drawer(
                 .border_color(rgb(tokens.control_border))
                 .text_size(px(12.))
                 .text_color(rgb(tokens.ink_secondary))
+                .key_context(CONTEXT_BUTTON)
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(close_hover_bg))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                     this.lesson_run_open = false;
                     cx.notify();
@@ -814,14 +818,14 @@ impl RustyLeetApp {
     fn finish_split_drag(&mut self) {
         if self.split_dragging {
             self.split_dragging = false;
-            let value = format!("{:.4}", self.split_ratio.as_f32());
+            let value = format_split_ratio(self.split_ratio);
             self.persist_pref("split_ratio", &value);
         }
     }
 
     fn apply_split_key_action(&mut self, key: SplitKey, shift: bool, cx: &mut Context<Self>) {
         self.split_ratio = apply_split_key(key, shift, self.split_ratio);
-        let value = format!("{:.4}", self.split_ratio.as_f32());
+        let value = format_split_ratio(self.split_ratio);
         self.persist_pref("split_ratio", &value);
         cx.notify();
     }
@@ -840,6 +844,12 @@ impl RustyLeetApp {
         let Some(session) = self.lesson_session.as_mut() else {
             return;
         };
+        if crate::state::reduced_motion() {
+            session.playing = false;
+            self.playback_token = self.playback_token.wrapping_add(1);
+            cx.notify();
+            return;
+        }
         let count = session.loaded.trace.step_count();
         if count == 0 {
             session.playing = false;
@@ -1045,6 +1055,7 @@ impl RustyLeetApp {
         let visible_sections = doc.visible_sections(track);
         let active_toc = session.toc_section.clone();
         let split_ratio = self.split_ratio.as_f32();
+        let ring_color = rgb(tokens.accent_text);
         let progress_pct = session.progress_pct.clamp(0.0, 100.0);
         let show_adv = frontmatter.advanced
             || (track == Track::Complete && doc.sections.iter().any(|section| section.advanced));
@@ -1188,8 +1199,11 @@ impl RustyLeetApp {
                     .text_size(px(12.))
                     .font_weight(weight)
                     .text_color(fg)
+                    .key_context(CONTEXT_BUTTON)
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                         this.select_lesson_section(&slug, &section_id, index, window, cx);
                     }))
@@ -1469,6 +1483,7 @@ impl RustyLeetApp {
             .cursor_col_resize()
             .bg(rgb(tokens.line))
             .hover(move |style| style.bg(sep_hover))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|this, event: &MouseDownEvent, window, cx| {
@@ -1559,8 +1574,11 @@ impl RustyLeetApp {
                     .font_family(FONT_MONO)
                     .font_weight(weight)
                     .text_color(fg)
+                    .key_context(CONTEXT_BUTTON)
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                         if let Some(session) = &mut this.lesson_session {
                             session.language = lang;
@@ -1787,8 +1805,11 @@ impl RustyLeetApp {
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.ink_secondary))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(control_hover))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 if let Some(session) = &mut this.lesson_session {
                     session.step = 0;
@@ -1814,8 +1835,11 @@ impl RustyLeetApp {
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.ink_secondary))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(control_hover))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.step_lesson(-1, cx);
             }))
@@ -1842,7 +1866,10 @@ impl RustyLeetApp {
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(0xFFFFFF))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.toggle_lesson_play(cx);
             }))
@@ -1863,8 +1890,11 @@ impl RustyLeetApp {
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.ink_secondary))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(control_hover))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.step_lesson(1, cx);
             }))
@@ -1965,8 +1995,11 @@ impl RustyLeetApp {
             .font_family(FONT_MONO)
             .text_size(px(12.))
             .text_color(rgb(tokens.ink_secondary))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(control_hover))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 if let Some(session) = &mut this.lesson_session {
                     session.speed_idx = cycle_speed_index(session.speed_idx);
@@ -1993,7 +2026,10 @@ impl RustyLeetApp {
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(0xFFFFFF))
+            .key_context(CONTEXT_BUTTON)
+            .tab_index(0)
             .cursor_pointer()
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.run_lesson_locally(cx);
             }))

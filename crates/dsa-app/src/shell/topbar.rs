@@ -3,11 +3,13 @@
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
-use gpui_kit::{AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg};
+use gpui_kit::{
+    AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg,
+};
 
 use crate::shell::{OVERLAY_BREAKPOINT, RustyLeetApp, text_label};
 use crate::state::Route;
-use crate::theme::{FONT_MONO, ThemeMode, ThemeTokens};
+use crate::theme::{FONT_MONO, ThemeMode, ThemeTokens, focus_ring};
 
 impl RustyLeetApp {
     fn breadcrumb_parts(&self) -> (String, String) {
@@ -46,6 +48,7 @@ impl RustyLeetApp {
             "Open sidebar"
         };
         let icon_hover_bg = rgb(tokens.surface_2);
+        let ring_color = rgb(tokens.accent_text);
 
         let sidebar_toggle = div()
             .id("topbar-sidebar-toggle")
@@ -56,8 +59,10 @@ impl RustyLeetApp {
             .h_flex()
             .justify_center()
             .rounded(px(6.))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(icon_hover_bg))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.toggle_sidebar(cx)
             }))
@@ -171,8 +176,10 @@ impl RustyLeetApp {
                 .font_weight(weight)
                 .text_color(fg)
                 .whitespace_nowrap()
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(hover))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                     this.navigate(route, cx)
                 }))
@@ -228,10 +235,12 @@ impl RustyLeetApp {
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.ink_secondary))
             .whitespace_nowrap()
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| {
                 style.bg(quick_hover_bg).border_color(quick_hover_border)
             })
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.toggle_quick_ref(cx)
             }))
@@ -270,10 +279,12 @@ impl RustyLeetApp {
             .bg(rgb(tokens.surface))
             .border_1()
             .border_color(rgb(tokens.control_border))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| {
                 style.bg(theme_hover_bg).border_color(theme_hover_border)
             })
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| this.toggle_theme(cx)))
             .child(
                 svg()

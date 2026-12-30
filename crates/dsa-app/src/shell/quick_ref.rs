@@ -4,10 +4,12 @@ use dsa_runner::Language;
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
-use gpui_kit::{AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg};
+use gpui_kit::{
+    AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg,
+};
 
 use crate::shell::{RustyLeetApp, text_label};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 
 pub struct ConstraintRow {
     pub input_size: &'static str,
@@ -98,6 +100,7 @@ impl RustyLeetApp {
     ) -> AnyElement {
         let drawer_width = 500.0_f32.min(self.window_width * 0.92);
         let selected = self.quick_ref_lang;
+        let ring_color = rgb(tokens.accent_text);
 
         let close_button = div()
             .id("quick-ref-close")
@@ -107,8 +110,10 @@ impl RustyLeetApp {
             .h_flex()
             .justify_center()
             .rounded(px(6.))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(rgb(tokens.surface_2)))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 if close_on_escape(&mut this.quick_ref_open) {
                     cx.notify();
@@ -279,8 +284,10 @@ impl RustyLeetApp {
                     .text_size(px(13.))
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(fg)
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover_bg))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                         this.quick_ref_lang = lang;
                         cx.notify();
@@ -294,6 +301,8 @@ impl RustyLeetApp {
 
         let code_block = div()
             .id("quick-ref-code-scroll")
+            .role(Role::TabPanel)
+            .aria_label(format!("{} standard-library idioms", selected.label()))
             .w_full()
             .overflow_x_scroll()
             .rounded(px(12.))

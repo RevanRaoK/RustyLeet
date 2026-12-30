@@ -6,13 +6,13 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, Entity, FontWeight, Role, Window, div, img, px,
-    relative, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, Entity, FontWeight, Role, Window, div,
+    img, px, relative, rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, text_label};
 use crate::state::{Route, SheetFilter};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 use crate::views::hub::{card, progress_bar, round_percent};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -217,6 +217,7 @@ fn render_empty_state(
 ) -> Div {
     let clear_hover_bg = rgb(tokens.surface_2);
     let clear_hover_border = rgb(tokens.ink_secondary);
+    let ring_color = rgb(tokens.accent_text);
     card(tokens)
         .flex()
         .flex_col()
@@ -261,8 +262,10 @@ fn render_empty_state(
                 .text_size(px(13.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(rgb(tokens.ink_secondary))
+                .tab_index(0)
                 .cursor_pointer()
                 .hover(move |style| style.bg(clear_hover_bg).border_color(clear_hover_border))
+                .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                     this.topics_filter.query.clear();
                     input.update(cx, |state, cx| state.set_value("", window, cx));
@@ -282,6 +285,7 @@ fn render_topic_card(
     action_slug: Option<String>,
 ) -> Div {
     let card_hover_border = rgb(tokens.accent_text);
+    let ring_color = rgb(tokens.accent_text);
     let chapter_label = if chapter_count == 1 {
         "1 chapter".to_string()
     } else {
@@ -379,11 +383,13 @@ fn render_topic_card(
             .bg(rgb(tokens.accent))
             .border_color(rgb(tokens.accent))
             .text_color(rgb(0xFFFFFF))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(primary_hover_bg).border_color(primary_hover_border))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                 this.open_chapter(&slug, cx);
-            }));
+            }))
     } else {
         primary = primary
             .bg(rgb(tokens.surface_2))
@@ -415,8 +421,10 @@ fn render_topic_card(
         .text_size(px(13.))
         .font_weight(FontWeight::SEMIBOLD)
         .text_color(rgb(tokens.ink_secondary))
+        .tab_index(0)
         .cursor_pointer()
         .hover(move |style| style.bg(sheet_hover_bg).border_color(sheet_hover_border))
+        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
         .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
             this.sheet_filter = SheetFilter {
                 volume: Some(volume_slug.clone()),
