@@ -5,6 +5,8 @@ mod state;
 #[allow(dead_code)]
 mod theme;
 mod views;
+#[allow(dead_code)]
+mod viz;
 
 use std::borrow::Cow;
 use std::time::Duration;
