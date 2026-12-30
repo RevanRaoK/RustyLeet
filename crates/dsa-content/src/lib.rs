@@ -2,15 +2,76 @@
 
 pub mod markdown;
 pub mod paths;
+pub mod sheet_loader;
+pub mod validator;
 
 pub use markdown::{
     Block, CalloutBlock, Frontmatter, LessonDoc, MarkdownError, ProofBlock, Section,
     VisualizerBlock, parse_lesson,
 };
 pub use paths::ContentPaths;
+pub use sheet_loader::{load_and_validate_sheet, load_sheet};
+pub use validator::{TestCase, TestFile, ValidationReport, validate_chapter};
 
 use anyhow::{Context, Result, bail};
+use dsa_core::curriculum::{Chapter, Curriculum, TopicCard, Volume};
+use dsa_core::sheet::SheetProblem;
 use dsa_core::trace::Trace;
+use serde::Deserialize;
+
+const EXPECTED_SHEET_COUNT: usize = 520;
+
+#[derive(Deserialize)]
+struct VolumesFile {
+    volumes: Vec<Volume>,
+}
+
+#[derive(Deserialize)]
+struct TopicsFile {
+    topics: Vec<TopicCard>,
+}
+
+/// Load `content/curriculum.json` and `content/topics.json`, then validate both.
+pub fn load_curriculum(paths: &ContentPaths) -> Result<Curriculum> {
+    let curriculum_path = paths.content_dir().join("curriculum.json");
+    let source = std::fs::read_to_string(&curriculum_path)
+        .with_context(|| format!("failed to read curriculum {}", curriculum_path.display()))?;
+    let volumes: VolumesFile = serde_json::from_str(&source)
+        .with_context(|| format!("failed to parse curriculum {}", curriculum_path.display()))?;
+
+    let topics_path = paths.content_dir().join("topics.json");
+    let source = std::fs::read_to_string(&topics_path)
+        .with_context(|| format!("failed to read topics {}", topics_path.display()))?;
+    let topics: TopicsFile = serde_json::from_str(&source)
+        .with_context(|| format!("failed to parse topics {}", topics_path.display()))?;
+
+    let curriculum = Curriculum {
+        volumes: volumes.volumes,
+        topics: topics.topics,
+    };
+    curriculum.validate().map_err(|errors| {
+        anyhow::anyhow!(
+            "curriculum validation failed:\n{}",
+            errors
+                .iter()
+                .map(|err| format!("  - {err}"))
+                .collect::<Vec<_>>()
+                .join("\n")
+        )
+    })?;
+    Ok(curriculum)
+}
+
+/// Load and validate `sheet/problems.json` against the curriculum (expected 520).
+pub fn load_sheet_validated(paths: &ContentPaths) -> Result<Vec<SheetProblem>> {
+    let curriculum = load_curriculum(paths)?;
+    let chapters: Vec<String> = curriculum
+        .volumes
+        .iter()
+        .flat_map(|vol| vol.chapters.iter().map(|ch: &Chapter| ch.slug.clone()))
+        .collect();
+    load_and_validate_sheet(&paths.sheet_path(), &chapters, EXPECTED_SHEET_COUNT)
+}
 
 /// Load and parse a lesson markdown file, verifying its frontmatter slug.
 pub fn load_lesson(paths: &ContentPaths, chapter_slug: &str) -> Result<LessonDoc> {
