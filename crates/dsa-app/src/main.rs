@@ -4,6 +4,7 @@ mod shell;
 mod state;
 #[allow(dead_code)]
 mod theme;
+mod views;
 
 use std::borrow::Cow;
 use std::time::Duration;
@@ -85,7 +86,7 @@ fn launch(boot: shell::BootData, smoke: bool) {
             ..Default::default()
         };
         gpui_kit::open_window(options, cx, move |window, cx| {
-            let view = cx.new(move |_| shell::RustyLeetApp::new(boot));
+            let view = cx.new(move |cx| shell::RustyLeetApp::new(boot, cx));
             view.update(cx, |app, cx| app.observe_window(window, cx));
             view
         })

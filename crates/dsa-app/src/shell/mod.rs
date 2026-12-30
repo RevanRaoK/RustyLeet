@@ -7,19 +7,20 @@ use dsa_content::{ContentPaths, LessonDoc};
 use dsa_core::curriculum::{Curriculum, Track};
 use dsa_core::sheet::SheetProblem;
 use dsa_runner::Language;
+use dsa_storage::date::CivilDate;
 use dsa_storage::repo::Storage;
 use gpui_kit::prelude::*;
-use gpui_kit::text;
 use gpui_kit::{
-    AnyElement, AssetSource, ClickEvent, Context, ElementId, FontWeight, Result, SharedString,
-    Subscription, Text, Window, div, px, rgb,
+    AnyElement, AssetSource, ClickEvent, Context, ElementId, FocusHandle, FontWeight, Result,
+    SharedString, Subscription, Text, Window, div, px, rgb,
 };
 
 use crate::keymap::{
     CloseOverlay, GoHub, GoLesson, GoMistakes, GoSheet, GoTopics, ToggleQuickRef, ToggleSidebar,
 };
 use crate::state::{Route, SheetFilter, SplitRatio};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeMode, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
+use crate::views::hub::HeatmapFocus;
 
 pub mod quick_ref;
 pub mod sidebar;
@@ -176,15 +177,18 @@ pub struct RustyLeetApp {
     pub(crate) errors: Vec<String>,
     pub(crate) expanded_volumes: HashSet<String>,
     pub(crate) window_width: f32,
+    pub(crate) heatmap_focus: HeatmapFocus,
+    pub(crate) heatmap_focus_handle: FocusHandle,
     _subscriptions: Vec<Subscription>,
 }
 
 impl RustyLeetApp {
-    pub fn new(data: BootData) -> Self {
+    pub fn new(data: BootData, cx: &mut Context<Self>) -> Self {
         let mut expanded_volumes = HashSet::new();
         if let Some(first) = data.prefs.track.filtered_volumes(&data.curriculum).first() {
             expanded_volumes.insert(first.slug.clone());
         }
+        let today = CivilDate::today_utc();
         Self {
             paths: data.paths,
             curriculum: data.curriculum,
@@ -206,6 +210,8 @@ impl RustyLeetApp {
             errors: Vec::new(),
             expanded_volumes,
             window_width: 1280.0,
+            heatmap_focus: HeatmapFocus::new(today.year, today),
+            heatmap_focus_handle: cx.focus_handle(),
             _subscriptions: Vec::new(),
         }
     }
@@ -307,7 +313,7 @@ impl RustyLeetApp {
 
     fn render_current_view(&mut self, tokens: &ThemeTokens, cx: &mut Context<Self>) -> AnyElement {
         match self.route {
-            Route::Hub => self.render_hub_placeholder(tokens, cx),
+            Route::Hub => self.render_hub(tokens, cx),
             Route::Topics => placeholder_view(tokens, "Topics", "The topic catalog will appear here."),
             Route::Sheet => placeholder_view(
                 tokens,
@@ -336,75 +342,6 @@ impl RustyLeetApp {
         }
     }
 
-    fn render_hub_placeholder(
-        &mut self,
-        tokens: &ThemeTokens,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
-        let track_switch = self.render_track_switch(tokens, cx, "hub");
-        let track_name = match self.track {
-            Track::Complete => "Complete",
-            Track::Sprint => "Sprint",
-        };
-        div()
-            .id("hub-view")
-            .size_full()
-            .overflow_y_scroll()
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .gap(px(16.))
-                    .p(px(28.))
-                    .child(
-                        div()
-                            .font_family(FONT_DISPLAY)
-                            .font_weight(FontWeight::BOLD)
-                            .text_size(px(30.))
-                            .text_color(rgb(tokens.ink))
-                            .child(text!("Study Hub")),
-                    )
-                    .child(
-                        div()
-                            .text_size(px(14.))
-                            .text_color(rgb(tokens.ink_secondary))
-                            .child(text!(
-                                "Resume your active chapter, clear today's solve-twice queue, and track steady daily progress."
-                            )),
-                    )
-                    .child(
-                        div()
-                            .flex()
-                            .flex_col()
-                            .gap(px(8.))
-                            .child(
-                                div()
-                                    .font_family(FONT_MONO)
-                                    .text_size(px(12.))
-                                    .text_color(rgb(tokens.ink_muted))
-                                    .child(text!("STUDY TRACK")),
-                            )
-                            .child(div().w(px(240.)).child(track_switch)),
-                    )
-                    .child(
-                        div()
-                            .rounded(px(12.))
-                            .border_1()
-                            .border_color(rgb(tokens.line))
-                            .bg(rgb(tokens.surface))
-                            .p(px(20.))
-                            .text_size(px(14.))
-                            .text_color(rgb(tokens.ink_secondary))
-                            .child(crate::shell::text_label(
-                                "hub-placeholder-note",
-                                format!(
-                                    "{track_name} track selected. Hub cards and the month-wise heatmap arrive in the next task."
-                                ),
-                            )),
-                    ),
-            )
-            .into_any_element()
-    }
 }
 
 pub(crate) fn text_label(

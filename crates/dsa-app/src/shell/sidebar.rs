@@ -27,7 +27,7 @@ impl RustyLeetApp {
             .unwrap_or_default()
     }
 
-    pub(super) fn render_track_switch(
+    pub(crate) fn render_track_switch(
         &self,
         tokens: &ThemeTokens,
         cx: &mut Context<Self>,
