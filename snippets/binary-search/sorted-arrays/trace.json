@@ -1,0 +1,445 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 7,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "hi": 9,
+        "lo": 0,
+        "sorted": 9
+      },
+      "narration": "Begin searching for 8 inside the sorted array; the half-open window is [0, 9).",
+      "step_index": 0,
+      "variables": {
+        "n": 9,
+        "target": 8
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 9,
+        "lo": 0,
+        "mid": 4,
+        "sorted": 9
+      },
+      "narration": "Probe the midpoint of [lo=0, hi=9): mid=4 holding 8.",
+      "step_index": 1,
+      "variables": {
+        "hi": 9,
+        "lo": 0,
+        "mid": 4,
+        "value": 8
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 12,
+        "cpp": 11,
+        "java": 12,
+        "py": 9
+      },
+      "markers": {
+        "hi": 9,
+        "lo": 0,
+        "mid": 4,
+        "sorted": 9
+      },
+      "narration": "Compare 8 with the target 8.",
+      "step_index": 2,
+      "variables": {
+        "mid": 4,
+        "target": 8,
+        "value": 8
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 15,
+        "cpp": 14,
+        "java": 15,
+        "py": 12
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 0,
+        "mid": 4,
+        "sorted": 9
+      },
+      "narration": "Value 8 is not below 8, so keep mid and set hi=4.",
+      "step_index": 3,
+      "variables": {
+        "hi": 4,
+        "lo": 0,
+        "mid": 4
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 0,
+        "mid": 2,
+        "sorted": 9
+      },
+      "narration": "Probe the midpoint of [lo=0, hi=4): mid=2 holding 3.",
+      "step_index": 4,
+      "variables": {
+        "hi": 4,
+        "lo": 0,
+        "mid": 2,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 12,
+        "cpp": 11,
+        "java": 12,
+        "py": 9
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 0,
+        "mid": 2,
+        "sorted": 9
+      },
+      "narration": "Compare 3 with the target 8.",
+      "step_index": 5,
+      "variables": {
+        "mid": 2,
+        "target": 8,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 12,
+        "java": 13,
+        "py": 10
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 3,
+        "mid": 2,
+        "sorted": 9
+      },
+      "narration": "Value 3 is below 8, so discard [lo, mid] and set lo=3.",
+      "step_index": 6,
+      "variables": {
+        "hi": 4,
+        "lo": 3,
+        "mid": 2
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 3,
+        "mid": 3,
+        "sorted": 9
+      },
+      "narration": "Probe the midpoint of [lo=3, hi=4): mid=3 holding 5.",
+      "step_index": 7,
+      "variables": {
+        "hi": 4,
+        "lo": 3,
+        "mid": 3,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 12,
+        "cpp": 11,
+        "java": 12,
+        "py": 9
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 3,
+        "mid": 3,
+        "sorted": 9
+      },
+      "narration": "Compare 5 with the target 8.",
+      "step_index": 8,
+      "variables": {
+        "mid": 3,
+        "target": 8,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 12,
+        "java": 13,
+        "py": 10
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 3,
+        "sorted": 9
+      },
+      "narration": "Value 5 is below 8, so discard [lo, mid] and set lo=4.",
+      "step_index": 9,
+      "variables": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 18,
+        "cpp": 17,
+        "java": 18,
+        "py": 13
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4,
+        "result": 4,
+        "sorted": 9
+      },
+      "narration": "The window collapsed onto index 4, whose value is 8; this is the first occurrence.",
+      "step_index": 10,
+      "variables": {
+        "lo": 4,
+        "result": 4,
+        "value": 8
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        3,
+        5,
+        8,
+        8,
+        8,
+        12,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 44,
+        "cpp": 35,
+        "java": 42,
+        "py": 25
+      },
+      "markers": {
+        "result": 4,
+        "sorted": 9
+      },
+      "narration": "Search complete: the first index of 8 is 4 after 3 probes.",
+      "step_index": 11,
+      "variables": {
+        "probes": 3,
+        "result": 4,
+        "target": 8
+      }
+    }
+  ]
+}

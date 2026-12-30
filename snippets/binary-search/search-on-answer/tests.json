@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0 3\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_item",
+      "stdin": "1 1\n7\n",
+      "expected_stdout": "7\n"
+    },
+    {
+      "name": "one_day_forces_sum",
+      "stdin": "4 1\n1 2 3 4\n",
+      "expected_stdout": "10\n"
+    },
+    {
+      "name": "each_item_own_day",
+      "stdin": "5 5\n3 1 4 1 5\n",
+      "expected_stdout": "5\n"
+    },
+    {
+      "name": "mixed_three_days",
+      "stdin": "6 3\n3 2 2 4 1 4\n",
+      "expected_stdout": "6\n"
+    },
+    {
+      "name": "wide_pair",
+      "stdin": "4 2\n1 100 1 100\n",
+      "expected_stdout": "101\n"
+    },
+    {
+      "name": "equal_bundles",
+      "stdin": "5 2\n5 5 5 5 5\n",
+      "expected_stdout": "15\n"
+    }
+  ]
+}

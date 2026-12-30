@@ -1,0 +1,1669 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "array": [
+        7,
+        2,
+        9,
+        4,
+        9,
+        1,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 73,
+        "cpp": 60,
+        "java": 76,
+        "py": 44
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Start quick sort on the full array of 7 values.",
+      "step_index": 0,
+      "variables": {
+        "n": 7
+      }
+    },
+    {
+      "active": [
+        0,
+        6
+      ],
+      "array": [
+        7,
+        2,
+        9,
+        4,
+        9,
+        1,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Enter quick_sort on the inclusive range [0, 6] at depth 0.",
+      "step_index": 1,
+      "variables": {
+        "depth": 0,
+        "hi": 6,
+        "lo": 0
+      }
+    },
+    {
+      "active": [
+        0,
+        3,
+        6
+      ],
+      "array": [
+        7,
+        2,
+        9,
+        4,
+        9,
+        1,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 24,
+        "java": 30,
+        "py": 17
+      },
+      "markers": {
+        "l": 0,
+        "m": 3,
+        "r": 6
+      },
+      "narration": "Median of a[0]=7, a[3]=4, a[6]=5 is pivot 5.",
+      "step_index": 2,
+      "variables": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3,
+        "pivot": 5
+      }
+    },
+    {
+      "active": [
+        0,
+        0,
+        6
+      ],
+      "array": [
+        7,
+        2,
+        9,
+        4,
+        9,
+        1,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 25,
+        "java": 31,
+        "py": 18
+      },
+      "markers": {
+        "gt": 6,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "m": 3,
+        "r": 6
+      },
+      "narration": "Begin three-way partitioning with lt=0, i=0, gt=6.",
+      "step_index": 3,
+      "variables": {
+        "gt": 6,
+        "i": 0,
+        "lt": 0,
+        "pivot": 5
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        7,
+        2,
+        9,
+        4,
+        9,
+        1,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 6,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "Compare a[0]=7 with pivot 5.",
+      "step_index": 4,
+      "variables": {
+        "i": 0,
+        "pivot": 5,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        0,
+        6
+      ],
+      "array": [
+        5,
+        2,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 34,
+        "java": 42,
+        "py": 27
+      },
+      "markers": {
+        "gt": 6,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "7 > 5; swap positions 0 (7) and 6 (5) and shrink the upper region.",
+      "step_index": 5,
+      "variables": {
+        "gt": 6,
+        "i": 0,
+        "pivot": 5,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        2,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 5,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "Compare a[0]=5 with pivot 5.",
+      "step_index": 6,
+      "variables": {
+        "i": 0,
+        "pivot": 5,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        2,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 37,
+        "java": 47,
+        "py": 30
+      },
+      "markers": {
+        "gt": 5,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "5 equals 5; keep it in the middle region and advance i.",
+      "step_index": 7,
+      "variables": {
+        "i": 0,
+        "pivot": 5,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        2,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 5,
+        "i": 1,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "Compare a[1]=2 with pivot 5.",
+      "step_index": 8,
+      "variables": {
+        "i": 1,
+        "pivot": 5,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        2,
+        5,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 30,
+        "java": 36,
+        "py": 23
+      },
+      "markers": {
+        "gt": 5,
+        "i": 1,
+        "l": 0,
+        "lt": 0,
+        "r": 6
+      },
+      "narration": "2 < 5; swap positions 0 (5) and 1 (2) and grow the lower region.",
+      "step_index": 9,
+      "variables": {
+        "i": 1,
+        "lt": 0,
+        "pivot": 5,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        2,
+        5,
+        9,
+        4,
+        9,
+        1,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 5,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 6
+      },
+      "narration": "Compare a[2]=9 with pivot 5.",
+      "step_index": 10,
+      "variables": {
+        "i": 2,
+        "pivot": 5,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        2,
+        5
+      ],
+      "array": [
+        2,
+        5,
+        1,
+        4,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 34,
+        "java": 42,
+        "py": 27
+      },
+      "markers": {
+        "gt": 5,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 6
+      },
+      "narration": "9 > 5; swap positions 2 (9) and 5 (1) and shrink the upper region.",
+      "step_index": 11,
+      "variables": {
+        "gt": 5,
+        "i": 2,
+        "pivot": 5,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        2,
+        5,
+        1,
+        4,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 4,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 6
+      },
+      "narration": "Compare a[2]=1 with pivot 5.",
+      "step_index": 12,
+      "variables": {
+        "i": 2,
+        "pivot": 5,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        1,
+        2
+      ],
+      "array": [
+        2,
+        1,
+        5,
+        4,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 30,
+        "java": 36,
+        "py": 23
+      },
+      "markers": {
+        "gt": 4,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 6
+      },
+      "narration": "1 < 5; swap positions 1 (5) and 2 (1) and grow the lower region.",
+      "step_index": 13,
+      "variables": {
+        "i": 2,
+        "lt": 1,
+        "pivot": 5,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        2,
+        1,
+        5,
+        4,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 4,
+        "i": 3,
+        "l": 0,
+        "lt": 2,
+        "r": 6
+      },
+      "narration": "Compare a[3]=4 with pivot 5.",
+      "step_index": 14,
+      "variables": {
+        "i": 3,
+        "pivot": 5,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        2,
+        3
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 30,
+        "java": 36,
+        "py": 23
+      },
+      "markers": {
+        "gt": 4,
+        "i": 3,
+        "l": 0,
+        "lt": 2,
+        "r": 6
+      },
+      "narration": "4 < 5; swap positions 2 (5) and 3 (4) and grow the lower region.",
+      "step_index": 15,
+      "variables": {
+        "i": 3,
+        "lt": 2,
+        "pivot": 5,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 4,
+        "i": 4,
+        "l": 0,
+        "lt": 3,
+        "r": 6
+      },
+      "narration": "Compare a[4]=9 with pivot 5.",
+      "step_index": 16,
+      "variables": {
+        "i": 4,
+        "pivot": 5,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        4,
+        4
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 34,
+        "java": 42,
+        "py": 27
+      },
+      "markers": {
+        "gt": 4,
+        "i": 4,
+        "l": 0,
+        "lt": 3,
+        "r": 6
+      },
+      "narration": "9 > 5; swap positions 4 (9) and 4 (9) and shrink the upper region.",
+      "step_index": 17,
+      "variables": {
+        "gt": 4,
+        "i": 4,
+        "pivot": 5,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 46,
+        "cpp": 40,
+        "java": 50,
+        "py": 31
+      },
+      "markers": {
+        "gt": 3,
+        "l": 0,
+        "lt": 3,
+        "r": 6
+      },
+      "narration": "Partition finished: values below 5 in [0, 2], equals in [3, 3], values above in [4, 6].",
+      "step_index": 18,
+      "variables": {
+        "depth": 0,
+        "gt": 3,
+        "lt": 3,
+        "pivot": 5
+      }
+    },
+    {
+      "active": [
+        0,
+        2
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 0,
+        "r": 2
+      },
+      "narration": "Enter quick_sort on the inclusive range [0, 2] at depth 1.",
+      "step_index": 19,
+      "variables": {
+        "depth": 1,
+        "hi": 2,
+        "lo": 0
+      }
+    },
+    {
+      "active": [
+        0,
+        1,
+        2
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 24,
+        "java": 30,
+        "py": 17
+      },
+      "markers": {
+        "l": 0,
+        "m": 1,
+        "r": 2
+      },
+      "narration": "Median of a[0]=2, a[1]=1, a[2]=4 is pivot 2.",
+      "step_index": 20,
+      "variables": {
+        "hi": 2,
+        "lo": 0,
+        "mid": 1,
+        "pivot": 2
+      }
+    },
+    {
+      "active": [
+        0,
+        0,
+        2
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 25,
+        "java": 31,
+        "py": 18
+      },
+      "markers": {
+        "gt": 2,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "m": 1,
+        "r": 2
+      },
+      "narration": "Begin three-way partitioning with lt=0, i=0, gt=2.",
+      "step_index": 21,
+      "variables": {
+        "gt": 2,
+        "i": 0,
+        "lt": 0,
+        "pivot": 2
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 2,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 2
+      },
+      "narration": "Compare a[0]=2 with pivot 2.",
+      "step_index": 22,
+      "variables": {
+        "i": 0,
+        "pivot": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 37,
+        "java": 47,
+        "py": 30
+      },
+      "markers": {
+        "gt": 2,
+        "i": 0,
+        "l": 0,
+        "lt": 0,
+        "r": 2
+      },
+      "narration": "2 equals 2; keep it in the middle region and advance i.",
+      "step_index": 23,
+      "variables": {
+        "i": 0,
+        "pivot": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        2,
+        1,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 2,
+        "i": 1,
+        "l": 0,
+        "lt": 0,
+        "r": 2
+      },
+      "narration": "Compare a[1]=1 with pivot 2.",
+      "step_index": 24,
+      "variables": {
+        "i": 1,
+        "pivot": 2,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 30,
+        "java": 36,
+        "py": 23
+      },
+      "markers": {
+        "gt": 2,
+        "i": 1,
+        "l": 0,
+        "lt": 0,
+        "r": 2
+      },
+      "narration": "1 < 2; swap positions 0 (2) and 1 (1) and grow the lower region.",
+      "step_index": 25,
+      "variables": {
+        "i": 1,
+        "lt": 0,
+        "pivot": 2,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 2,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 2
+      },
+      "narration": "Compare a[2]=4 with pivot 2.",
+      "step_index": 26,
+      "variables": {
+        "i": 2,
+        "pivot": 2,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        2,
+        2
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 40,
+        "cpp": 34,
+        "java": 42,
+        "py": 27
+      },
+      "markers": {
+        "gt": 2,
+        "i": 2,
+        "l": 0,
+        "lt": 1,
+        "r": 2
+      },
+      "narration": "4 > 2; swap positions 2 (4) and 2 (4) and shrink the upper region.",
+      "step_index": 27,
+      "variables": {
+        "gt": 2,
+        "i": 2,
+        "pivot": 2,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 46,
+        "cpp": 40,
+        "java": 50,
+        "py": 31
+      },
+      "markers": {
+        "gt": 1,
+        "l": 0,
+        "lt": 1,
+        "r": 2
+      },
+      "narration": "Partition finished: values below 2 in [0, 0], equals in [1, 1], values above in [2, 2].",
+      "step_index": 28,
+      "variables": {
+        "depth": 1,
+        "gt": 1,
+        "lt": 1,
+        "pivot": 2
+      }
+    },
+    {
+      "active": [
+        0,
+        0
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 0,
+        "r": 0
+      },
+      "narration": "Enter quick_sort on the inclusive range [0, 0] at depth 2.",
+      "step_index": 29,
+      "variables": {
+        "depth": 2,
+        "hi": 0,
+        "lo": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 15,
+        "cpp": 9,
+        "java": 9,
+        "py": 6
+      },
+      "markers": {
+        "l": 0,
+        "r": 0
+      },
+      "narration": "Range [0, 0] holds at most one element, so it is already sorted.",
+      "step_index": 30,
+      "variables": {
+        "depth": 2,
+        "hi": 0,
+        "lo": 0
+      }
+    },
+    {
+      "active": [
+        2,
+        2
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 2,
+        "r": 2
+      },
+      "narration": "Enter quick_sort on the inclusive range [2, 2] at depth 2.",
+      "step_index": 31,
+      "variables": {
+        "depth": 2,
+        "hi": 2,
+        "lo": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 15,
+        "cpp": 9,
+        "java": 9,
+        "py": 6
+      },
+      "markers": {
+        "l": 2,
+        "r": 2
+      },
+      "narration": "Range [2, 2] holds at most one element, so it is already sorted.",
+      "step_index": 32,
+      "variables": {
+        "depth": 2,
+        "hi": 2,
+        "lo": 2
+      }
+    },
+    {
+      "active": [
+        4,
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 4,
+        "r": 6
+      },
+      "narration": "Enter quick_sort on the inclusive range [4, 6] at depth 1.",
+      "step_index": 33,
+      "variables": {
+        "depth": 1,
+        "hi": 6,
+        "lo": 4
+      }
+    },
+    {
+      "active": [
+        4,
+        5,
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 24,
+        "java": 30,
+        "py": 17
+      },
+      "markers": {
+        "l": 4,
+        "m": 5,
+        "r": 6
+      },
+      "narration": "Median of a[4]=9, a[5]=9, a[6]=7 is pivot 9.",
+      "step_index": 34,
+      "variables": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5,
+        "pivot": 9
+      }
+    },
+    {
+      "active": [
+        4,
+        4,
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 25,
+        "java": 31,
+        "py": 18
+      },
+      "markers": {
+        "gt": 6,
+        "i": 4,
+        "l": 4,
+        "lt": 4,
+        "m": 5,
+        "r": 6
+      },
+      "narration": "Begin three-way partitioning with lt=4, i=4, gt=6.",
+      "step_index": 35,
+      "variables": {
+        "gt": 6,
+        "i": 4,
+        "lt": 4,
+        "pivot": 9
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 6,
+        "i": 4,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "Compare a[4]=9 with pivot 9.",
+      "step_index": 36,
+      "variables": {
+        "i": 4,
+        "pivot": 9,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 37,
+        "java": 47,
+        "py": 30
+      },
+      "markers": {
+        "gt": 6,
+        "i": 4,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "9 equals 9; keep it in the middle region and advance i.",
+      "step_index": 37,
+      "variables": {
+        "i": 4,
+        "pivot": 9,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 6,
+        "i": 5,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "Compare a[5]=9 with pivot 9.",
+      "step_index": 38,
+      "variables": {
+        "i": 5,
+        "pivot": 9,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 37,
+        "java": 47,
+        "py": 30
+      },
+      "markers": {
+        "gt": 6,
+        "i": 5,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "9 equals 9; keep it in the middle region and advance i.",
+      "step_index": 39,
+      "variables": {
+        "i": 5,
+        "pivot": 9,
+        "value": 9
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        9,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 35,
+        "cpp": 29,
+        "java": 35,
+        "py": 22
+      },
+      "markers": {
+        "gt": 6,
+        "i": 6,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "Compare a[6]=7 with pivot 9.",
+      "step_index": 40,
+      "variables": {
+        "i": 6,
+        "pivot": 9,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        4,
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 30,
+        "java": 36,
+        "py": 23
+      },
+      "markers": {
+        "gt": 6,
+        "i": 6,
+        "l": 4,
+        "lt": 4,
+        "r": 6
+      },
+      "narration": "7 < 9; swap positions 4 (9) and 6 (7) and grow the lower region.",
+      "step_index": 41,
+      "variables": {
+        "i": 6,
+        "lt": 4,
+        "pivot": 9,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        5,
+        6
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 46,
+        "cpp": 40,
+        "java": 50,
+        "py": 31
+      },
+      "markers": {
+        "gt": 6,
+        "l": 4,
+        "lt": 5,
+        "r": 6
+      },
+      "narration": "Partition finished: values below 9 in [4, 4], equals in [5, 6], values above in [7, 6].",
+      "step_index": 42,
+      "variables": {
+        "depth": 1,
+        "gt": 6,
+        "lt": 5,
+        "pivot": 9
+      }
+    },
+    {
+      "active": [
+        4,
+        4
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 8,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "l": 4,
+        "r": 4
+      },
+      "narration": "Enter quick_sort on the inclusive range [4, 4] at depth 2.",
+      "step_index": 43,
+      "variables": {
+        "depth": 2,
+        "hi": 4,
+        "lo": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 15,
+        "cpp": 9,
+        "java": 9,
+        "py": 6
+      },
+      "markers": {
+        "l": 4,
+        "r": 4
+      },
+      "narration": "Range [4, 4] holds at most one element, so it is already sorted.",
+      "step_index": 44,
+      "variables": {
+        "depth": 2,
+        "hi": 4,
+        "lo": 4
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 81,
+        "cpp": 68,
+        "java": 86,
+        "py": 45
+      },
+      "markers": {
+        "sorted": 7
+      },
+      "narration": "Every partition finished; the array is sorted after 13 comparisons and 9 swaps.",
+      "step_index": 45,
+      "variables": {
+        "comparisons": 13,
+        "n": 7,
+        "swaps": 9
+      }
+    }
+  ]
+}

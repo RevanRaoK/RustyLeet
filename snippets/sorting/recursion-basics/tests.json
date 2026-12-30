@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "both_zero",
+      "stdin": "0 0\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "first_zero",
+      "stdin": "0 42\n",
+      "expected_stdout": "42\n"
+    },
+    {
+      "name": "second_zero",
+      "stdin": "42 0\n",
+      "expected_stdout": "42\n"
+    },
+    {
+      "name": "equal_values",
+      "stdin": "21 21\n",
+      "expected_stdout": "21\n"
+    },
+    {
+      "name": "coprime_pair",
+      "stdin": "17 13\n",
+      "expected_stdout": "1\n"
+    },
+    {
+      "name": "mixed_pair",
+      "stdin": "1071 462\n",
+      "expected_stdout": "21\n"
+    },
+    {
+      "name": "large_consecutive",
+      "stdin": "1000000000000 999999999999\n",
+      "expected_stdout": "1\n"
+    }
+  ]
+}

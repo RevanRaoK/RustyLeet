@@ -1,0 +1,456 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 7,
+        "java": 8,
+        "py": 5
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 0
+      },
+      "narration": "Search for 5 in the rotated array using the inclusive window [0, 6].",
+      "step_index": 0,
+      "variables": {
+        "n": 7,
+        "target": 5
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3
+      },
+      "narration": "Probe mid=3, which holds 3.",
+      "step_index": 1,
+      "variables": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        3
+      ],
+      "line_map": {
+        "c": 13,
+        "cpp": 12,
+        "java": 13,
+        "py": 10
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3
+      },
+      "narration": "Value 3 is not 5; decide which side remains sorted.",
+      "step_index": 2,
+      "variables": {
+        "mid": 3,
+        "target": 5,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        6
+      ],
+      "line_map": {
+        "c": 21,
+        "cpp": 20,
+        "java": 21,
+        "py": 17
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3
+      },
+      "narration": "Since a[lo]=15 > a[mid]=3, the right part [3, 6] is sorted.",
+      "step_index": 3,
+      "variables": {
+        "left": 15,
+        "mid_value": 3,
+        "right": 11
+      }
+    },
+    {
+      "active": [
+        4,
+        5,
+        6
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 29,
+        "cpp": 28,
+        "java": 29,
+        "py": 24
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 3
+      },
+      "narration": "Target 5 lies inside the sorted right part; set lo=4.",
+      "step_index": 4,
+      "variables": {
+        "hi": 6,
+        "lo": 4
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5
+      },
+      "narration": "Probe mid=5, which holds 8.",
+      "step_index": 5,
+      "variables": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5,
+        "value": 8
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 13,
+        "cpp": 12,
+        "java": 13,
+        "py": 10
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5
+      },
+      "narration": "Value 8 is not 5; decide which side remains sorted.",
+      "step_index": 6,
+      "variables": {
+        "mid": 5,
+        "target": 5,
+        "value": 8
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 21,
+        "cpp": 20,
+        "java": 21,
+        "py": 17
+      },
+      "markers": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5
+      },
+      "narration": "Since a[lo]=5 <= a[mid]=8, the left part [4, 5] is sorted.",
+      "step_index": 7,
+      "variables": {
+        "left": 5,
+        "mid_value": 8,
+        "right": 11
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 22,
+        "java": 23,
+        "py": 19
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 5
+      },
+      "narration": "Target 5 lies inside the sorted left part; set hi=4.",
+      "step_index": 8,
+      "variables": {
+        "hi": 4,
+        "lo": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 11,
+        "cpp": 10,
+        "java": 11,
+        "py": 8
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4
+      },
+      "narration": "Probe mid=4, which holds 5.",
+      "step_index": 9,
+      "variables": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 13,
+        "cpp": 12,
+        "java": 13,
+        "py": 10
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4
+      },
+      "narration": "Value 5 equals the target 5; the search succeeds.",
+      "step_index": 10,
+      "variables": {
+        "mid": 4,
+        "target": 5,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 14,
+        "cpp": 13,
+        "java": 14,
+        "py": 11
+      },
+      "markers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4,
+        "result": 4
+      },
+      "narration": "Return index 4.",
+      "step_index": 11,
+      "variables": {
+        "result": 4
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        15,
+        19,
+        22,
+        3,
+        5,
+        8,
+        11
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 49,
+        "java": 56,
+        "py": 37
+      },
+      "markers": {
+        "result": 4
+      },
+      "narration": "Search finished; the returned index is 4.",
+      "step_index": 12,
+      "variables": {
+        "result": 4,
+        "target": 5
+      }
+    }
+  ]
+}
