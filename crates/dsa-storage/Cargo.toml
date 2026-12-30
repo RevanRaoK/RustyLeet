@@ -1,0 +1,13 @@
+[package]
+name = "dsa-storage"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+dsa-core.workspace = true
+rusqlite.workspace = true
+dirs.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
