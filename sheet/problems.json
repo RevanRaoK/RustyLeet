@@ -8327,8 +8327,8 @@
   },
   {
     "id": 418,
-    "slug": "cheapest-staircase-ascent",
-    "title": "Cheapest Staircase Ascent",
+    "slug": "min-cost-climbing-stairs",
+    "title": "Min Cost Climbing Stairs",
     "description": "Given the toll for each stair, find the minimum total cost to reach the top when you may step up one or two stairs at a time.",
     "difficulty": "Easy",
     "tags": [
@@ -8347,8 +8347,8 @@
   },
   {
     "id": 419,
-    "slug": "divisor-game-winning-strategy",
-    "title": "Divisor Game Winning Strategy",
+    "slug": "divisor-game",
+    "title": "Divisor Game",
     "description": "Two players alternately swap a number for one of its proper divisors; decide whether the first mover has a winning strategy with optimal play.",
     "difficulty": "Easy",
     "tags": [
@@ -8367,8 +8367,8 @@
   },
   {
     "id": 420,
-    "slug": "single-trade-profit",
-    "title": "Single Trade Profit",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
     "description": "Given daily prices for one stock, compute the maximum profit from buying once and selling on a later day.",
     "difficulty": "Easy",
     "tags": [
@@ -8387,8 +8387,8 @@
   },
   {
     "id": 421,
-    "slug": "bit-counts-from-zero-to-n",
-    "title": "Bit Counts From Zero to N",
+    "slug": "counting-bits",
+    "title": "Counting Bits",
     "description": "For every integer from 0 through n, report how many set bits appear in its binary representation.",
     "difficulty": "Easy",
     "tags": [
@@ -8446,8 +8446,8 @@
   },
   {
     "id": 424,
-    "slug": "tribonacci-sequence-term",
-    "title": "Tribonacci Sequence Term",
+    "slug": "n-th-tribonacci-number",
+    "title": "N-th Tribonacci Number",
     "description": "Compute the n-th term of the Tribonacci sequence, whose next value adds the three preceding ones.",
     "difficulty": "Easy",
     "tags": [
@@ -8466,8 +8466,8 @@
   },
   {
     "id": 425,
-    "slug": "non-adjacent-house-loot",
-    "title": "Non-Adjacent House Loot",
+    "slug": "house-robber",
+    "title": "House Robber",
     "description": "Choose a subset of houses along a street to rob for maximum total value without selecting two adjacent homes.",
     "difficulty": "Medium",
     "tags": [
@@ -8486,8 +8486,8 @@
   },
   {
     "id": 426,
-    "slug": "circular-street-house-loot",
-    "title": "Circular Street House Loot",
+    "slug": "house-robber-ii",
+    "title": "House Robber II",
     "description": "Maximize loot from houses arranged in a circle, where the first and last homes are also considered adjacent.",
     "difficulty": "Medium",
     "tags": [
@@ -8506,8 +8506,8 @@
   },
   {
     "id": 427,
-    "slug": "digit-string-decodings",
-    "title": "Digit String Decodings",
+    "slug": "decode-ways",
+    "title": "Decode Ways",
     "description": "Count how many ways a numeric string can be decoded into letters using single-digit and valid two-digit mappings.",
     "difficulty": "Medium",
     "tags": [
@@ -8526,8 +8526,8 @@
   },
   {
     "id": 428,
-    "slug": "fewest-coins-for-amount",
-    "title": "Fewest Coins For Amount",
+    "slug": "coin-change",
+    "title": "Coin Change",
     "description": "Determine the smallest number of coins needed to total a target amount, or report that no combination works.",
     "difficulty": "Medium",
     "tags": [
@@ -8546,8 +8546,8 @@
   },
   {
     "id": 429,
-    "slug": "dictionary-sentence-segmentation",
-    "title": "Dictionary Sentence Segmentation",
+    "slug": "word-break",
+    "title": "Word Break",
     "description": "Decide whether a string can be split into one or more pieces that all belong to a supplied word dictionary.",
     "difficulty": "Medium",
     "tags": [
@@ -8566,8 +8566,8 @@
   },
   {
     "id": 430,
-    "slug": "two-non-overlapping-trades",
-    "title": "Two Non-Overlapping Trades",
+    "slug": "best-time-to-buy-and-sell-stock-iii",
+    "title": "Best Time to Buy and Sell Stock III",
     "description": "Given price history, find the best total profit obtainable from at most two sequential buy-and-sell transactions.",
     "difficulty": "Hard",
     "tags": [
@@ -8586,8 +8586,8 @@
   },
   {
     "id": 431,
-    "slug": "maximum-balloon-burst-score",
-    "title": "Maximum Balloon Burst Score",
+    "slug": "burst-balloons",
+    "title": "Burst Balloons",
     "description": "Choose the order of popping balloons to maximize the score gained from each pop and its current neighbors.",
     "difficulty": "Hard",
     "tags": [
@@ -8606,8 +8606,8 @@
   },
   {
     "id": 432,
-    "slug": "growing-binomial-triangle",
-    "title": "Growing Binomial Triangle",
+    "slug": "pascals-triangle",
+    "title": "Pascal's Triangle",
     "description": "Build the first n rows of Pascal's triangle using the rule that each interior entry is the sum of the two above it.",
     "difficulty": "Easy",
     "tags": [
@@ -8626,8 +8626,8 @@
   },
   {
     "id": 433,
-    "slug": "single-row-of-binomial-triangle",
-    "title": "Single Row Of Binomial Triangle",
+    "slug": "pascals-triangle-ii",
+    "title": "Pascal's Triangle II",
     "description": "Return only the n-th row of Pascal's triangle, using minimal extra workspace.",
     "difficulty": "Easy",
     "tags": [
@@ -8646,8 +8646,8 @@
   },
   {
     "id": 434,
-    "slug": "grid-paths-with-moves-right-down",
-    "title": "Grid Paths With Moves Right Down",
+    "slug": "unique-paths",
+    "title": "Unique Paths",
     "description": "Count the distinct paths from the top-left to the bottom-right corner of a grid when each move goes right or down.",
     "difficulty": "Medium",
     "tags": [
@@ -8666,8 +8666,8 @@
   },
   {
     "id": 435,
-    "slug": "grid-paths-with-obstacles",
-    "title": "Grid Paths With Obstacles",
+    "slug": "unique-paths-ii",
+    "title": "Unique Paths II",
     "description": "Count routes across a grid from start to finish while avoiding blocked cells, moving only right or down.",
     "difficulty": "Medium",
     "tags": [
@@ -8686,8 +8686,8 @@
   },
   {
     "id": 436,
-    "slug": "cheapest-grid-route",
-    "title": "Cheapest Grid Route",
+    "slug": "minimum-path-sum",
+    "title": "Minimum Path Sum",
     "description": "Find the path from a grid's top-left to bottom-right minimizing the sum of visited values, moving right or down.",
     "difficulty": "Medium",
     "tags": [
@@ -8706,8 +8706,8 @@
   },
   {
     "id": 437,
-    "slug": "largest-all-one-square-block",
-    "title": "Largest All-One Square Block",
+    "slug": "maximal-square",
+    "title": "Maximal Square",
     "description": "Determine the area of the biggest square submatrix containing only ones in a binary matrix.",
     "difficulty": "Medium",
     "tags": [
@@ -8726,8 +8726,8 @@
   },
   {
     "id": 438,
-    "slug": "lowest-cost-vertical-descent",
-    "title": "Lowest-Cost Vertical Descent",
+    "slug": "minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
     "description": "Find the least total cost of a top-to-bottom path through a grid where each step moves to an adjacent column in the next row.",
     "difficulty": "Medium",
     "tags": [
@@ -8746,8 +8746,8 @@
   },
   {
     "id": 439,
-    "slug": "dungeon-survival-minimum-strength",
-    "title": "Dungeon Survival Minimum Strength",
+    "slug": "dungeon-game",
+    "title": "Dungeon Game",
     "description": "Compute the minimum initial health required to traverse a grid from the start to the exit and keep health above zero.",
     "difficulty": "Hard",
     "tags": [
@@ -8766,8 +8766,8 @@
   },
   {
     "id": 440,
-    "slug": "two-walker-grid-harvest",
-    "title": "Two-Walker Grid Harvest",
+    "slug": "cherry-pickup",
+    "title": "Cherry Pickup",
     "description": "Send two collectors across a grid from start to end and back to gather the maximum total value of items.",
     "difficulty": "Hard",
     "tags": [
@@ -8786,8 +8786,8 @@
   },
   {
     "id": 441,
-    "slug": "longest-ascending-grid-trail",
-    "title": "Longest Ascending Grid Trail",
+    "slug": "longest-increasing-path-in-a-matrix",
+    "title": "Longest Increasing Path in a Matrix",
     "description": "Find the length of the longest strictly increasing path through a matrix using four-directional moves.",
     "difficulty": "Hard",
     "tags": [
@@ -8806,8 +8806,8 @@
   },
   {
     "id": 442,
-    "slug": "balanced-partition-sum",
-    "title": "Balanced Partition Sum",
+    "slug": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
     "description": "Check whether an integer collection can be divided into two groups whose sums are equal.",
     "difficulty": "Medium",
     "tags": [
@@ -8826,8 +8826,8 @@
   },
   {
     "id": 443,
-    "slug": "signed-expression-target-count",
-    "title": "Signed Expression Target Count",
+    "slug": "target-sum",
+    "title": "Target Sum",
     "description": "Count ways to assign plus or minus signs before all numbers so that the resulting expression equals a target.",
     "difficulty": "Medium",
     "tags": [
@@ -8846,8 +8846,8 @@
   },
   {
     "id": 444,
-    "slug": "binary-resource-knapsack",
-    "title": "Binary Resource Knapsack",
+    "slug": "ones-and-zeroes",
+    "title": "Ones and Zeroes",
     "description": "Select the largest number of binary strings whose combined counts of zeros and ones stay within two budgets.",
     "difficulty": "Medium",
     "tags": [
@@ -8866,8 +8866,8 @@
   },
   {
     "id": 445,
-    "slug": "coin-combination-count",
-    "title": "Coin Combination Count",
+    "slug": "coin-change-ii",
+    "title": "Coin Change II",
     "description": "Count the number of distinct coin combinations that add up to a target using an unlimited supply of each denomination.",
     "difficulty": "Medium",
     "tags": [
@@ -8886,8 +8886,8 @@
   },
   {
     "id": 446,
-    "slug": "minimal-stone-weight-difference",
-    "title": "Minimal Stone Weight Difference",
+    "slug": "last-stone-weight-ii",
+    "title": "Last Stone Weight II",
     "description": "Split a collection of stone weights into two groups to minimize the absolute difference between their total weights.",
     "difficulty": "Medium",
     "tags": [
@@ -8906,8 +8906,8 @@
   },
   {
     "id": 447,
-    "slug": "tallest-balanced-signboard",
-    "title": "Tallest Balanced Signboard",
+    "slug": "tallest-billboard",
+    "title": "Tallest Billboard",
     "description": "Use a set of steel rods in two equal-height supports to build the tallest signboard possible.",
     "difficulty": "Hard",
     "tags": [
@@ -8926,8 +8926,8 @@
   },
   {
     "id": 448,
-    "slug": "capital-bounded-scheme-count",
-    "title": "Capital-Bounded Scheme Count",
+    "slug": "profitable-schemes",
+    "title": "Profitable Schemes",
     "description": "Count subsets of projects whose total member requirement stays within n and whose combined profit reaches a goal.",
     "difficulty": "Hard",
     "tags": [
@@ -8946,8 +8946,8 @@
   },
   {
     "id": 449,
-    "slug": "harvest-k-coins-from-piles",
-    "title": "Harvest K Coins From Piles",
+    "slug": "maximum-value-of-k-coins-from-piles",
+    "title": "Maximum Value of K Coins From Piles",
     "description": "Draw exactly k coins from stacks, taking only from the top of each, to maximize the total value collected.",
     "difficulty": "Hard",
     "tags": [
@@ -8966,8 +8966,8 @@
   },
   {
     "id": 450,
-    "slug": "length-of-longest-increasing-subsequence",
-    "title": "Length Of Longest Increasing Subsequence",
+    "slug": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
     "description": "Determine the length of the longest strictly increasing subsequence that can be selected from an array.",
     "difficulty": "Medium",
     "tags": [
@@ -8986,8 +8986,8 @@
   },
   {
     "id": 451,
-    "slug": "longest-shared-subsequence",
-    "title": "Longest Shared Subsequence",
+    "slug": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
     "description": "Find the length of the longest subsequence that appears in both of two given strings in the same order.",
     "difficulty": "Medium",
     "tags": [
@@ -9006,8 +9006,8 @@
   },
   {
     "id": 452,
-    "slug": "longest-palindromic-subsequence-size",
-    "title": "Longest Palindromic Subsequence Size",
+    "slug": "longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
     "description": "Compute the maximum length of a palindromic subsequence formed from the characters of a string.",
     "difficulty": "Medium",
     "tags": [
@@ -9026,8 +9026,8 @@
   },
   {
     "id": 453,
-    "slug": "minimum-string-edit-distance",
-    "title": "Minimum String Edit Distance",
+    "slug": "edit-distance",
+    "title": "Edit Distance",
     "description": "Find the fewest single-character insertion, deletion, or replacement steps needed to turn one string into another.",
     "difficulty": "Medium",
     "tags": [
@@ -9066,8 +9066,8 @@
   },
   {
     "id": 455,
-    "slug": "subsequence-membership-check",
-    "title": "Subsequence Membership Check",
+    "slug": "is-subsequence",
+    "title": "Is Subsequence",
     "description": "Determine whether one string can be obtained by removing some characters from another without reordering the rest.",
     "difficulty": "Easy",
     "tags": [
@@ -9086,8 +9086,8 @@
   },
   {
     "id": 456,
-    "slug": "longest-adjacent-increasing-run",
-    "title": "Longest Adjacent Increasing Run",
+    "slug": "longest-continuous-increasing-subsequence",
+    "title": "Longest Continuous Increasing Subsequence",
     "description": "Find the maximum length of a contiguous strictly increasing stretch within a sequence of integers.",
     "difficulty": "Easy",
     "tags": [
@@ -9106,8 +9106,8 @@
   },
   {
     "id": 457,
-    "slug": "distinct-subsequence-occurrences",
-    "title": "Distinct Subsequence Occurrences",
+    "slug": "distinct-subsequences",
+    "title": "Distinct Subsequences",
     "description": "Count how many distinct index-based subsequences of one string equal a target string.",
     "difficulty": "Hard",
     "tags": [
@@ -9126,8 +9126,8 @@
   },
   {
     "id": 458,
-    "slug": "nested-envelope-stack",
-    "title": "Nested Envelope Stack",
+    "slug": "russian-doll-envelopes",
+    "title": "Russian Doll Envelopes",
     "description": "Determine the maximum number of envelopes that can be nested inside one another by width and height.",
     "difficulty": "Hard",
     "tags": [
@@ -9146,8 +9146,8 @@
   },
   {
     "id": 459,
-    "slug": "equal-sum-subset-groups",
-    "title": "Equal-Sum Subset Groups",
+    "slug": "partition-to-k-equal-sum-subsets",
+    "title": "Partition to K Equal Sum Subsets",
     "description": "Decide whether all elements of an array can be partitioned into k groups that each have the same total sum.",
     "difficulty": "Medium",
     "tags": [
@@ -9166,8 +9166,8 @@
   },
   {
     "id": 460,
-    "slug": "matchsticks-into-square",
-    "title": "Matchsticks Into Square",
+    "slug": "matchsticks-to-square",
+    "title": "Matchsticks to Square",
     "description": "Check whether every matchstick can be used exactly once to form the four equal sides of a square.",
     "difficulty": "Medium",
     "tags": [
@@ -9186,8 +9186,8 @@
   },
   {
     "id": 461,
-    "slug": "beautiful-permutation-count",
-    "title": "Beautiful Permutation Count",
+    "slug": "beautiful-arrangement",
+    "title": "Beautiful Arrangement",
     "description": "Count permutations of 1 through n where every position is either divisible by its value or divides it.",
     "difficulty": "Medium",
     "tags": [
@@ -9206,8 +9206,8 @@
   },
   {
     "id": 462,
-    "slug": "guessing-game-win-check",
-    "title": "Guessing Game Win Check",
+    "slug": "can-i-win",
+    "title": "Can I Win",
     "description": "Given a pool of usable numbers and a target total, decide whether the first player can force the running sum to reach the target.",
     "difficulty": "Medium",
     "tags": [
@@ -9226,8 +9226,8 @@
   },
   {
     "id": 463,
-    "slug": "stickers-needed-for-target",
-    "title": "Stickers Needed For Target",
+    "slug": "stickers-to-spell-word",
+    "title": "Stickers to Spell Word",
     "description": "Find the minimum number of sticker sheets needed to assemble a target word when each sheet's letters can be rearranged.",
     "difficulty": "Hard",
     "tags": [
@@ -9246,8 +9246,8 @@
   },
   {
     "id": 464,
-    "slug": "shortest-tour-visiting-every-node",
-    "title": "Shortest Tour Visiting Every Node",
+    "slug": "shortest-path-visiting-all-nodes",
+    "title": "Shortest Path Visiting All Nodes",
     "description": "Find the length of the shortest walk in an undirected connected graph that visits every vertex at least once.",
     "difficulty": "Hard",
     "tags": [
