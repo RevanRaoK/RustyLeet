@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Stack with push and pop items beside a queue with front and back access</title>
+  <path d="M28 18 V78 H78 V18" stroke="#7D7D7D" stroke-width="2"/>
+  <rect x="34" y="60" width="38" height="14" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="34" y="42" width="38" height="14" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="34" y="24" width="38" height="14" rx="3" stroke="#BF2E1A" stroke-width="2"/>
+  <path d="M53 6 V20 M48 15 L53 20 L58 15" stroke="#BF2E1A" stroke-width="2"/>
+  <line x1="110" y1="34" x2="188" y2="34" stroke="#8F5405" stroke-width="2"/>
+  <line x1="110" y1="64" x2="188" y2="64" stroke="#8F5405" stroke-width="2"/>
+  <rect x="116" y="39" width="16" height="20" rx="3" stroke="#8F5405" stroke-width="1.8"/>
+  <rect x="136" y="39" width="16" height="20" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="156" y="39" width="16" height="20" rx="3" stroke="#BF2E1A" stroke-width="1.8"/>
+  <path d="M98 49 H110 M104 44 L110 49 L104 54" stroke="#8F5405" stroke-width="2"/>
+  <path d="M176 49 H208 M202 44 L208 49 L202 54" stroke="#7D7D7D" stroke-width="2"/>
+</svg>

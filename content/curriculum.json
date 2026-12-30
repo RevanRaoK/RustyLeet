@@ -1,0 +1,628 @@
+{
+  "volumes": [
+    {
+      "number": 0,
+      "slug": "foundations",
+      "title": "Foundations",
+      "summary": "Core mental models for measuring cost and using memory efficiently before writing algorithmic code.",
+      "chapters": [
+        {
+          "slug": "foundations/big-o-constraints",
+          "title": "Big-O & Constraints",
+          "summary": "Translate input bounds into a target time budget and identify which operations dominate a solution.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "foundations/big-o-constraints"
+        },
+        {
+          "slug": "foundations/memory-cache",
+          "title": "Memory & Cache",
+          "summary": "Reason about memory layout, cache lines, and why locality changes real runtime.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "foundations/memory-cache"
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "slug": "complexity",
+      "title": "Complexity & Analysis",
+      "summary": "Tools for predicting runtime and proving why a chosen approach scales.",
+      "chapters": [
+        {
+          "slug": "complexity/amortized-analysis",
+          "title": "Amortized Analysis",
+          "summary": "Average work over a sequence of operations to explain structures that occasionally pay a large cost.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "complexity/amortized-analysis"
+        },
+        {
+          "slug": "complexity/recurrences",
+          "title": "Recurrences",
+          "summary": "Set up and solve divide-and-conquer recurrences with the master theorem and recursion trees.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "complexity/recurrences"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "math",
+      "title": "Math & Bit Manipulation",
+      "summary": "Arithmetic and binary tricks that simplify counting, parity, and modular problems.",
+      "chapters": [
+        {
+          "slug": "math/bit-manipulation",
+          "title": "Bit Manipulation",
+          "summary": "Use bitwise operators, shifts, and masks to solve parity and subset problems compactly.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "math/bit-manipulation"
+        },
+        {
+          "slug": "math/number-theory",
+          "title": "Number Theory",
+          "summary": "Work with divisibility, primes, sieve tables, and greatest common divisors.",
+          "est_minutes": 15,
+          "advanced": false,
+          "snippet_dir": "math/number-theory"
+        },
+        {
+          "slug": "math/modular-arithmetic",
+          "title": "Modular Arithmetic",
+          "summary": "Apply modular addition, multiplication, inverses, and fast exponentiation without overflow.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "math/modular-arithmetic"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "arrays",
+      "title": "Arrays & Prefix Sums",
+      "summary": "Contiguous data patterns for fast range queries and batched updates.",
+      "chapters": [
+        {
+          "slug": "arrays/array-basics",
+          "title": "Array Basics",
+          "summary": "Index, traverse, and mutate contiguous storage while keeping bounds and invariants clear.",
+          "est_minutes": 10,
+          "advanced": false,
+          "snippet_dir": "arrays/array-basics"
+        },
+        {
+          "slug": "arrays/prefix-sum",
+          "title": "Prefix Sum",
+          "summary": "Precompute cumulative totals so range sums and counts answer in constant time.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "arrays/prefix-sum"
+        },
+        {
+          "slug": "arrays/difference-arrays",
+          "title": "Difference Arrays",
+          "summary": "Batch many range updates and recover final values with one sweep.",
+          "est_minutes": 15,
+          "advanced": false,
+          "snippet_dir": "arrays/difference-arrays"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "two-pointers",
+      "title": "Two Pointers & Sliding Window",
+      "summary": "Pointer choreography for searching, scanning, and optimizing subarrays.",
+      "chapters": [
+        {
+          "slug": "two-pointers/opposite-ends",
+          "title": "Opposite Ends",
+          "summary": "Converge two indices from both boundaries to prune a search space safely.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "two-pointers/opposite-ends"
+        },
+        {
+          "slug": "two-pointers/fixed-window",
+          "title": "Fixed Window",
+          "summary": "Maintain a constant-width window and update its aggregate incrementally.",
+          "est_minutes": 15,
+          "advanced": false,
+          "snippet_dir": "two-pointers/fixed-window"
+        },
+        {
+          "slug": "two-pointers/variable-window",
+          "title": "Variable Window",
+          "summary": "Grow and shrink a window under a monotonic constraint to find optimal ranges.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "two-pointers/variable-window"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "strings",
+      "title": "Strings & Hashing",
+      "summary": "Text processing fundamentals paired with hash-based lookup and substring comparison.",
+      "chapters": [
+        {
+          "slug": "strings/string-basics",
+          "title": "String Basics",
+          "summary": "Represent, scan, and compare character sequences in linear time.",
+          "est_minutes": 10,
+          "advanced": false,
+          "snippet_dir": "strings/string-basics"
+        },
+        {
+          "slug": "strings/hash-maps-sets",
+          "title": "Hash Maps & Sets",
+          "summary": "Trade memory for expected constant-time membership, counting, and grouping.",
+          "est_minutes": 15,
+          "advanced": false,
+          "snippet_dir": "strings/hash-maps-sets"
+        },
+        {
+          "slug": "strings/prefix-hashing",
+          "title": "Prefix Hashing",
+          "summary": "Build rolling hash prefixes to compare substrings quickly while tracking collisions.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "strings/prefix-hashing"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "binary-search",
+      "title": "Binary Search",
+      "summary": "Divide a monotone search space until the answer is isolated.",
+      "chapters": [
+        {
+          "slug": "binary-search/sorted-arrays",
+          "title": "Sorted Arrays",
+          "summary": "Halve the candidate interval on sorted data using a clear loop invariant.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "binary-search/sorted-arrays"
+        },
+        {
+          "slug": "binary-search/search-on-answer",
+          "title": "Search on Answer",
+          "summary": "Binary search a monotonic feasibility check over a numeric answer range.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "binary-search/search-on-answer"
+        },
+        {
+          "slug": "binary-search/rotated-arrays",
+          "title": "Rotated Arrays",
+          "summary": "Locate rotations and search them by deciding which half stays sorted.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "binary-search/rotated-arrays"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "sorting",
+      "title": "Sorting & Recursion",
+      "summary": "Recursive problem solving and the sorting algorithms that power it.",
+      "chapters": [
+        {
+          "slug": "sorting/recursion-basics",
+          "title": "Recursion Basics",
+          "summary": "Break problems into smaller calls and design base cases that always terminate.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "sorting/recursion-basics"
+        },
+        {
+          "slug": "sorting/merge-sort",
+          "title": "Merge Sort",
+          "summary": "Recursively sort halves and merge them in linear time for stable ordering.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "sorting/merge-sort"
+        },
+        {
+          "slug": "sorting/quick-sort",
+          "title": "Quick Sort",
+          "summary": "Partition around pivots and control worst-case behavior with careful pivot choice.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "sorting/quick-sort"
+        },
+        {
+          "slug": "sorting/inversions-count",
+          "title": "Inversions Count",
+          "summary": "Count out-of-order pairs during merge sort in O(n log n) time.",
+          "est_minutes": 20,
+          "advanced": true,
+          "snippet_dir": "sorting/inversions-count"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "linked-list",
+      "title": "Linked Lists",
+      "summary": "Pointer-based sequences and the classic in-place manipulation patterns.",
+      "chapters": [
+        {
+          "slug": "linked-list/singly-list",
+          "title": "Singly Linked List",
+          "summary": "Build, traverse, and splice one-way node chains using pointer updates.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "linked-list/singly-list"
+        },
+        {
+          "slug": "linked-list/reversal-patterns",
+          "title": "Reversal Patterns",
+          "summary": "Reverse full lists, sublists, and groups by rewiring links in place.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "linked-list/reversal-patterns"
+        },
+        {
+          "slug": "linked-list/fast-slow-cycle",
+          "title": "Fast & Slow Cycle",
+          "summary": "Use two-step pointers to find middle nodes, cycles, and entry points.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "linked-list/fast-slow-cycle"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "stacks",
+      "title": "Stacks & Monotonic Stacks",
+      "summary": "Last-in-first-out structures for nesting, ordering, and expression work.",
+      "chapters": [
+        {
+          "slug": "stacks/stack-basics",
+          "title": "Stack Basics",
+          "summary": "Push and pop a last-in-first-out structure and model nested operations.",
+          "est_minutes": 10,
+          "advanced": false,
+          "snippet_dir": "stacks/stack-basics"
+        },
+        {
+          "slug": "stacks/monotonic-stack",
+          "title": "Monotonic Stack",
+          "summary": "Maintain ordered candidates to find next greater or smaller elements in one pass.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "stacks/monotonic-stack"
+        },
+        {
+          "slug": "stacks/expression-parsing",
+          "title": "Expression Parsing",
+          "summary": "Evaluate infix and postfix expressions with stacks and operator precedence rules.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "stacks/expression-parsing"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "slug": "queues",
+      "title": "Queues & Deques",
+      "summary": "Ordered waiting lines and double-ended structures for window problems.",
+      "chapters": [
+        {
+          "slug": "queues/queue-deque",
+          "title": "Queue & Deque",
+          "summary": "Manage first-in-first-out and double-ended sequences with O(1) ends.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "queues/queue-deque"
+        },
+        {
+          "slug": "queues/sliding-window-maximum",
+          "title": "Sliding Window Maximum",
+          "summary": "Keep a monotonic deque of indices to report window maxima in amortized O(1).",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "queues/sliding-window-maximum"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "slug": "trees",
+      "title": "Binary Trees & BST",
+      "summary": "Hierarchical traversal, subtree aggregation, and search tree invariants.",
+      "chapters": [
+        {
+          "slug": "trees/binary-tree-traversals",
+          "title": "Binary Tree Traversals",
+          "summary": "Visit nodes in preorder, inorder, postorder, and level order.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "trees/binary-tree-traversals"
+        },
+        {
+          "slug": "trees/dfs-patterns",
+          "title": "DFS Patterns",
+          "summary": "Pass state down and return aggregates up to solve path and subtree problems.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "trees/dfs-patterns"
+        },
+        {
+          "slug": "trees/bfs-level-order",
+          "title": "BFS Level Order",
+          "summary": "Process a tree layer by layer to answer depth and breadth questions.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "trees/bfs-level-order"
+        },
+        {
+          "slug": "trees/bst-operations",
+          "title": "BST Operations",
+          "summary": "Insert, delete, search, and validate binary search tree ordering invariants.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "trees/bst-operations"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "slug": "heaps-tries",
+      "title": "Heaps, Priority Queues & Tries",
+      "summary": "Priority-driven selection and prefix trees for text lookup.",
+      "chapters": [
+        {
+          "slug": "heaps-tries/heap-basics",
+          "title": "Heap Basics",
+          "summary": "Maintain a binary heap and reason about sift-up, sift-down, and heapify.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "heaps-tries/heap-basics"
+        },
+        {
+          "slug": "heaps-tries/top-k-patterns",
+          "title": "Top-K Patterns",
+          "summary": "Use bounded heaps to keep the k smallest or largest items streaming.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "heaps-tries/top-k-patterns"
+        },
+        {
+          "slug": "heaps-tries/prefix-trie",
+          "title": "Prefix Trie",
+          "summary": "Store words in a character tree for fast lookups and prefix queries.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "heaps-tries/prefix-trie"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "slug": "advanced-trees",
+      "title": "Segment & Fenwick Trees",
+      "summary": "Advanced index structures for fast range aggregation and point updates.",
+      "chapters": [
+        {
+          "slug": "advanced-trees/segment-tree",
+          "title": "Segment Tree",
+          "summary": "Build a tree of aggregates for range queries with point or lazy updates.",
+          "est_minutes": 22,
+          "advanced": true,
+          "snippet_dir": "advanced-trees/segment-tree"
+        },
+        {
+          "slug": "advanced-trees/fenwick-tree",
+          "title": "Fenwick Tree",
+          "summary": "Use a compact index tree to maintain prefix sums with point updates.",
+          "est_minutes": 20,
+          "advanced": true,
+          "snippet_dir": "advanced-trees/fenwick-tree"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "slug": "greedy",
+      "title": "Greedy & Intervals",
+      "summary": "Local-choice algorithms and interval sweeps backed by exchange proofs.",
+      "chapters": [
+        {
+          "slug": "greedy/greedy-exchange",
+          "title": "Greedy Exchange",
+          "summary": "Prove greedy choices with exchange arguments before trusting local decisions.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "greedy/greedy-exchange"
+        },
+        {
+          "slug": "greedy/interval-scheduling",
+          "title": "Interval Scheduling",
+          "summary": "Select the most non-overlapping intervals by finishing time.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "greedy/interval-scheduling"
+        },
+        {
+          "slug": "greedy/merge-intervals",
+          "title": "Merge Intervals",
+          "summary": "Sort by start, then sweep and combine overlapping ranges.",
+          "est_minutes": 14,
+          "advanced": false,
+          "snippet_dir": "greedy/merge-intervals"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "slug": "graphs",
+      "title": "Graphs",
+      "summary": "Representing relationships and traversing networks, orders, and shortest paths.",
+      "chapters": [
+        {
+          "slug": "graphs/graph-representations",
+          "title": "Graph Representations",
+          "summary": "Choose adjacency lists or matrices and model directed and undirected edges.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "graphs/graph-representations"
+        },
+        {
+          "slug": "graphs/bfs-dfs",
+          "title": "BFS & DFS",
+          "summary": "Explore reachable vertices in breadth or depth order with visit tracking.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "graphs/bfs-dfs"
+        },
+        {
+          "slug": "graphs/topological-sort",
+          "title": "Topological Sort",
+          "summary": "Order directed acyclic graphs with Kahn's queue or postorder DFS.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "graphs/topological-sort"
+        },
+        {
+          "slug": "graphs/union-find",
+          "title": "Union-Find",
+          "summary": "Maintain disjoint sets with path compression and union by rank or size.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "graphs/union-find"
+        },
+        {
+          "slug": "graphs/dijkstra-mst",
+          "title": "Dijkstra & MST",
+          "summary": "Find shortest paths with a priority queue and spanning trees with cut-safe edges.",
+          "est_minutes": 22,
+          "advanced": false,
+          "snippet_dir": "graphs/dijkstra-mst"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "slug": "dp",
+      "title": "Dynamic Programming",
+      "summary": "State design and transition tables for optimization and counting.",
+      "chapters": [
+        {
+          "slug": "dp/1d-dp",
+          "title": "1D DP",
+          "summary": "Define one-dimensional states and transitions for sequences like stairs and robberies.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "dp/1d-dp"
+        },
+        {
+          "slug": "dp/grid-dp",
+          "title": "Grid DP",
+          "summary": "Count or optimize paths across a matrix with directional transitions and border bases.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "dp/grid-dp"
+        },
+        {
+          "slug": "dp/knapsack",
+          "title": "Knapsack",
+          "summary": "Choose items under a capacity budget with 0/1 and unbounded variants.",
+          "est_minutes": 20,
+          "advanced": false,
+          "snippet_dir": "dp/knapsack"
+        },
+        {
+          "slug": "dp/lis-lcs",
+          "title": "LIS & LCS",
+          "summary": "Find longest increasing subsequences and common subsequences with state tables.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "dp/lis-lcs"
+        },
+        {
+          "slug": "dp/bitmask-dp",
+          "title": "Bitmask DP",
+          "summary": "Encode small visited sets in integer masks to traverse subset state spaces.",
+          "est_minutes": 24,
+          "advanced": true,
+          "snippet_dir": "dp/bitmask-dp"
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "slug": "backtracking",
+      "title": "Backtracking",
+      "summary": "Systematic search over decision trees with pruning and undo.",
+      "chapters": [
+        {
+          "slug": "backtracking/subsets-combinations",
+          "title": "Subsets & Combinations",
+          "summary": "Generate subset and combination families by deciding include-or-skip per index.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "backtracking/subsets-combinations"
+        },
+        {
+          "slug": "backtracking/permutations",
+          "title": "Permutations",
+          "summary": "Build all orderings by swapping or marking used elements.",
+          "est_minutes": 16,
+          "advanced": false,
+          "snippet_dir": "backtracking/permutations"
+        },
+        {
+          "slug": "backtracking/grid-search",
+          "title": "Grid Search",
+          "summary": "Search word paths and regions on grids with visit guards and pruning.",
+          "est_minutes": 18,
+          "advanced": false,
+          "snippet_dir": "backtracking/grid-search"
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "slug": "revision",
+      "title": "Interview Revision Patterns",
+      "summary": "Consolidation drills that connect patterns and sharpen interview execution.",
+      "chapters": [
+        {
+          "slug": "revision/pattern-checklist",
+          "title": "Pattern Checklist",
+          "summary": "Map problem signals to the right data structure and algorithmic pattern quickly.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "revision/pattern-checklist"
+        },
+        {
+          "slug": "revision/complexity-tradeoffs",
+          "title": "Complexity Tradeoffs",
+          "summary": "Compare time and space options under interview constraints and pick defensibly.",
+          "est_minutes": 12,
+          "advanced": false,
+          "snippet_dir": "revision/complexity-tradeoffs"
+        },
+        {
+          "slug": "revision/mock-interview-drills",
+          "title": "Mock Interview Drills",
+          "summary": "Practice timed problem solving with narration, edge checks, and verification.",
+          "est_minutes": 20,
+          "advanced": false,
+          "snippet_dir": "revision/mock-interview-drills"
+        }
+      ]
+    }
+  ]
+}

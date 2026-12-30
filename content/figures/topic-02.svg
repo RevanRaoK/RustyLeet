@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Array cells with a sliding window over a contiguous range</title>
+  <rect x="24" y="36" width="26" height="28" rx="4" stroke="#7D7D7D" stroke-width="1.8"/>
+  <rect x="54" y="36" width="26" height="28" rx="4" stroke="#BF2E1A" stroke-width="2"/>
+  <rect x="84" y="36" width="26" height="28" rx="4" stroke="#BF2E1A" stroke-width="2"/>
+  <rect x="114" y="36" width="26" height="28" rx="4" stroke="#BF2E1A" stroke-width="2"/>
+  <rect x="144" y="36" width="26" height="28" rx="4" stroke="#7D7D7D" stroke-width="1.8"/>
+  <rect x="50" y="28" width="94" height="44" rx="8" stroke="#8F5405" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M150 18 H190 M184 13 L190 18 L184 23" stroke="#8F5405" stroke-width="2"/>
+  <path d="M60 80 V90 M56 86 L60 90 L64 86" stroke="#BF2E1A" stroke-width="2"/>
+  <path d="M136 80 V90 M132 86 L136 90 L140 86" stroke="#BF2E1A" stroke-width="2"/>
+</svg>

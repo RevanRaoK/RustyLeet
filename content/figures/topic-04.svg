@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Merge sort divide-and-conquer tree splitting and merging ranges</title>
+  <rect x="84" y="8" width="52" height="16" rx="4" stroke="#BF2E1A" stroke-width="2.2"/>
+  <path d="M110 24 L54 38 M110 24 L166 38" stroke="#7D7D7D" stroke-width="1.8"/>
+  <rect x="28" y="38" width="52" height="16" rx="4" stroke="#8F5405" stroke-width="2"/>
+  <rect x="140" y="38" width="52" height="16" rx="4" stroke="#7D7D7D" stroke-width="2"/>
+  <path d="M54 54 L32 68 M54 54 L80 68 M166 54 L128 68 M166 54 L176 68" stroke="#7D7D7D" stroke-width="1.8"/>
+  <rect x="10" y="68" width="44" height="16" rx="4" stroke="#8F5405" stroke-width="1.8"/>
+  <rect x="58" y="68" width="44" height="16" rx="4" stroke="#BF2E1A" stroke-width="1.8"/>
+  <rect x="106" y="68" width="44" height="16" rx="4" stroke="#7D7D7D" stroke-width="1.8"/>
+  <rect x="154" y="68" width="44" height="16" rx="4" stroke="#8F5405" stroke-width="1.8"/>
+</svg>

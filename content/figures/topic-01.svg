@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Growth curves comparing linear, quadratic, and exponential growth</title>
+  <line x1="26" y1="82" x2="198" y2="82" stroke="#7D7D7D" stroke-width="1.8"/>
+  <line x1="26" y1="82" x2="26" y2="12" stroke="#7D7D7D" stroke-width="1.8"/>
+  <line x1="26" y1="80" x2="194" y2="66" stroke="#7D7D7D" stroke-width="2"/>
+  <path d="M26 80 Q 118 78 194 36" stroke="#8F5405" stroke-width="2.2"/>
+  <path d="M26 80 C 96 79 132 64 188 14" stroke="#BF2E1A" stroke-width="2.4"/>
+  <circle cx="194" cy="66" r="3" fill="#7D7D7D"/>
+  <circle cx="194" cy="36" r="3" fill="#8F5405"/>
+  <circle cx="188" cy="14" r="3.5" fill="#BF2E1A"/>
+</svg>

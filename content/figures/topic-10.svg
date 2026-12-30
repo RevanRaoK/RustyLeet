@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Dynamic programming grid with transitions from the top and left cells</title>
+  <rect x="48" y="12" width="28" height="16" rx="3" stroke="#8F5405" stroke-width="2"/>
+  <rect x="84" y="12" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="120" y="12" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="156" y="12" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="48" y="36" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="84" y="36" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="120" y="36" width="28" height="16" rx="3" stroke="#BF2E1A" stroke-width="2.2"/>
+  <rect x="156" y="36" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="48" y="60" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="84" y="60" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="120" y="60" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <rect x="156" y="60" width="28" height="16" rx="3" stroke="#7D7D7D" stroke-width="1.6"/>
+  <path d="M134 29 V35 M131 32 L134 35 L137 32" stroke="#8F5405" stroke-width="1.8"/>
+  <path d="M113 44 H119 M116 41 L119 44 L116 47" stroke="#8F5405" stroke-width="1.8"/>
+  <path d="M134 53 V59 M131 56 L134 59 L137 56" stroke="#BF2E1A" stroke-width="1.8"/>
+</svg>

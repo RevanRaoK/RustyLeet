@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Linked list nodes connected by pointers with a cycle back to an earlier node</title>
+  <circle cx="34" cy="48" r="14" stroke="#7D7D7D" stroke-width="1.8"/>
+  <circle cx="86" cy="48" r="14" stroke="#BF2E1A" stroke-width="2.2"/>
+  <circle cx="138" cy="48" r="14" stroke="#7D7D7D" stroke-width="1.8"/>
+  <circle cx="190" cy="48" r="14" stroke="#8F5405" stroke-width="2"/>
+  <path d="M48 48 H72 M66 43 L72 48 L66 53" stroke="#BF2E1A" stroke-width="2"/>
+  <path d="M100 48 H124 M118 43 L124 48 L118 53" stroke="#BF2E1A" stroke-width="2"/>
+  <path d="M152 48 H176 M170 43 L176 48 L170 53" stroke="#BF2E1A" stroke-width="2"/>
+  <path d="M190 62 C 174 88 94 88 86 62 M80 66 L86 62 L90 67" stroke="#8F5405" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="34" cy="48" r="3" fill="#7D7D7D"/>
+  <circle cx="86" cy="48" r="3" fill="#BF2E1A"/>
+  <circle cx="138" cy="48" r="3" fill="#7D7D7D"/>
+  <circle cx="190" cy="48" r="3" fill="#8F5405"/>
+</svg>

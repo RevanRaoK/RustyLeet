@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Weighted graph with a highlighted shortest path between two vertices</title>
+  <line x1="40" y1="57" x2="72" y2="31" stroke="#BF2E1A" stroke-width="2.4"/>
+  <line x1="86" y1="26" x2="120" y2="26" stroke="#BF2E1A" stroke-width="2.4"/>
+  <line x1="135" y1="31" x2="161" y2="49" stroke="#BF2E1A" stroke-width="2.4"/>
+  <line x1="42" y1="64" x2="107" y2="76" stroke="#7D7D7D" stroke-width="1.6"/>
+  <line x1="83" y1="33" x2="110" y2="72" stroke="#7D7D7D" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <line x1="120" y1="76" x2="161" y2="57" stroke="#7D7D7D" stroke-width="1.6"/>
+  <circle cx="34" cy="62" r="8" fill="#BF2E1A" stroke="#BF2E1A" stroke-width="1.8"/>
+  <circle cx="78" cy="26" r="8" stroke="#BF2E1A" stroke-width="2"/>
+  <circle cx="128" cy="26" r="8" stroke="#BF2E1A" stroke-width="2"/>
+  <circle cx="168" cy="54" r="8" stroke="#8F5405" stroke-width="2.2"/>
+  <circle cx="114" cy="78" r="7" stroke="#7D7D7D" stroke-width="1.6"/>
+  <circle cx="168" cy="54" r="3" fill="#8F5405"/>
+</svg>

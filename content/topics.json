@@ -1,0 +1,100 @@
+{
+  "topics": [
+    {
+      "id": "t01",
+      "title": "Big-O & Complexity",
+      "blurb": "Estimate how runtime and memory grow with input size, then choose an approach that fits the limits.",
+      "volume_slug": "foundations",
+      "art": "figures/topic-01.svg",
+      "advanced": false
+    },
+    {
+      "id": "t02",
+      "title": "Arrays & Sliding Window",
+      "blurb": "Scan contiguous ranges with prefix aggregates and moving windows that stay linear.",
+      "volume_slug": "arrays",
+      "art": "figures/topic-02.svg",
+      "advanced": false
+    },
+    {
+      "id": "t03",
+      "title": "Hash Tables",
+      "blurb": "Turn keys into buckets for fast counting, lookup, and grouping.",
+      "volume_slug": "strings",
+      "art": "figures/topic-03.svg",
+      "advanced": false
+    },
+    {
+      "id": "t04",
+      "title": "Sorting & Merge Sort",
+      "blurb": "Compare ordering strategies, stability, partitioning, and divide-and-conquer merges.",
+      "volume_slug": "sorting",
+      "art": "figures/topic-04.svg",
+      "advanced": false
+    },
+    {
+      "id": "t05",
+      "title": "Binary Search",
+      "blurb": "Narrow monotone ranges by half to locate values or prove feasibility.",
+      "volume_slug": "binary-search",
+      "art": "figures/topic-05.svg",
+      "advanced": false
+    },
+    {
+      "id": "t06",
+      "title": "Linked Lists",
+      "blurb": "Follow pointers through node chains and reshape them with reversals and cycle checks.",
+      "volume_slug": "linked-list",
+      "art": "figures/topic-06.svg",
+      "advanced": false
+    },
+    {
+      "id": "t07",
+      "title": "Stacks & Queues",
+      "blurb": "Use linear structures with strict access ends for nesting, scheduling, and window queues.",
+      "volume_slug": "stacks",
+      "art": "figures/topic-07.svg",
+      "advanced": false
+    },
+    {
+      "id": "t08",
+      "title": "Trees & Heaps",
+      "blurb": "Traverse branching structures and keep priorities ordered with binary heaps.",
+      "volume_slug": "trees",
+      "art": "figures/topic-08.svg",
+      "advanced": false
+    },
+    {
+      "id": "t09",
+      "title": "Graphs & Shortest Paths",
+      "blurb": "Model connections, search reachable nodes, and compute shortest or spanning routes.",
+      "volume_slug": "graphs",
+      "art": "figures/topic-09.svg",
+      "advanced": false
+    },
+    {
+      "id": "t10",
+      "title": "Dynamic Programming",
+      "blurb": "Break hard optimizations into overlapping subproblems and store resolved states.",
+      "volume_slug": "dp",
+      "art": "figures/topic-10.svg",
+      "advanced": false
+    },
+    {
+      "id": "t11",
+      "title": "Greedy & Intervals",
+      "blurb": "Make locally optimal choices with proof and sweep sorted intervals cleanly.",
+      "volume_slug": "greedy",
+      "art": "figures/topic-11.svg",
+      "advanced": false
+    },
+    {
+      "id": "t12",
+      "title": "Strings & Tries",
+      "blurb": "Match, hash, and store text efficiently with prefix trees and string algorithms.",
+      "volume_slug": "heaps-tries",
+      "art": "figures/topic-12.svg",
+      "advanced": true
+    }
+  ]
+}
