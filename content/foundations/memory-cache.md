@@ -224,15 +224,17 @@ exactly one miss, because lines are visited in increasing order and never
 returned to. The number of covered lines is `floor((total - 1) / L) + 1`, which
 equals `ceil(total / L)` for `total > 0`.
 
-For the column-major walk, consider any column `col` and two consecutive rows
-`row` and `row + 1`. Their addresses are `row * cols + col` and
-`(row + 1) * cols + col`, which differ by exactly `cols`. If `cols >= L`, those
-two addresses never share a line, so every row step in every column changes
-line and the miss count reaches `rows * cols`. For the 4x4 example with
-`L = 4`, this gives 16 misses, matching the trace. When `cols < L`, some
-consecutive column entries can share a line, and the count depends on how the
-row width and line size align, which is why the snippet simulates the walk
-instead of using a single closed formula.
+For the column-major walk with at least two rows (`rows >= 2`), consider any
+column `col` and two consecutive rows `row` and `row + 1`. Their addresses are
+`row * cols + col` and `(row + 1) * cols + col`, which differ by exactly `cols`.
+If `cols >= L`, those two addresses never share a line, so every row step in
+every column changes line and the miss count reaches `rows * cols`. For the 4x4
+example with `L = 4`, this gives 16 misses, matching the trace. With a single
+row (`rows = 1`), both walks scan the same row in address order and report
+`ceil(cols / L)` misses. When `cols < L` (and `rows >= 2`), some consecutive
+column entries can share a line, and the count depends on how the row width and
+line size align, which is why the snippet simulates the walk instead of using a
+single closed formula.
 :::
 
 ## Edge Cases and Common Mistakes

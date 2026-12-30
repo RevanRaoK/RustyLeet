@@ -170,6 +170,19 @@ class SchemaValidator:
             self.errors.append(f"expected {self.expected} problems, found {len(data)}")
         for index, item in enumerate(data):
             self.validate_problem(index, item)
+        expected_ids = set(range(1, self.expected + 1))
+        if self._ids != expected_ids:
+            missing = sorted(expected_ids - self._ids)
+            extra = sorted(self._ids - expected_ids)
+            details = []
+            if missing:
+                details.append(f"missing {missing[:5]}" + ("..." if len(missing) > 5 else ""))
+            if extra:
+                details.append(f"unexpected {extra[:5]}" + ("..." if len(extra) > 5 else ""))
+            self.error(
+                "sheet",
+                f"ids must be contiguous 1..={self.expected} ({'; '.join(details)})",
+            )
         return self.errors
 
     def validate_problem(self, index: int, item: Any) -> None:
@@ -239,7 +252,7 @@ class SchemaValidator:
         elif not isinstance(difficulty, str) or difficulty not in DIFFICULTIES:
             self.error(where, f"difficulty {difficulty!r} must be one of Easy, Medium, Hard")
 
-        # tags: non-empty list of non-empty strings
+        # tags: 2-4 unique-entry lowercase kebab-case strings
         tags = item.get("tags")
         if "tags" not in item:
             self.error(where, "missing required field 'tags'")
@@ -247,6 +260,12 @@ class SchemaValidator:
             self.error(where, "tags must be a non-empty list of strings")
         elif any(not isinstance(tag, str) or not tag.strip() for tag in tags):
             self.error(where, "tags must be non-empty strings")
+        else:
+            if not 2 <= len(tags) <= 4:
+                self.error(where, f"tags must contain 2 to 4 entries, found {len(tags)}")
+            for tag in tags:
+                if not SLUG_RE.fullmatch(tag):
+                    self.error(where, f"tag '{tag}' must be lowercase kebab-case")
 
         # related_chapter: known chapter slug
         chapter = item.get("related_chapter")
@@ -275,6 +294,11 @@ class SchemaValidator:
         if not isinstance(alternates, list):
             self.error(where, "alternate_links must be a list")
         else:
+            if len(alternates) > 2:
+                self.error(
+                    where,
+                    f"alternate_links may contain at most 2 entries, found {len(alternates)}",
+                )
             for alt_index, alt in enumerate(alternates):
                 if not isinstance(alt, dict):
                     self.error(where, f"alternate_links[{alt_index}] must be an object")

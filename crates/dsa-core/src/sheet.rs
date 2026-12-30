@@ -88,6 +88,16 @@ fn code360_path(path: &str) -> bool {
     rest.is_empty() || rest.starts_with(['/', '?', '#'])
 }
 
+fn is_lowercase_kebab(tag: &str) -> bool {
+    !tag.is_empty()
+        && !tag.starts_with('-')
+        && !tag.ends_with('-')
+        && !tag.contains("--")
+        && tag
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
 fn validate_link(link: &PlatformLink, label: &str, problem_id: u32, errors: &mut Vec<String>) {
     if !link.url.starts_with("https://") {
         errors.push(format!(
@@ -151,8 +161,21 @@ pub fn validate_sheet(
             errors.push(format!("problem {id}: empty description"));
         }
 
-        if p.tags.is_empty() || p.tags.iter().any(|t| t.trim().is_empty()) {
+        if p.tags.iter().any(|t| t.trim().is_empty()) {
             errors.push(format!("problem {id}: tags must be non-empty strings"));
+        }
+        if !(2..=4).contains(&p.tags.len()) {
+            errors.push(format!(
+                "problem {id}: tags must contain 2 to 4 entries, found {}",
+                p.tags.len()
+            ));
+        }
+        for tag in &p.tags {
+            if !tag.trim().is_empty() && !is_lowercase_kebab(tag) {
+                errors.push(format!(
+                    "problem {id}: tag '{tag}' must be lowercase kebab-case"
+                ));
+            }
         }
 
         if !valid_chapters.contains(p.related_chapter.as_str()) {
@@ -181,6 +204,12 @@ pub fn validate_sheet(
             ));
         }
 
+        if p.alternate_links.len() > 2 {
+            errors.push(format!(
+                "problem {id}: alternate_links may contain at most 2 entries, found {}",
+                p.alternate_links.len()
+            ));
+        }
         for (i, alt) in p.alternate_links.iter().enumerate() {
             let label = format!("alternate link {i}");
             validate_link(alt, &label, id, &mut errors);
@@ -191,6 +220,12 @@ pub fn validate_sheet(
                 ));
             }
         }
+    }
+
+    let expected_ids: HashSet<u32> =
+        (1..=u32::try_from(expected_count).unwrap_or(u32::MAX)).collect();
+    if ids != expected_ids {
+        errors.push(format!("ids must be contiguous 1..={expected_count}"));
     }
 
     if errors.is_empty() {
@@ -211,7 +246,7 @@ mod tests {
             title: format!("Problem {id}"),
             description: String::from("Original description for testing."),
             difficulty: Difficulty::Easy,
-            tags: vec![String::from("arrays")],
+            tags: vec![String::from("arrays"), String::from("sorting")],
             related_chapter: String::from("sorting/merge-sort"),
             primary_link: PlatformLink {
                 platform: Platform::LeetCode,
@@ -308,6 +343,59 @@ mod tests {
         dup_alt[1].primary_link.platform = Platform::GeeksforGeeks;
         dup_alt[1].primary_link.url = String::from("https://www.geeksforgeeks.org/problems/x/1");
         assert!(errors(&dup_alt).iter().any(|e| e.contains("duplicate")));
+    }
+
+    #[test]
+    fn contiguous_ids_tags_and_alternate_limits_are_enforced() {
+        let mut gap = valid_set();
+        gap[1].id = 3;
+        assert!(
+            errors(&gap)
+                .iter()
+                .any(|e| e.contains("contiguous") && e.contains("ids"))
+        );
+
+        let mut one_tag = valid_set();
+        one_tag[0].tags = vec![String::from("arrays")];
+        assert!(
+            errors(&one_tag)
+                .iter()
+                .any(|e| e.contains("tags") && e.contains("2 to 4"))
+        );
+
+        let mut five_tags = valid_set();
+        five_tags[0].tags = ["a", "b", "c", "d", "e"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        assert!(
+            errors(&five_tags)
+                .iter()
+                .any(|e| e.contains("tags") && e.contains("2 to 4"))
+        );
+
+        for bad_tag in ["Arrays", "bad_tag", "-leading", "trailing-", "double--dash"] {
+            let mut bad = valid_set();
+            bad[0].tags = vec![String::from("arrays"), String::from(bad_tag)];
+            assert!(
+                errors(&bad).iter().any(|e| e.contains("kebab-case")),
+                "expected {bad_tag} to fail"
+            );
+        }
+
+        let mut too_many_alts = valid_set();
+        for suffix in ["a", "b", "c"] {
+            too_many_alts[0].alternate_links.push(PlatformLink {
+                platform: Platform::GeeksforGeeks,
+                url: format!("https://www.geeksforgeeks.org/problems/{suffix}/1"),
+                is_free: true,
+            });
+        }
+        assert!(
+            errors(&too_many_alts)
+                .iter()
+                .any(|e| e.contains("alternate_links") && e.contains("at most 2"))
+        );
     }
 
     #[test]

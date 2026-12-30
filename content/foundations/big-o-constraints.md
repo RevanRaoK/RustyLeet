@@ -41,8 +41,8 @@ highlights `nlogn` against `quadratic` so you can watch the gap widen.
 At `n = 2` the bars are `1, 2, 2, 4`, which still looks almost interchangeable.
 By `n = 10` they are `3, 10, 30, 100`. The lesson is visual: lower-order terms
 do not matter at the small sizes you use for debugging, but they decide pass or
-fail once `n` becomes large. When you double `n` from 8 to 10 the quadratic bar
-jumps from 64 to 100, while the logarithmic bar moves only from 3 to 3.
+fail once `n` becomes large. When `n` rises from 8 to 10 the quadratic bar jumps
+from 64 to 100, while the logarithmic bar stays at 3.
 
 ## Brute Force: Checking Every Pair
 

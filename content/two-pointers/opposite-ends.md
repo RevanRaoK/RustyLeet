@@ -279,7 +279,7 @@ for `n <= 1` the loop body never runs.
 ## Practice
 
 Open the **Sheet** tab and filter by chapter `two-pointers/opposite-ends` or
-tags such as `two-pointers` and `sorted-array`.
+tags such as `two-pointers` and `sorting`.
 
 - Implement pair-sum on a sorted array in all four languages and confirm the
   seven cases in `tests.json`, including duplicates and negative targets.

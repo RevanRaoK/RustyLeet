@@ -109,13 +109,12 @@ fn validate_lesson(
         checks.push(String::from("frontmatter slug and volume match curriculum"));
     }
 
-    let mut visualizer_kinds = Vec::new();
     let mut proof_count = 0usize;
     let mut callout_count = 0usize;
     for section in &doc.sections {
         for block in &section.blocks {
             match block {
-                Block::Visualizer(vis) => visualizer_kinds.push(vis.kind),
+                Block::Visualizer(_) => {}
                 Block::Proof(_) => proof_count += 1,
                 Block::Callout(_) => callout_count += 1,
                 Block::Markdown(_) => {}

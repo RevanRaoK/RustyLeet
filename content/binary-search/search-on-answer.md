@@ -327,9 +327,9 @@ grouped.
 
 ## Practice
 
-Open the **Sheet** tab and filter by the `binary-search` and `search-on-answer`
-tags for related exercises such as minimum speeds, split limits, and days
-needed to finish tasks.
+Open the **Sheet** tab and filter by the `binary-search` and `greedy` tags for
+related exercises such as minimum speeds, split limits, and days needed to
+finish tasks.
 
 - Change the package contract to allow at most `K` days and binary search the
   minimum capacity; then reverse the roles and binary search the maximum number

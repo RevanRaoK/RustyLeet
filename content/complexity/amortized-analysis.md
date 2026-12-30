@@ -184,9 +184,9 @@ Run the simulation for `n = 5`.
    Total copies: 7.
 6. Output: `8 7`.
 
-For `n = 4` the output is `4 3`, and for `n = 5` it is `8 7`: the same five
-pushes do not change the copying policy, but crossing a power-of-two boundary
-changes capacity. For `n = 1024` the capacity lands exactly on 1024 with 1023
+For four pushes (`n = 4`) the output is `4 3`, while for five pushes
+(`n = 5`) it is `8 7`: the copying policy does not change, but the fifth push
+crosses a power-of-two boundary and doubles capacity. For `n = 1024` the capacity lands exactly on 1024 with 1023
 total copies, matching the geometric sum `1 + 2 + ... + 512`.
 
 ## Proof: The Aggregate Method

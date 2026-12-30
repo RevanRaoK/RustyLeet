@@ -178,6 +178,22 @@ while (fast != -1 && nodes[fast].next != -1) {
 }
 ```
 
+Java uses object references and the same two-phase pointers:
+
+```java
+Node slow = head;
+Node fast = head;
+boolean found = false;
+while (fast != null && fast.next != null) {
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow == fast) {
+        found = true;
+        break;
+    }
+}
+```
+
 ## Dry Run: Cycle Entry in a Five-Node Chain
 
 List values `[3, 6, 9, 12, 15]`, `pos = 1`. Edges are `3 -> 6 -> 9 -> 12 ->

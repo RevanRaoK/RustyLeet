@@ -16,10 +16,10 @@
   <circle cx="122" cy="14" r="2.5" fill="#7D7D7D"/>
   <circle cx="122" cy="42" r="2.5" fill="#BF2E1A"/>
   <circle cx="122" cy="58" r="2.5" fill="#8F5405"/>
-  <text x="72" y="26" fill="#7D7D7D" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">a</text>
-  <text x="72" y="70" fill="#7D7D7D" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">t</text>
-  <text x="122" y="14" fill="#7D7D7D" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">n</text>
-  <text x="122" y="42" fill="#BF2E1A" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">p</text>
-  <text x="122" y="58" fill="#8F5405" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">o</text>
-  <text x="122" y="82" fill="#7D7D7D" font-family="monospace" font-size="9" text-anchor="middle" dominant-baseline="central">e</text>
+  <text x="72" y="26" fill="#7D7D7D" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">a</text>
+  <text x="72" y="70" fill="#7D7D7D" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">t</text>
+  <text x="122" y="14" fill="#7D7D7D" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">n</text>
+  <text x="122" y="42" fill="#BF2E1A" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">p</text>
+  <text x="122" y="58" fill="#8F5405" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">o</text>
+  <text x="122" y="82" fill="#7D7D7D" font-family="monospace" font-size="12" text-anchor="middle" dominant-baseline="central">e</text>
 </svg>

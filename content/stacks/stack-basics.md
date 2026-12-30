@@ -180,7 +180,8 @@ Process `push 5`, `push 8`, `push 3`, `top`, `pop`, `push 7`, `pop`:
 7. `pop`: decrement size to 2, print `7`. Stack: `[5, 8]`.
 8. Final output: `5 8` followed by a newline.
 
-For the underflow test `pop`, `pop`, `front`-style commands on an empty stack,
+For the underflow test `pop`, `pop`, `top`/`peek`-style commands on an empty
+stack,
 each query prints `empty` and leaves size at 0; the final line is blank.
 
 ## Proof: The Prefix Invariant

@@ -121,6 +121,16 @@ fn curriculum_and_topics_metadata_are_complete() {
             art_path.display()
         );
         let source = fs::read_to_string(&art_path).expect("read svg");
+        for (index, _) in source.match_indices("font-size=\"") {
+            let rest = &source[index + "font-size=\"".len()..];
+            let end = rest.find('"').expect("font-size value terminator");
+            let size: f64 = rest[..end].parse().expect("numeric font-size");
+            assert!(
+                size >= 12.0,
+                "{} has font-size {size} < 12",
+                art_path.display()
+            );
+        }
         assert!(
             source.contains("<svg"),
             "{} lacks <svg>",
@@ -182,6 +192,44 @@ fn curriculum_and_topics_metadata_are_complete() {
         })
         .count();
     assert_eq!(svg_count, 12);
+}
+
+#[test]
+fn all_lessons_include_four_language_code_fences() {
+    fn has_language_fence(source: &str, language: &str) -> bool {
+        source.lines().any(|line| {
+            let Some(rest) = line.trim_start().strip_prefix("```") else {
+                return false;
+            };
+            let rest = rest.trim_start();
+            rest.strip_prefix(language).is_some_and(|after| {
+                !after
+                    .chars()
+                    .next()
+                    .is_some_and(|ch| ch.is_ascii_alphanumeric() || ch == '+')
+            })
+        })
+    }
+
+    let root = repo_root();
+    let paths = ContentPaths::new(root);
+    let curriculum = load_curriculum(&paths).expect("curriculum should load and validate");
+    let mut count = 0;
+    for volume in &curriculum.volumes {
+        for chapter in &volume.chapters {
+            count += 1;
+            let source = fs::read_to_string(paths.lesson_path(&chapter.slug))
+                .unwrap_or_else(|err| panic!("read {}: {err}", chapter.slug));
+            for language in ["cpp", "c", "python", "java"] {
+                assert!(
+                    has_language_fence(&source, language),
+                    "{} is missing a ```{language} code fence",
+                    chapter.slug
+                );
+            }
+        }
+    }
+    assert_eq!(count, 59);
 }
 
 #[test]

@@ -317,7 +317,7 @@ one tree update. Keep the 64-bit answer type either way.
 
 ## Practice
 
-Open the **Sheet** tab and filter by the `inversions-count` and `sorting` tags
+Open the **Sheet** tab and filter by the `inversions` and `sorting` tags
 for order-statistic and merge-based counting exercises.
 
 - Derive the inversion count of a reversed array of length `n` and verify the

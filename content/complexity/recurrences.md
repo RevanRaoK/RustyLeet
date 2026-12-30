@@ -61,8 +61,9 @@ T(n) = 2 * T(n/2) + n
 ```
 
 After `k` substitutions the pattern is `2^k * T(n / 2^k) + k * n`. When
-`2^k` reaches `n`, the base term vanishes and the result is `n * log2 n`
-multiplicative work plus `n * log2 n` add work, so `Theta(n log2 n)`. This
+`2^k` reaches `n`, so `k = log2 n`, the recursive term becomes `n * T(1)` and
+the accumulated non-recursive work is `n * log2 n`, giving `Theta(n log2 n)`.
+This
 works, but doing it for every recurrence is error-prone, especially when the
 split is uneven or the combine step is superlinear. The recursion tree turns
 the same algebra into a picture that is harder to get wrong.

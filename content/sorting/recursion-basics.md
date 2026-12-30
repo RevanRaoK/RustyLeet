@@ -235,7 +235,7 @@ the base case triggers.
 
 ## Practice
 
-Open the **Sheet** tab and filter by the `recursion-basics` tag for warm-up
+Open the **Sheet** tab and filter by the `recursion` tag for warm-up
 exercises on base cases, call trees, and unwinding.
 
 - Rewrite the same Euclidean algorithm as a loop that reuses two variables and

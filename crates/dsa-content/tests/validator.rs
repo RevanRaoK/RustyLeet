@@ -120,7 +120,7 @@ fn trace_with_step(step_index: usize, cpp: usize, c: usize, py: usize, java: usi
 
 fn problem_json(id: u32, chapter: &str) -> String {
     format!(
-        r#"{{"id":{id},"slug":"problem-{id}","title":"Problem {id}","description":"Original.","difficulty":"Easy","tags":["arrays"],"related_chapter":"{chapter}","primary_link":{{"platform":"LeetCode","url":"https://leetcode.com/problems/problem-{id}/","is_free":true}}}}"#
+        r#"{{"id":{id},"slug":"problem-{id}","title":"Problem {id}","description":"Original.","difficulty":"Easy","tags":["arrays","sorting"],"related_chapter":"{chapter}","primary_link":{{"platform":"LeetCode","url":"https://leetcode.com/problems/problem-{id}/","is_free":true}}}}"#
     )
 }
 

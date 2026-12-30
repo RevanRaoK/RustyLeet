@@ -298,8 +298,8 @@ Therefore the loop terminates and returns `-1` only when no occurrence exists.
 
 ## Practice
 
-Open the **Sheet** tab and filter by the `binary-search` and `rotated-arrays`
-tags for rotation and boundary-search variants.
+Open the **Sheet** tab and filter by the `binary-search` and `arrays` tags for
+rotation and boundary-search variants.
 
 - Find the rotation offset (the index of the minimum element) with a related
   binary search, then use it to search the array with ordinary lower bound.
