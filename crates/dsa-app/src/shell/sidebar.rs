@@ -7,8 +7,8 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation, div, px,
-    rgb, svg,
+    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation, div, img,
+    px, rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
@@ -100,10 +100,11 @@ impl RustyLeetApp {
         let expanded = self.expanded_volumes.clone();
         let track_switch = self.render_track_switch(tokens, cx, "sidebar");
 
-        let logo = svg()
-            .path("assets/brand/rustyleet-logo.svg")
-            .size(px(30.))
-            .text_color(rgb(tokens.ink));
+        // GPUI `svg()` is a single-color mask; use full-color image decoding for the brand badge.
+        let logo = img("assets/brand/rustyleet-logo.svg")
+            .w(px(30.))
+            .h(px(30.))
+            .flex_shrink_0();
         let collapse_label = if layout == SidebarLayout::Overlay {
             "Close sidebar"
         } else {

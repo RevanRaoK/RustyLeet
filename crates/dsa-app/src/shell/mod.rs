@@ -643,4 +643,19 @@ mod tests {
         );
         assert!(assets.list("does/not/exist").unwrap().is_empty());
     }
+
+    #[test]
+    fn disk_assets_loads_full_color_brand_logo() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let assets = DiskAssets {
+            paths: ContentPaths::new(root),
+        };
+        let bytes = assets
+            .load("assets/brand/rustyleet-logo.svg")
+            .unwrap()
+            .unwrap();
+        let svg = String::from_utf8_lossy(&bytes);
+        assert!(svg.trim_start().starts_with("<svg"));
+        assert!(svg.contains("rl-bg"));
+    }
 }
