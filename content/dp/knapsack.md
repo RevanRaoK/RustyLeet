@@ -31,11 +31,11 @@ may be reused.
 The trace uses capacity `7` and four items: `(weight 3, value 4)`,
 `(weight 4, value 5)`, `(weight 2, value 3)`, and `(weight 1, value 2)`. The
 bars show `dp[0..7]`, where `dp[c]` is the best total value achievable with
-capacity at most `c` using the items processed so far. The active bar is the
-capacity under consideration; the dashed comparison pair is `c` and
+capacity at most `c` using the items processed so far. The active bar marks
+`c`, the capacity under consideration; the dashed comparison pair is `c` and
 `c - weight`, the two entries involved in the take-or-skip decision. The
-pointer markers `c` and `from` show those indices, and the narration states the
-old value, the candidate value, and whether the bar was improved.
+pointer marker `from` shows the source index `c - weight`, and the narration
+states the old value, the candidate value, and whether the bar was improved.
 
 The key visual pattern is right-to-left motion for each item. For item 1 with
 weight `3`, capacities run `7, 6, 5, 4, 3`. Because each read of `dp[c - 3]`
@@ -72,9 +72,10 @@ many branches face the same remaining items with the same capacity left.
 
 A subtler issue is assuming greedy is enough. Sorting by value density and
 taking items while they fit can fail on tiny instances, such as capacity `7`
-with the four items in the visualizer: ratio order favors the weight-3 value-4
-item, then can still fit weight 2 and weight 1 for total 9, whereas taking the
-weight-4 value-5 item plus weight-2 value-3 plus weight-1 value-2 reaches 10.
+with the four items in the visualizer: ratio order takes the weight-1 value-2
+item, then the weight-2 value-3 item, then the weight-3 value-4 item (the
+weight-4 value-5 item no longer fits), giving total value `9`; taking the
+weight-4 value-5 item plus weight-2 value-3 plus weight-1 value-2 reaches `10`.
 Capacity is a resource, not a continuous fraction, so leftovers matter.
 
 ## Bottleneck: Exponential Subset Revisits
@@ -107,11 +108,14 @@ the first `i` items with capacity `c`. The transition has two choices for item
 
 | Case | Condition | Transition |
 | --- | --- | --- |
-| Base | `i = 0` or `c = 0` (nonnegative weights) | `0` |
+| Base | `i = 0` | `0` |
 | Item too heavy | `w[i] > c` | `V[i - 1][c]` |
 | Item fits | `w[i] <= c` | `max(V[i - 1][c], V[i - 1][c - w[i]] + v[i])` |
 
-Every state reads two entries from the previous row, so each is `O(1)` work.
+For `c = 0` the transition still applies: positive-weight items are too heavy,
+while zero-weight items with positive value can be taken, so `V[i][0]` is not
+necessarily zero. Every state reads two entries from the previous row, so each
+is `O(1)` work.
 The full table takes `O(n * capacity)` time and `O(n * capacity)` space. Notice
 that the recurrence writes `V[i]` from `V[i - 1]` on the right-hand side; this
 is what forbids taking an item twice. For the unbounded variant, where each
@@ -235,8 +239,8 @@ Start with `dp = [0, 0, 0, 0, 0, 0, 0, 0]`.
    `[0, 0, 3, 4, 5, 7, 8, 9]`.
 4. **Item 4: weight 1, value 2.** Capacity 7 tries `dp[6] + 2 = 10` and
    improves `9` to `10`; capacity 6 becomes `dp[5] + 2 = 9`; capacity 4
-   becomes `6`; capacity 3 becomes `5`; capacity 1 and 2 become `2` and `3`.
-   Final row: `[0, 2, 3, 5, 6, 7, 9, 10]`.
+   becomes `6`; capacity 3 becomes `5`; capacity 1 becomes `2` while capacity
+   2 stays `3`. Final row: `[0, 2, 3, 5, 6, 7, 9, 10]`.
 
 The answer is `dp[7] = 10`, realized by items 2, 3, and 4 with weight
 `4 + 2 + 1 = 7` and value `5 + 3 + 2 = 10`.
@@ -248,10 +252,11 @@ First consider the two-dimensional table `V[i][c]`. Claim: for every
 `0 <= i <= n` and every `0 <= c <= capacity`, `V[i][c]` is the maximum value
 of any subset of the first `i` items whose total weight is at most `c`.
 
-Base case: with zero items the only subset is empty, with value `0`, matching
-the initialized row. For `c = 0`, no item with positive weight can be included
-and zero-weight items add at most their values if the recurrence allows them;
-the `i = 0` and `c = 0` entries are consistent with the transition.
+Base case: with zero items (`i = 0`) the only subset is empty, with value `0`,
+for every capacity `c`, matching the initialized row. Capacity `c = 0` is not a
+separate base case: the recurrence handles it, since positive-weight items are
+too heavy while zero-weight items may still be taken through the normal take
+branch.
 
 Inductive step: take any optimal subset of the first `i` items for capacity
 `c`. If it does not contain item `i`, its value is at most `V[i - 1][c]` by the

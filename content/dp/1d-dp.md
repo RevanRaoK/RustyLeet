@@ -40,9 +40,9 @@ bars are the candidate predecessors `i - 1` and `i - 2`; the pointer badges `i`,
 bar becomes solid and joins the green finalized prefix tracked by the `sorted`
 marker. Unfilled bars read as zero until their turn arrives.
 
-Watch the fourth step in particular. Step `3` ties the two predecessors at
-`7`, so the tie rule keeps the nearer predecessor. Step `4` then adds `9` to
-`7` for `16`, while step `5` jumps from the cheaper step `3` and pays only
+Watch step `4` in particular. Step `4` ties the two predecessors at `7`, so
+the tie rule keeps the nearer predecessor and the update adds `9` for `16`,
+while step `5` jumps from the earlier, cheaper step `3` and pays only
 `7 + 2 = 9`. Local greedy choices would have taken `3` at step `1` only if it
 were cheaper, but the DP never guesses: it compares both predecessors every
 time.
@@ -54,17 +54,23 @@ Without memoization, recursively enumerate every path from step `0` to step
 landing. Stop at blocked steps and take the minimum over all branches.
 
 ```text
-best(pos):
+reach(pos):
     if pos == n: return 0
-    if pos > n or blocked[pos]: return infinity
-    return toll[pos] + min(best(pos + 1), best(pos + 2))
+    best = infinity
+    for next in (pos + 1, pos + 2):
+        if next <= n and not blocked[next]:
+            best = min(best, toll[next] + reach(next))
+    return best
 ```
 
-This is easy to trust because it literally lists every legal path. Its cost is
-also easy to see: the recursion tree has roughly `2^n` leaves, because each
-level splits into two branches. For `n = 40` that is already over a trillion
-calls. The brute force is also redundant in a second way: it recomputes the
-same suffix optimum from the same position over and over.
+Here `reach(pos)` is the cheapest toll from step `pos` to the top, charging
+only the steps landed on after `pos`; `reach(0)` is the answer. This is easy to
+trust because it literally lists every legal path. Its cost is also easy to
+see: the recursion tree grows like the Fibonacci numbers, roughly `1.618^n`
+leaves, because each call branches into the next one and two steps. For
+`n = 40` that is already over 165 million calls. The brute force is also
+redundant in a second way: it recomputes the same suffix optimum from the same
+position over and over.
 
 A naive iterative alternative generates all subsets of steps and checks which
 ones form a valid climb. That is even worse at `O(n 2^n)` and needs extra care

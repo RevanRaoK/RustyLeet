@@ -53,7 +53,7 @@ serving as sources.
 
 Watch mask `0` first: it assigns one job to slot `0` and writes four
 single-bit masks. Then mask `1` (only job `0` placed) assigns a second job to
-slot `1`, creating three-bit masks. Some candidates do not improve an already
+slot `1`, creating two-bit masks. Some candidates do not improve an already
 discovered mask, and the narration says so; the bar keeps its cheaper value.
 The final bar, mask `15`, holds `9`, achieved by assigning job `2` to slot `0`
 (cost `1`), job `3` to slot `1` (cost `2`), job `1` to slot `2` (cost `2`), and
@@ -264,14 +264,14 @@ Columns are slots `0, 1, 2, 3`.
 1. **From mask `0` (slot 0).** Assign each job to slot 0:
    `dp[1] = 7`, `dp[2] = 6`, `dp[4] = 1`, `dp[8] = 5`.
 2. **From single-bit masks (slot 1).** Mask `1` places job 0 at cost `7`, so
-   it tries jobs 1, 2, 3 at slot 1 with costs `3, 9, 4`; this writes mask `3`
-   = `10`, mask `5` = `16`, and mask `9` = `11`. Mask `2` places job 1 at cost
+   it tries jobs 1, 2, 3 at slot 1 with costs `5, 9, 2`; this writes mask `3`
+   = `12`, mask `5` = `16`, and mask `9` = `9`. Mask `2` places job 1 at cost
    `6` and tries job 0 at slot 1 cost `3` giving mask `3` = `9` (improving
-   `10`), job 2 cost `9` giving mask `6` = `15`, and job 3 cost `2` giving
+   `12`), job 2 cost `9` giving mask `6` = `15`, and job 3 cost `2` giving
    mask `10` = `8`. Mask `4` places job 2 at cost `1` and tries job 0 cost `3`
    (mask `5` = `4`, improving `16`), job 1 cost `5` (mask `6` = `6`, improving
    `15`), and job 3 cost `2` (mask `12` = `3`). Mask `8` places job 3 at cost
-   `5` and tries job 0 cost `3` (mask `9` = `8`, improving `11`), job 1 cost
+   `5` and tries job 0 cost `3` (mask `9` = `8`, improving `9`), job 1 cost
    `5` (mask `10` = `10`, worse than `8`), and job 2 cost `9` (mask `12` =
    `14`, worse than `3`).
 3. **Two-bit masks (slot 2).** Continuing the same rule, the cheapest partial

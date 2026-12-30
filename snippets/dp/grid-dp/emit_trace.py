@@ -15,9 +15,9 @@ GRID = [
 
 # 1-based source line numbers for each traced operation, per language.
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 26, "c": 35, "py": 17, "java": 34},
-    "cell": {"cpp": 44, "c": 56, "py": 31, "java": 57},
-    "done": {"cpp": 51, "c": 63, "py": 35, "java": 64},
+    "start": {"cpp": 25, "c": 35, "py": 17, "java": 34},
+    "cell": {"cpp": 43, "c": 56, "py": 31, "java": 57},
+    "done": {"cpp": 50, "c": 63, "py": 35, "java": 64},
 }
 
 

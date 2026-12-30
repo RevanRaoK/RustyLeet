@@ -320,9 +320,9 @@ so the shorter sequence sits on the columns, reducing memory from
 `O(longer)` to `O(shorter)` with no change to the answer. If you need the
 actual longest common subsequence rather than its length, keep the full table
 or a per-cell direction byte (diagonal on match, up or left otherwise) and
-walk backward from `(n, m)` to reconstruct one answer. Horizon-style
-Hirschberg reconstruction achieves the same result in `O(min(n, m))` memory
-and `O(n * m)` time by dividing and conquering on the rows.
+walk backward from `(n, m)` to reconstruct one answer. Hirschberg
+reconstruction achieves the same result in `O(min(n, m))` memory and
+`O(n * m)` time by dividing and conquering on the rows.
 :::
 
 ## Practice

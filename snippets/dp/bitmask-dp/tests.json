@@ -31,7 +31,7 @@
       "expected_stdout": "3000000000000\n"
     },
     {
-      "name": "blocked_choice_detour",
+      "name": "mixed_cost_assignment",
       "stdin": "3\n1 5 3\n2 9 4\n7 6 8\n",
       "expected_stdout": "11\n"
     },
