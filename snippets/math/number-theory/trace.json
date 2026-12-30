@@ -1,0 +1,2643 @@
+{
+  "kind": "recursion_tree",
+  "steps": [
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(144, 89): 144 mod 89 = 55, so recurse on gcd(89, 55).",
+      "step_index": 0,
+      "variables": {
+        "a": 144,
+        "b": 89,
+        "remainder": 55
+      }
+    },
+    {
+      "active": 1,
+      "call_stack": [
+        0,
+        1
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(89, 55): 89 mod 55 = 34, so recurse on gcd(55, 34).",
+      "step_index": 1,
+      "variables": {
+        "a": 89,
+        "b": 55,
+        "remainder": 34
+      }
+    },
+    {
+      "active": 2,
+      "call_stack": [
+        0,
+        1,
+        2
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(55, 34): 55 mod 34 = 21, so recurse on gcd(34, 21).",
+      "step_index": 2,
+      "variables": {
+        "a": 55,
+        "b": 34,
+        "remainder": 21
+      }
+    },
+    {
+      "active": 3,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(34, 21): 34 mod 21 = 13, so recurse on gcd(21, 13).",
+      "step_index": 3,
+      "variables": {
+        "a": 34,
+        "b": 21,
+        "remainder": 13
+      }
+    },
+    {
+      "active": 4,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(21, 13): 21 mod 13 = 8, so recurse on gcd(13, 8).",
+      "step_index": 4,
+      "variables": {
+        "a": 21,
+        "b": 13,
+        "remainder": 8
+      }
+    },
+    {
+      "active": 5,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(13, 8): 13 mod 8 = 5, so recurse on gcd(8, 5).",
+      "step_index": 5,
+      "variables": {
+        "a": 13,
+        "b": 8,
+        "remainder": 5
+      }
+    },
+    {
+      "active": 6,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(8, 5): 8 mod 5 = 3, so recurse on gcd(5, 3).",
+      "step_index": 6,
+      "variables": {
+        "a": 8,
+        "b": 5,
+        "remainder": 3
+      }
+    },
+    {
+      "active": 7,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(5, 3): 5 mod 3 = 2, so recurse on gcd(3, 2).",
+      "step_index": 7,
+      "variables": {
+        "a": 5,
+        "b": 3,
+        "remainder": 2
+      }
+    },
+    {
+      "active": 8,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(3, 2): 3 mod 2 = 1, so recurse on gcd(2, 1).",
+      "step_index": 8,
+      "variables": {
+        "a": 3,
+        "b": 2,
+        "remainder": 1
+      }
+    },
+    {
+      "active": 9,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(2, 1): 2 mod 1 = 0, so recurse on gcd(1, 0).",
+      "step_index": 9,
+      "variables": {
+        "a": 2,
+        "b": 1,
+        "remainder": 0
+      }
+    },
+    {
+      "active": 10,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 5,
+        "cpp": 4,
+        "java": 7,
+        "py": 4
+      },
+      "narration": "Call gcd(1, 0): the second argument is zero, so this is the base case.",
+      "step_index": 10,
+      "variables": {
+        "a": 1,
+        "b": 0
+      }
+    },
+    {
+      "active": 10,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 7,
+        "cpp": 6,
+        "java": 9,
+        "py": 6
+      },
+      "narration": "Base case gcd(1, 0) returns 1.",
+      "step_index": 11,
+      "variables": {
+        "a": 1,
+        "b": 0,
+        "result": 1
+      }
+    },
+    {
+      "active": 9,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(2, 1) receives 1 from gcd(1, 0) and returns 1.",
+      "step_index": 12,
+      "variables": {
+        "a": 2,
+        "b": 1,
+        "remainder": 0,
+        "result": 1
+      }
+    },
+    {
+      "active": 8,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(3, 2) receives 1 from gcd(2, 1) and returns 1.",
+      "step_index": 13,
+      "variables": {
+        "a": 3,
+        "b": 2,
+        "remainder": 1,
+        "result": 1
+      }
+    },
+    {
+      "active": 7,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(5, 3) receives 1 from gcd(3, 2) and returns 1.",
+      "step_index": 14,
+      "variables": {
+        "a": 5,
+        "b": 3,
+        "remainder": 2,
+        "result": 1
+      }
+    },
+    {
+      "active": 6,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(8, 5) receives 1 from gcd(5, 3) and returns 1.",
+      "step_index": 15,
+      "variables": {
+        "a": 8,
+        "b": 5,
+        "remainder": 3,
+        "result": 1
+      }
+    },
+    {
+      "active": 5,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(13, 8) receives 1 from gcd(8, 5) and returns 1.",
+      "step_index": 16,
+      "variables": {
+        "a": 13,
+        "b": 8,
+        "remainder": 5,
+        "result": 1
+      }
+    },
+    {
+      "active": 4,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(21, 13) receives 1 from gcd(13, 8) and returns 1.",
+      "step_index": 17,
+      "variables": {
+        "a": 21,
+        "b": 13,
+        "remainder": 8,
+        "result": 1
+      }
+    },
+    {
+      "active": 3,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(34, 21) receives 1 from gcd(21, 13) and returns 1.",
+      "step_index": 18,
+      "variables": {
+        "a": 34,
+        "b": 21,
+        "remainder": 13,
+        "result": 1
+      }
+    },
+    {
+      "active": 2,
+      "call_stack": [
+        0,
+        1,
+        2
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(55, 34) receives 1 from gcd(34, 21) and returns 1.",
+      "step_index": 19,
+      "variables": {
+        "a": 55,
+        "b": 34,
+        "remainder": 21,
+        "result": 1
+      }
+    },
+    {
+      "active": 1,
+      "call_stack": [
+        0,
+        1
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(89, 55) receives 1 from gcd(55, 34) and returns 1.",
+      "step_index": 20,
+      "variables": {
+        "a": 89,
+        "b": 55,
+        "remainder": 34,
+        "result": 1
+      }
+    },
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "144",
+            "89"
+          ],
+          "id": "f0",
+          "label": "gcd(144, 89)",
+          "parent": null,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "89",
+            "55"
+          ],
+          "id": "f1",
+          "label": "gcd(89, 55)",
+          "parent": 0,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "55",
+            "34"
+          ],
+          "id": "f2",
+          "label": "gcd(55, 34)",
+          "parent": 1,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "34",
+            "21"
+          ],
+          "id": "f3",
+          "label": "gcd(34, 21)",
+          "parent": 2,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "21",
+            "13"
+          ],
+          "id": "f4",
+          "label": "gcd(21, 13)",
+          "parent": 3,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "13",
+            "8"
+          ],
+          "id": "f5",
+          "label": "gcd(13, 8)",
+          "parent": 4,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "8",
+            "5"
+          ],
+          "id": "f6",
+          "label": "gcd(8, 5)",
+          "parent": 5,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "5",
+            "3"
+          ],
+          "id": "f7",
+          "label": "gcd(5, 3)",
+          "parent": 6,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "3",
+            "2"
+          ],
+          "id": "f8",
+          "label": "gcd(3, 2)",
+          "parent": 7,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "2",
+            "1"
+          ],
+          "id": "f9",
+          "label": "gcd(2, 1)",
+          "parent": 8,
+          "return_value": "1",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "1",
+            "0"
+          ],
+          "id": "f10",
+          "label": "gcd(1, 0)",
+          "parent": 9,
+          "return_value": "1",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 8,
+        "java": 11,
+        "py": 7
+      },
+      "narration": "gcd(144, 89) receives 1 from gcd(89, 55) and returns 1.",
+      "step_index": 21,
+      "variables": {
+        "a": 144,
+        "b": 89,
+        "remainder": 55,
+        "result": 1
+      }
+    }
+  ]
+}

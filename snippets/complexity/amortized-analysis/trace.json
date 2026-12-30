@@ -1,0 +1,479 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 7,
+        "cpp": 8,
+        "java": 14,
+        "py": 5
+      },
+      "markers": {},
+      "narration": "Start with an empty dynamic array and plan 8 pushes using capacity doubling.",
+      "step_index": 0,
+      "variables": {
+        "capacity": 0,
+        "copies": 0,
+        "pushes": 8,
+        "size": 0
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 17,
+        "cpp": 18,
+        "java": 22,
+        "py": 15
+      },
+      "markers": {
+        "cap": 0
+      },
+      "narration": "Resize from 0 to 1; copy 0 live element(s), bringing total copies to 0.",
+      "step_index": 1,
+      "variables": {
+        "capacity": 1,
+        "copied": 0,
+        "copies": 0,
+        "old_capacity": 0,
+        "size": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 0,
+        "i": 0
+      },
+      "narration": "Push value 1 into slot 0; size is now 1 and capacity is 1.",
+      "step_index": 2,
+      "variables": {
+        "capacity": 1,
+        "copies": 0,
+        "size": 1,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        0
+      ],
+      "aux": [
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 17,
+        "cpp": 18,
+        "java": 22,
+        "py": 15
+      },
+      "markers": {
+        "cap": 1,
+        "i": 0
+      },
+      "narration": "Resize from 1 to 2; copy 1 live element(s), bringing total copies to 1.",
+      "step_index": 3,
+      "variables": {
+        "capacity": 2,
+        "copied": 1,
+        "copies": 1,
+        "old_capacity": 1,
+        "size": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2
+      ],
+      "aux": [
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 1,
+        "i": 1
+      },
+      "narration": "Push value 2 into slot 1; size is now 2 and capacity is 2.",
+      "step_index": 4,
+      "variables": {
+        "capacity": 2,
+        "copies": 1,
+        "size": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "aux": [
+        1,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 17,
+        "cpp": 18,
+        "java": 22,
+        "py": 15
+      },
+      "markers": {
+        "cap": 3,
+        "i": 1
+      },
+      "narration": "Resize from 2 to 4; copy 2 live element(s), bringing total copies to 3.",
+      "step_index": 5,
+      "variables": {
+        "capacity": 4,
+        "copied": 2,
+        "copies": 3,
+        "old_capacity": 2,
+        "size": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "aux": [
+        1,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 3,
+        "i": 2
+      },
+      "narration": "Push value 3 into slot 2; size is now 3 and capacity is 4.",
+      "step_index": 6,
+      "variables": {
+        "capacity": 4,
+        "copies": 3,
+        "size": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "aux": [
+        1,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 3,
+        "i": 3
+      },
+      "narration": "Push value 4 into slot 3; size is now 4 and capacity is 4.",
+      "step_index": 7,
+      "variables": {
+        "capacity": 4,
+        "copies": 3,
+        "size": 4,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 17,
+        "cpp": 18,
+        "java": 22,
+        "py": 15
+      },
+      "markers": {
+        "cap": 7,
+        "i": 3
+      },
+      "narration": "Resize from 4 to 8; copy 4 live element(s), bringing total copies to 7.",
+      "step_index": 8,
+      "variables": {
+        "capacity": 8,
+        "copied": 4,
+        "copies": 7,
+        "old_capacity": 4,
+        "size": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 7,
+        "i": 4
+      },
+      "narration": "Push value 5 into slot 4; size is now 5 and capacity is 8.",
+      "step_index": 9,
+      "variables": {
+        "capacity": 8,
+        "copies": 7,
+        "size": 5,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        0
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 7,
+        "i": 5
+      },
+      "narration": "Push value 6 into slot 5; size is now 6 and capacity is 8.",
+      "step_index": 10,
+      "variables": {
+        "capacity": 8,
+        "copies": 7,
+        "size": 6,
+        "value": 6
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 7,
+        "i": 6
+      },
+      "narration": "Push value 7 into slot 6; size is now 7 and capacity is 8.",
+      "step_index": 11,
+      "variables": {
+        "capacity": 8,
+        "copies": 7,
+        "size": 7,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 25,
+        "cpp": 26,
+        "java": 30,
+        "py": 21
+      },
+      "markers": {
+        "cap": 7,
+        "i": 7
+      },
+      "narration": "Push value 8 into slot 7; size is now 8 and capacity is 8.",
+      "step_index": 12,
+      "variables": {
+        "capacity": 8,
+        "copies": 7,
+        "size": 8,
+        "value": 8
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "aux": [
+        1,
+        2,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 28,
+        "java": 32,
+        "py": 22
+      },
+      "markers": {
+        "cap": 7,
+        "i": 7
+      },
+      "narration": "8 pushes caused only 7 element copies in total, well under one copy per push on average.",
+      "step_index": 13,
+      "variables": {
+        "capacity": 8,
+        "copies": 7,
+        "pushes": 8,
+        "size": 8
+      }
+    }
+  ]
+}

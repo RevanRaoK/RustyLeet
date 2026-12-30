@@ -1,0 +1,778 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 10,
+        "java": 20,
+        "py": 5
+      },
+      "markers": {},
+      "narration": "Start with four small values; aux tracks how many scanned values set each bit position.",
+      "step_index": 0,
+      "variables": {
+        "n": 4,
+        "total_bits": 0,
+        "xor": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 20,
+        "java": 25,
+        "py": 13
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Inspect value 5 (binary 0101): popcount 2, XOR so far 5, total set bits 2.",
+      "step_index": 1,
+      "variables": {
+        "binary": "0101",
+        "i": 0,
+        "popcount": 2,
+        "total_bits": 2,
+        "value": 5,
+        "xor": 5
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Bit 0 of 5 is 1; bit 0 has now been set 1 time(s) in scanned values.",
+      "step_index": 2,
+      "variables": {
+        "bit": 0,
+        "bit_count": 1,
+        "i": 0,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Bit 1 of 5 is 0; bit 1 has now been set 0 time(s) in scanned values.",
+      "step_index": 3,
+      "variables": {
+        "bit": 1,
+        "bit_count": 0,
+        "i": 0,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Bit 2 of 5 is 1; bit 2 has now been set 1 time(s) in scanned values.",
+      "step_index": 4,
+      "variables": {
+        "bit": 2,
+        "bit_count": 1,
+        "i": 0,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Bit 3 of 5 is 0; bit 3 has now been set 0 time(s) in scanned values.",
+      "step_index": 5,
+      "variables": {
+        "bit": 3,
+        "bit_count": 0,
+        "i": 0,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 20,
+        "java": 25,
+        "py": 13
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Inspect value 12 (binary 1100): popcount 2, XOR so far 9, total set bits 4.",
+      "step_index": 6,
+      "variables": {
+        "binary": "1100",
+        "i": 1,
+        "popcount": 2,
+        "total_bits": 4,
+        "value": 12,
+        "xor": 9
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Bit 0 of 12 is 0; bit 0 has now been set 1 time(s) in scanned values.",
+      "step_index": 7,
+      "variables": {
+        "bit": 0,
+        "bit_count": 1,
+        "i": 1,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Bit 1 of 12 is 0; bit 1 has now been set 0 time(s) in scanned values.",
+      "step_index": 8,
+      "variables": {
+        "bit": 1,
+        "bit_count": 0,
+        "i": 1,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Bit 2 of 12 is 1; bit 2 has now been set 2 time(s) in scanned values.",
+      "step_index": 9,
+      "variables": {
+        "bit": 2,
+        "bit_count": 2,
+        "i": 1,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Bit 3 of 12 is 1; bit 3 has now been set 1 time(s) in scanned values.",
+      "step_index": 10,
+      "variables": {
+        "bit": 3,
+        "bit_count": 1,
+        "i": 1,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 20,
+        "java": 25,
+        "py": 13
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Inspect value 7 (binary 0111): popcount 3, XOR so far 14, total set bits 7.",
+      "step_index": 11,
+      "variables": {
+        "binary": "0111",
+        "i": 2,
+        "popcount": 3,
+        "total_bits": 7,
+        "value": 7,
+        "xor": 14
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Bit 0 of 7 is 1; bit 0 has now been set 2 time(s) in scanned values.",
+      "step_index": 12,
+      "variables": {
+        "bit": 0,
+        "bit_count": 2,
+        "i": 2,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Bit 1 of 7 is 1; bit 1 has now been set 1 time(s) in scanned values.",
+      "step_index": 13,
+      "variables": {
+        "bit": 1,
+        "bit_count": 1,
+        "i": 2,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Bit 2 of 7 is 1; bit 2 has now been set 3 time(s) in scanned values.",
+      "step_index": 14,
+      "variables": {
+        "bit": 2,
+        "bit_count": 3,
+        "i": 2,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Bit 3 of 7 is 0; bit 3 has now been set 1 time(s) in scanned values.",
+      "step_index": 15,
+      "variables": {
+        "bit": 3,
+        "bit_count": 1,
+        "i": 2,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 20,
+        "java": 25,
+        "py": 13
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Inspect value 9 (binary 1001): popcount 2, XOR so far 7, total set bits 9.",
+      "step_index": 16,
+      "variables": {
+        "binary": "1001",
+        "i": 3,
+        "popcount": 2,
+        "total_bits": 9,
+        "value": 9,
+        "xor": 7
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Bit 0 of 9 is 1; bit 0 has now been set 3 time(s) in scanned values.",
+      "step_index": 17,
+      "variables": {
+        "bit": 0,
+        "bit_count": 3,
+        "i": 3,
+        "set": true
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Bit 1 of 9 is 0; bit 1 has now been set 1 time(s) in scanned values.",
+      "step_index": 18,
+      "variables": {
+        "bit": 1,
+        "bit_count": 1,
+        "i": 3,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        3,
+        1,
+        3,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Bit 2 of 9 is 0; bit 2 has now been set 3 time(s) in scanned values.",
+      "step_index": 19,
+      "variables": {
+        "bit": 2,
+        "bit_count": 3,
+        "i": 3,
+        "set": false
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 8,
+        "cpp": 21,
+        "java": 26,
+        "py": 14
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Bit 3 of 9 is 1; bit 3 has now been set 2 time(s) in scanned values.",
+      "step_index": 20,
+      "variables": {
+        "bit": 3,
+        "bit_count": 2,
+        "i": 3,
+        "set": true
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        5,
+        12,
+        7,
+        9
+      ],
+      "aux": [
+        3,
+        1,
+        3,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 29,
+        "cpp": 23,
+        "java": 28,
+        "py": 15
+      },
+      "markers": {},
+      "narration": "Final XOR is 7 and the total popcount across all values is 9; aux shows the set-bit tallies [3, 1, 3, 2].",
+      "step_index": 21,
+      "variables": {
+        "bit_counts": [
+          3,
+          1,
+          3,
+          2
+        ],
+        "total_bits": 9,
+        "xor": 7
+      }
+    }
+  ]
+}

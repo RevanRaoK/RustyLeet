@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "zero_zero",
+      "stdin": "0 0\n",
+      "expected_stdout": "0 0\n"
+    },
+    {
+      "name": "zero_five",
+      "stdin": "0 5\n",
+      "expected_stdout": "5 0\n"
+    },
+    {
+      "name": "five_zero",
+      "stdin": "5 0\n",
+      "expected_stdout": "5 0\n"
+    },
+    {
+      "name": "one_one",
+      "stdin": "1 1\n",
+      "expected_stdout": "1 1\n"
+    },
+    {
+      "name": "twelve_eighteen",
+      "stdin": "12 18\n",
+      "expected_stdout": "6 36\n"
+    },
+    {
+      "name": "fibonacci_neighbors",
+      "stdin": "144 89\n",
+      "expected_stdout": "1 12816\n"
+    },
+    {
+      "name": "classic_euclid_pair",
+      "stdin": "1071 462\n",
+      "expected_stdout": "21 23562\n"
+    },
+    {
+      "name": "large_primes",
+      "stdin": "1000000007 998244353\n",
+      "expected_stdout": "1 998244359987710471\n"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "small_power",
+      "stdin": "2 10 1000\n",
+      "expected_stdout": "24\n"
+    },
+    {
+      "name": "exp_zero_mod_seven",
+      "stdin": "3 0 7\n",
+      "expected_stdout": "1\n"
+    },
+    {
+      "name": "exp_zero_mod_one",
+      "stdin": "5 0 1\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "mod_one",
+      "stdin": "2 10 1\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "odd_exponent",
+      "stdin": "7 13 1000\n",
+      "expected_stdout": "407\n"
+    },
+    {
+      "name": "base_larger_than_mod",
+      "stdin": "10 3 7\n",
+      "expected_stdout": "6\n"
+    },
+    {
+      "name": "large_mod_and_base",
+      "stdin": "123456789 12345 1000000007\n",
+      "expected_stdout": "614455772\n"
+    },
+    {
+      "name": "huge_exponent",
+      "stdin": "2 1000000000 1000000007\n",
+      "expected_stdout": "140625001\n"
+    }
+  ]
+}
