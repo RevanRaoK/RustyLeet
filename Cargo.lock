@@ -1324,7 +1324,6 @@ name = "dsa-app"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "dirs 7.0.0",
  "dsa-content",
  "dsa-core",
  "dsa-runner",
@@ -1335,7 +1334,6 @@ dependencies = [
  "serde",
  "serde_json",
  "smol",
- "tracing",
 ]
 
 [[package]]
