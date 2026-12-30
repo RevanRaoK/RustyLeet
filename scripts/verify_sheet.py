@@ -28,19 +28,9 @@ PLATFORMS = {"LeetCode", "GeeksforGeeks", "Code360", "NeetCode"}
 DIFFICULTIES = {"Easy", "Medium", "Hard"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
-MAX_BODY_BYTES = 64 * 1024
 REQUEST_TIMEOUT = 15
 MAX_WORKERS = 16
 MAX_ATTEMPTS = 2
-
-ANTI_BOT_MARKERS = (
-    "just a moment",
-    "cf-chl",
-    "captcha",
-    "access denied",
-    "cloudflare",
-    "enable javascript",
-)
 
 HEADERS = {
     "User-Agent": (
@@ -54,12 +44,42 @@ HEADERS = {
 
 def load_chapters() -> set[str]:
     data = json.loads(CURRICULUM.read_text(encoding="utf-8"))
-    return {
-        chapter["slug"]
-        for volume in data.get("volumes", [])
-        for chapter in volume.get("chapters", [])
-        if isinstance(chapter, dict) and isinstance(chapter.get("slug"), str)
-    }
+    if not isinstance(data, dict):
+        raise ValueError("curriculum root must be a JSON object")
+    volumes = data.get("volumes", [])
+    if not isinstance(volumes, list):
+        raise ValueError("curriculum 'volumes' must be a list")
+    slugs: set[str] = set()
+    for volume in volumes:
+        if not isinstance(volume, dict):
+            raise ValueError("curriculum volume entries must be objects")
+        chapters = volume.get("chapters", [])
+        if not isinstance(chapters, list):
+            raise ValueError("curriculum 'chapters' must be a list")
+        for chapter in chapters:
+            if not isinstance(chapter, dict):
+                raise ValueError("curriculum chapter entries must be objects")
+            slug = chapter.get("slug")
+            if not isinstance(slug, str) or not slug.strip():
+                raise ValueError("curriculum chapter slug must be a non-empty string")
+            slugs.add(slug)
+    if not slugs:
+        raise ValueError("curriculum contains no chapter slugs")
+    return slugs
+
+
+def valid_host(host: str) -> bool:
+    if not host or len(host) > 253:
+        return False
+    labels = host.split(".")
+    for label in labels:
+        if not 1 <= len(label) <= 63:
+            return False
+        if label[0] == "-" or label[-1] == "-":
+            return False
+        if not re.fullmatch(r"[A-Za-z0-9-]+", label):
+            return False
+    return True
 
 
 def parse_https(url: Any) -> tuple[str, str] | None:
@@ -74,7 +94,7 @@ def parse_https(url: Any) -> tuple[str, str] | None:
     host, path = rest[:end], rest[end:]
     if not host or "@" in host or ":" in host:
         return None
-    if not re.fullmatch(r"[A-Za-z0-9.-]+", host):
+    if not valid_host(host):
         return None
     return host, path
 
@@ -111,22 +131,21 @@ def host_matches_platform(platform: str, url: Any) -> bool:
     return False
 
 
-def is_anti_bot_body(body: str) -> bool:
-    lowered = body[:MAX_BODY_BYTES].lower()
-    return any(marker in lowered for marker in ANTI_BOT_MARKERS)
-
-
 def classify_status(status: int, body: str = "") -> str:
-    """Classify a final HTTP response: 'ok', 'gated', or 'hard'."""
+    """Classify a final HTTP response by status only: 'ok', 'gated', or 'hard'.
+
+    Only 200 is OK; 403/429 are gated; everything else (including 3xx, other
+    4xx, and all 5xx) is a hard failure. Body keywords are never trusted.
+    """
     if status == 200:
-        return "gated" if is_anti_bot_body(body) else "ok"
+        return "ok"
     if status in (403, 429):
         return "gated"
-    if status in (404, 410):
-        return "hard"
-    if is_anti_bot_body(body):
-        return "gated"
     return "hard"
+
+
+def is_retryable_status(status: int) -> bool:
+    return status >= 500 or status in (408, 429)
 
 
 class SchemaValidator:
@@ -333,43 +352,30 @@ def describe_network_error(exc: BaseException) -> str:
 
 
 def check_url(url: str, timeout: int = REQUEST_TIMEOUT, attempts: int = MAX_ATTEMPTS) -> tuple[str, str]:
-    """Fetch a URL with GET, following redirects. Returns (category, detail)."""
+    """Fetch a URL with GET, following redirects. Returns (category, detail).
+
+    Retryable statuses/errors (5xx, 408, 429, network failures) are retried
+    before final classification so a transient 503 is never mistaken for a gate.
+    """
     for attempt in range(attempts):
         request = urllib.request.Request(url, headers=HEADERS, method="GET")
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                status = getattr(response, "status", response.getcode())
-                body = response.read(MAX_BODY_BYTES).decode("utf-8", errors="replace")
-            category = classify_status(status, body)
-            if category == "gated":
-                detail = f"HTTP {status}"
-                if status == 200 and is_anti_bot_body(body):
-                    detail = "HTTP 200 (anti-bot)"
-                return category, detail
-            if category == "ok":
-                return category, f"HTTP {status}"
-            if attempt + 1 < attempts and status >= 500:
+                status = getattr(response, "status", None)
+                if status is None:
+                    status = response.getcode()
+            if is_retryable_status(status) and attempt + 1 < attempts:
                 continue
-            return category, f"HTTP {status}"
+            return classify_status(status), f"HTTP {status}"
         except urllib.error.HTTPError as exc:
             status = exc.code
-            try:
-                body = exc.read(MAX_BODY_BYTES).decode("utf-8", errors="replace")
-            except Exception:
-                body = ""
             try:
                 exc.close()
             except Exception:
                 pass
-            category = classify_status(status, body)
-            if category == "gated":
-                detail = f"HTTP {status}"
-                if status == 200 and is_anti_bot_body(body):
-                    detail = "HTTP 200 (anti-bot)"
-                return category, detail
-            if attempt + 1 < attempts and (status >= 500 or status == 408):
+            if is_retryable_status(status) and attempt + 1 < attempts:
                 continue
-            return category, f"HTTP {status}"
+            return classify_status(status), f"HTTP {status}"
         except (urllib.error.URLError, socket.timeout, TimeoutError, OSError, http.client.HTTPException) as exc:
             if attempt + 1 < attempts:
                 continue
@@ -422,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--strict-gated",
         action="store_true",
-        help="treat gated URLs (HTTP 403/429 or anti-bot pages) as failures",
+        help="treat gated URLs (HTTP 403/429) as failures",
     )
     parser.add_argument(
         "--expected",
@@ -436,7 +442,7 @@ def main(argv: list[str] | None = None) -> int:
     sheet_path, curriculum_path = resolve_paths(args)
     try:
         chapters = load_chapters()
-    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"FAIL: cannot load chapter slugs from {curriculum_path}: {exc}")
         return 1
 
@@ -445,8 +451,8 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as exc:
         print(f"FAIL: cannot read {sheet_path}: {exc}")
         return 1
-    except json.JSONDecodeError as exc:
-        schema_errors = [f"invalid JSON in {sheet_path}: {exc}"]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        schema_errors = [f"invalid input in {sheet_path}: {exc}"]
         print(f"SCHEMA: {schema_errors[0]}")
         print(f"FAIL: {len(schema_errors)} schema errors, 0 URL failures, 0 gated")
         return 1
