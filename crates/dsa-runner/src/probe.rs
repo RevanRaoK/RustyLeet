@@ -95,14 +95,18 @@ fn run_version(path: &Path, arg: &str) -> std::io::Result<Option<String>> {
         .stderr(Stdio::piped())
         .spawn()?;
 
-    let stdout_thread = child
-        .stdout
-        .take()
-        .map(|pipe| std::thread::spawn(move || read_capped(pipe)));
-    let stderr_thread = child
-        .stderr
-        .take()
-        .map(|pipe| std::thread::spawn(move || read_capped(pipe)));
+    let (stdout_tx, stdout_rx) = std::sync::mpsc::channel();
+    if let Some(mut pipe) = child.stdout.take() {
+        std::thread::spawn(move || {
+            let _ = stdout_tx.send(read_capped(&mut pipe));
+        });
+    }
+    let (stderr_tx, stderr_rx) = std::sync::mpsc::channel();
+    if let Some(mut pipe) = child.stderr.take() {
+        std::thread::spawn(move || {
+            let _ = stderr_tx.send(read_capped(&mut pipe));
+        });
+    }
 
     let deadline = Instant::now() + VERSION_TIMEOUT;
     let status = loop {
@@ -117,22 +121,23 @@ fn run_version(path: &Path, arg: &str) -> std::io::Result<Option<String>> {
         }
     };
 
-    let Some(status) = status else {
-        // Detach the reader threads: a killed tool may have left a descendant
-        // holding the pipes open, and probing must still return promptly.
-        return Ok(None);
-    };
-    let stdout = stdout_thread
-        .and_then(|handle| handle.join().ok())
-        .unwrap_or_default();
-    let stderr = stderr_thread
-        .and_then(|handle| handle.join().ok())
-        .unwrap_or_default();
-
-    if !status.success() {
+    if !status.is_some_and(|status| status.success()) {
+        // Dropping the receivers detaches the reader threads: a killed or
+        // failed tool may have left a descendant holding the pipes open.
         return Ok(None);
     }
-    Ok(first_nonempty_line(&stdout).or_else(|| first_nonempty_line(&stderr)))
+
+    let remaining = || deadline.saturating_duration_since(Instant::now());
+    let Ok(stdout) = stdout_rx.recv_timeout(remaining()) else {
+        return Ok(None);
+    };
+    if let Some(line) = first_nonempty_line(&stdout) {
+        return Ok(Some(line));
+    }
+    let Ok(stderr) = stderr_rx.recv_timeout(remaining()) else {
+        return Ok(None);
+    };
+    Ok(first_nonempty_line(&stderr))
 }
 
 fn read_capped(mut reader: impl Read) -> Vec<u8> {
@@ -279,6 +284,21 @@ mod tests {
         let elapsed = start.elapsed();
         let info = tc.python3.expect("path should resolve even on timeout");
         assert_eq!(info.version, "unknown");
+        assert!(elapsed < Duration::from_secs(4), "{elapsed:?}");
+    }
+
+    #[test]
+    fn descendant_holding_pipes_cannot_exceed_timeout() {
+        let dir = TempDir::new();
+        // Background sleep inherits stdout/stderr pipes and outlives the shell.
+        write_script(&dir.0, "gcc", "(sleep 5) & exit 0");
+        let path = path_joined(&[&dir.0]);
+        let start = Instant::now();
+        let tc = probe_with_path(&path);
+        let elapsed = start.elapsed();
+        let info = tc.gcc.expect("path should resolve");
+        assert_eq!(info.version, "unknown");
+        assert!(elapsed >= Duration::from_millis(1500), "{elapsed:?}");
         assert!(elapsed < Duration::from_secs(4), "{elapsed:?}");
     }
 
