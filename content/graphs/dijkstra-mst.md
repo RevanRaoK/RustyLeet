@@ -120,10 +120,11 @@ the smallest pair `(d, u)`. If `d != dist[u]` the entry is stale because a short
 path was found later; skip it. Otherwise settle `u` and for every edge `(u, v, w)`
 check whether `d + w < dist[v]`; if so update `dist[v]` and push `(dist[v], v)`.
 With a binary heap and lazy duplicate entries, at most one push happens per
-relaxation success and each outgoing edge is scanned once when its source is
-settled, giving `O((n + m) log n)`-style time (more precisely `O(m log m)` lazy
-heap operations, bounded by `O(m log n)` when entries are bounded) and `O(n + m)`
-memory including the heap. Unreached vertices stay at infinity and print `-1`.
+successful relaxation and each outgoing edge is scanned once when its source is
+settled. There are `O(m)` heap operations on a heap of size `O(m)`, so the running
+time is `O(m log m)` (which simplifies to `O((n + m) log n)` when `m = O(n)`), with
+`O(n + m)` memory including the heap. Unreached vertices stay at infinity and print
+`-1`.
 
 **Kruskal.** Sort all `m` edges by `(weight, normalized endpoints)` ascending. Scan
 from smallest weight to largest, keeping a Union-Find over the `n` vertices. If an
@@ -307,9 +308,12 @@ the edges of its path's settled prefixes and eventually popped, so finite-distan
 vertices are settled and the rest are truly unreachable.
 
 Claim 2 (non-negativity is necessary): with a negative edge, a settled vertex can
-later be improved. Example: edges `0-1` weight 1, `1-2` weight -3, `0-2` weight 2.
-Settling `2` at tentative 2 before processing `1` misses the path `0-1-2` of total
--2. This is why the input contract restricts weights to non-negative values.
+later be improved. Example: directed edges `0 -> 1` weight 1, `0 -> 2` weight 2,
+and `2 -> 1` weight -3. Dijkstra settles vertex `1` at distance 1 first, then
+settles vertex `2` at distance 2; relaxing `2 -> 1` finds the path `0 -> 2 -> 1`
+of total `-1`, which is shorter than the already-settled distance 1 for vertex `1`.
+Thus the earlier answer for vertex `1` was wrong. This is why the input contract
+restricts weights to non-negative values.
 
 Claim 3 (Kruskal correctness via the cut property): for any cut `(S, V \ S)`, a
 minimum-weight edge crossing the cut is safe: there exists an MST containing it.
@@ -327,6 +331,44 @@ edges, if `n - 1` edges were accepted the forest is a spanning tree and by repea
 safe extensions its weight equals the optimum; if fewer than `n - 1` were accepted
 the graph is disconnected and no spanning tree exists. For `n = 1` the empty tree
 has cost 0.
+:::
+
+## Edge Cases and Common Mistakes
+
+:::callout title="Weighted graph pitfalls"
+- **Negative weights in Dijkstra.** The settled-once invariant relies on
+  `weight >= 0`. Our contract documents non-negative weights only; if negative edges
+  are possible (and no negative cycles), use Bellman-Ford `O(nm)` or reweighting.
+- **Forgetting to skip stale heap entries.** Checking only popped node without
+  comparing `d != dist[u]` re-relaxes edges with an outdated distance, which can
+  overwrite a shorter distance with a worse value or waste work. Always test
+  `d != dist[u]` before scanning neighbors.
+- **Unreachable vertices.** Leave unreached distances at the sentinel `INF` and
+  print `-1`. Using a fixed small sentinel such as `10^9` fails when real path
+  weights exceed it; use `INT64_MAX / 4` in fixed-width languages and a large Python
+  integer.
+- **Overflow when adding weights.** Guard against `INF + weight` by only relaxing
+  from popped finite values (as the snippets do), and use 64-bit sums; a path of
+  `n` edges of weight `10^9` already exceeds 32-bit signed range for modest `n`.
+- **Disconnected MST.** Kruskal must count accepted edges and compare with `n - 1`.
+  A disconnected graph still has a minimum spanning forest, but not a spanning tree;
+  the snippet prints `mst: disconnected`. The singleton graph `n = 1, m = 0` has
+  MST cost `0`.
+- **Self-loops and parallel edges.** Dijkstra can ignore self-loops because they
+  never improve a non-negative distance; Kruskal's Union-Find rejects self-loops
+  automatically and handles parallel edges by accepting the cheapest and rejecting
+  the rest. Keep them in the input model; do not assume they are absent.
+- **Undirected storage.** Every undirected edge must be inserted in both adjacency
+  rows and counted once for Kruskal. Storing only one direction makes distances
+  asymmetric and can disconnect the MST.
+- **Deterministic tie-breaking.** Heap entries compare `(distance, vertex)` so equal
+  distances pop in ascending vertex order in all four languages; Kruskal sorts ties
+  by normalized endpoints and input index. MST cost is unique regardless, but
+  deterministic edge order keeps traces and debugging reproducible.
+- **Wrong output shape.** Print `dist:` followed by exactly `n` integers, then
+  `mst: ` with either the numeric cost or `disconnected`, and end every line with a
+  newline. Missing the unreachable `-1` entries or adding trailing spaces fails
+  exact-byte tests.
 :::
 
 :::advanced
@@ -375,44 +417,6 @@ to the growing tree; Kruskal avoids the question by sorting edges once and using
 Union-Find.
 :::
 
-## Edge Cases and Common Mistakes
-
-:::callout title="Weighted graph pitfalls"
-- **Negative weights in Dijkstra.** The settled-once invariant relies on
-  `weight >= 0`. Our contract documents non-negative weights only; if negative edges
-  are possible (and no negative cycles), use Bellman-Ford `O(nm)` or reweighting.
-- **Forgetting to skip stale heap entries.** Checking only popped node without
-  comparing `d != dist[u]` re-relaxes edges with an outdated distance, which can
-  overwrite a shorter distance with a worse value or waste work. Always test
-  `d != dist[u]` before scanning neighbors.
-- **Unreachable vertices.** Leave unreached distances at the sentinel `INF` and
-  print `-1`. Using a fixed small sentinel such as `10^9` fails when real path
-  weights exceed it; use `INT64_MAX / 4` in fixed-width languages and a large Python
-  integer.
-- **Overflow when adding weights.** Guard against `INF + weight` by only relaxing
-  from popped finite values (as the snippets do), and use 64-bit sums; a path of
-  `n` edges of weight `10^9` already exceeds 32-bit signed range for modest `n`.
-- **Disconnected MST.** Kruskal must count accepted edges and compare with `n - 1`.
-  A disconnected graph still has a minimum spanning forest, but not a spanning tree;
-  the snippet prints `mst: disconnected`. The singleton graph `n = 1, m = 0` has
-  MST cost `0`.
-- **Self-loops and parallel edges.** Dijkstra can ignore self-loops because they
-  never improve a non-negative distance; Kruskal's Union-Find rejects self-loops
-  automatically and handles parallel edges by accepting the cheapest and rejecting
-  the rest. Keep them in the input model; do not assume they are absent.
-- **Undirected storage.** Every undirected edge must be inserted in both adjacency
-  rows and counted once for Kruskal. Storing only one direction makes distances
-  asymmetric and can disconnect the MST.
-- **Deterministic tie-breaking.** Heap entries compare `(distance, vertex)` so equal
-  distances pop in ascending vertex order in all four languages; Kruskal sorts ties
-  by normalized endpoints and input index. MST cost is unique regardless, but
-  deterministic edge order keeps traces and debugging reproducible.
-- **Wrong output shape.** Print `dist:` followed by exactly `n` integers, then
-  `mst: ` with either the numeric cost or `disconnected`, and end every line with a
-  newline. Missing the unreachable `-1` entries or adding trailing spaces fails
-  exact-byte tests.
-:::
-
 ## Practice
 
 Open the **Sheet** tab and filter for shortest path, minimum spanning tree, and
@@ -433,5 +437,7 @@ priority queue problems. These exercises build directly on the two algorithms.
   form a shortest-path tree.
 - Add a negative-cycle detector using Bellman-Ford on a directed version of the
   input and explain why Dijkstra alone cannot distinguish a missing path from a
-  path improved by a negative cycle. Then construct the three-vertex counterexample
-  from the proof and step through Dijkstra by hand to see the mistake.
+  path improved by a negative cycle. Then take the three-vertex counterexample from
+  Claim 2 (`0 -> 1` weight 1, `0 -> 2` weight 2, `2 -> 1` weight -3) and step
+  through Dijkstra by hand to see how vertex `1` is settled at 1 before the `-1`
+  path through vertex `2` is discovered.

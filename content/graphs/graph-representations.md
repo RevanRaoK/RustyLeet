@@ -112,7 +112,8 @@ That trade is almost always good for sparse graphs and traversals.
 
 Constructing the lists naively by `push_back` into a vector per vertex still
 amortizes to `O(n + m)` time, and sorting rows adds `O(sum deg(v) log deg(v))`,
-bounded by `O(m log n)`. If rows do not need to be sorted, construction is linear.
+which is bounded by `O(m log m)` because parallel edges allow a degree of up to
+`2m`. If rows do not need to be sorted, construction is linear.
 
 ## Optimal: Sorted Adjacency Lists
 

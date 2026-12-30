@@ -23,9 +23,9 @@ SOURCE = 0
 OP_LINES: dict[str, dict[str, int]] = {
     "start": {"cpp": 86, "c": 276, "py": 54, "java": 93},
     "stale": {"cpp": 93, "c": 283, "py": 58, "java": 103},
-    "settle": {"cpp": 96, "c": 286, "py": 60, "java": 106},
+    "settle": {"cpp": 96, "c": 281, "py": 60, "java": 106},
     "edge": {"cpp": 100, "c": 290, "py": 62, "java": 109},
-    "done": {"cpp": 135, "c": 343, "py": 77, "java": 155},
+    "done": {"cpp": 135, "c": 342, "py": 77, "java": 155},
 }
 
 

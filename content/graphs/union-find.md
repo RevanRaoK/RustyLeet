@@ -288,6 +288,37 @@ and iterative two-pass compression rewrites the same paths in each implementatio
 Hence all four produce identical roots lines.
 :::
 
+## Edge Cases and Common Mistakes
+
+:::callout title="Union-Find pitfalls"
+- **Forgetting path compression in `find`.** Without compression, even union by
+  size gives `O(log n)` per find; with naive linking, trees can become linear
+  chains and time out on inputs with 100,000 chained unions. Use the two-pass
+  rewrite in every `find`.
+- **Recursive `find` depth.** A recursive `find` is concise but can overflow the
+  call stack on a deep temporary tree in C, C++, or Java. The iterative version in
+  this chapter avoids that risk.
+- **Updating size on the wrong root.** Add `size[rb]` into `size[ra]` after
+  swapping so `ra` is the winning root. Updating `size[rb]` or forgetting the swap
+  corrupts future union decisions.
+- **Forgetting the redundant-edge check.** When `ra == rb`, return without changing
+  parent, size, or `components`. Self-loops always hit this branch because
+  `find(u) == find(u)`; parallel edges hit it after the first copy merges the sets.
+- **Tie-break nondeterminism.** Equal-size sets could pick either root as parent.
+  All four snippets choose the smaller root id on ties, so the roots line matches
+  byte for byte across languages. Any deterministic tie rule works as long as all
+  implementations agree.
+- **Compression changes output.** Printing `parent[i]` directly without calling
+  `find(i)` shows intermediate pointers; printing `find(i)` gives the canonical
+  root. The snippets finalize with `find` for every vertex.
+- **Zero vertices or zero edges.** With `n = 0, m = 0` the roots line is empty; with
+  `n = 1, m = 0` the output is `components: 1` and `roots: 0`. Guard allocations for
+  `n = 0` in C so `malloc(0)` results are never dereferenced.
+- **Size overflow on huge n.** `int` size counters are enough up to two billion
+  vertices, but C++ uses `std::size_t` and Python uses unbounded integers; if you
+  port to 32-bit targets, check the width before storing sums of sizes.
+:::
+
 :::advanced
 ## Path Compression and Union by Rank Analysis
 
@@ -336,37 +367,6 @@ leaves a nearly flat tree, with the same asymptotic bound. Avoid compressing onl
 when `x` is not already a root's child; the second pass naturally leaves shallow
 nodes unchanged when `parent[x] == x` or `parent[x] == root`.
 
-:::
-
-## Edge Cases and Common Mistakes
-
-:::callout title="Union-Find pitfalls"
-- **Forgetting path compression in `find`.** Without compression, even union by
-  size gives `O(log n)` per find; with naive linking, trees can become linear
-  chains and time out on inputs with 100,000 chained unions. Use the two-pass
-  rewrite in every `find`.
-- **Recursive `find` depth.** A recursive `find` is concise but can overflow the
-  call stack on a deep temporary tree in C, C++, or Java. The iterative version in
-  this chapter avoids that risk.
-- **Updating size on the wrong root.** Add `size[rb]` into `size[ra]` after
-  swapping so `ra` is the winning root. Updating `size[rb]` or forgetting the swap
-  corrupts future union decisions.
-- **Forgetting the redundant-edge check.** When `ra == rb`, return without changing
-  parent, size, or `components`. Self-loops always hit this branch because
-  `find(u) == find(u)`; parallel edges hit it after the first copy merges the sets.
-- **Tie-break nondeterminism.** Equal-size sets could pick either root as parent.
-  All four snippets choose the smaller root id on ties, so the roots line matches
-  byte for byte across languages. Any deterministic tie rule works as long as all
-  implementations agree.
-- **Compression changes output.** Printing `parent[i]` directly without calling
-  `find(i)` shows intermediate pointers; printing `find(i)` gives the canonical
-  root. The snippets finalize with `find` for every vertex.
-- **Zero vertices or zero edges.** With `n = 0, m = 0` the roots line is empty; with
-  `n = 1, m = 0` the output is `components: 1` and `roots: 0`. Guard allocations for
-  `n = 0` in C so `malloc(0)` results are never dereferenced.
-- **Size overflow on huge n.** `int` size counters are enough up to two billion
-  vertices, but C++ uses `std::size_t` and Python uses unbounded integers; if you
-  port to 32-bit targets, check the width before storing sums of sizes.
 :::
 
 ## Practice

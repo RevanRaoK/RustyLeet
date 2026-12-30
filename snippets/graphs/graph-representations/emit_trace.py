@@ -13,7 +13,7 @@ INPUT_EDGES = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 4), (3, 4)]
 # 1-based source line numbers for each traced operation, per language.
 OP_LINES: dict[str, dict[str, int]] = {
     "start": {"cpp": 10, "c": 20, "py": 8, "java": 20},
-    "edge": {"cpp": 20, "c": 52, "py": 16, "java": 32},
+    "edge": {"cpp": 20, "c": 87, "py": 16, "java": 43},
     "sort": {"cpp": 24, "c": 92, "py": 19, "java": 47},
     "row": {"cpp": 33, "c": 102, "py": 21, "java": 57},
     "done": {"cpp": 26, "c": 95, "py": 20, "java": 50},

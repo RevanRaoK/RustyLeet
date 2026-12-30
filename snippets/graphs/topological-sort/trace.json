@@ -78,7 +78,7 @@
         "c": 63,
         "cpp": 12,
         "java": 21,
-        "py": 8
+        "py": 9
       },
       "narration": "Compute every indegree; vertices with indegree 0 enter the min-heap frontier: 0.",
       "nodes": [
