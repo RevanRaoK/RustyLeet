@@ -57,6 +57,16 @@ impl MistakeTag {
 
     pub fn label(self) -> &'static str {
         match self {
+            MistakeTag::OffByOne => "Off-by-one",
+            MistakeTag::Overflow => "Overflow",
+            MistakeTag::BaseCase => "Base case",
+            MistakeTag::Stability => "Stability",
+            MistakeTag::Complexity => "Complexity",
+        }
+    }
+
+    fn storage_key(self) -> &'static str {
+        match self {
             MistakeTag::OffByOne => "off-by-one",
             MistakeTag::Overflow => "overflow",
             MistakeTag::BaseCase => "base-case",
@@ -66,7 +76,7 @@ impl MistakeTag {
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|tag| tag.label() == s)
+        Self::ALL.into_iter().find(|tag| tag.storage_key() == s)
     }
 }
 
@@ -398,7 +408,7 @@ impl Storage {
             .execute(
                 "INSERT INTO mistake_log(chapter_slug, problem_id, tag, note, created_at)
                  VALUES (?1, ?2, ?3, ?4, ?5)",
-                params![chapter_slug, problem_id, tag.label(), note, now],
+                params![chapter_slug, problem_id, tag.storage_key(), note, now],
             )
             .context("adding mistake")?;
         Ok(self.conn.last_insert_rowid())
@@ -696,16 +706,28 @@ mod tests {
     #[test]
     fn mistakes_crud_resolve_and_tag_roundtrip() {
         assert_eq!(MistakeTag::ALL.len(), 5);
+        assert_eq!(
+            MistakeTag::ALL.map(MistakeTag::label),
+            [
+                "Off-by-one",
+                "Overflow",
+                "Base case",
+                "Stability",
+                "Complexity",
+            ]
+        );
         for tag in MistakeTag::ALL {
-            assert_eq!(MistakeTag::parse(tag.label()), Some(tag));
+            assert_eq!(MistakeTag::parse(tag.storage_key()), Some(tag));
+            // Display labels are not storage keys.
+            assert_eq!(MistakeTag::parse(tag.label()), None);
+            let json = serde_json::to_string(&tag).unwrap();
+            assert_eq!(json, format!("\"{}\"", tag.storage_key()));
+            let back: MistakeTag = serde_json::from_str(&json).unwrap();
+            assert_eq!(back, tag);
         }
         assert_eq!(MistakeTag::parse("off-by-one"), Some(MistakeTag::OffByOne));
         assert_eq!(MistakeTag::parse("base-case"), Some(MistakeTag::BaseCase));
         assert_eq!(MistakeTag::parse("nope"), None);
-        assert_eq!(
-            serde_json::to_string(&MistakeTag::OffByOne).unwrap(),
-            "\"off-by-one\""
-        );
 
         let s = Storage::open_in_memory().unwrap();
         let id1 = s
@@ -731,6 +753,14 @@ mod tests {
         assert_eq!(list[2].note, "edge");
         assert_eq!(list[2].created_at, 100);
         assert_eq!(list[2].resolved_at, None);
+        // Stored tag remains the kebab-case storage key.
+        let stored_tag: String = s
+            .conn
+            .query_row("SELECT tag FROM mistake_log WHERE id = ?1", [id1], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(stored_tag, "off-by-one");
 
         s.resolve_mistake(id1, 500).unwrap();
         s.resolve_mistake(id1, 900).unwrap();
