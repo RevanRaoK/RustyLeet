@@ -208,8 +208,8 @@ Four probes took ten trace steps including the initial and final snapshots. If
 the target were `11`, the same probes would leave `answer = 10`. If the target
 were `15`, the probes would be indices 6, 10, 12, and 13 (values 7, 12, 12, and
 14, all below 15), so `answer` would remain `14`, meaning insertion after the
-last element. If the target were `0`, every probe would move `lo` right and the
-process would end at index 0.
+last element. If the target were `0`, every probe would take the `else` branch,
+record a smaller `answer`, and shrink `hi`, ending with `answer = 0`.
 
 ## Proof: Invariant and Termination
 

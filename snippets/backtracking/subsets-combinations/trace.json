@@ -271,7 +271,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -281,12 +281,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [1, 2, 3]; its subtree emitted 0 subsets.",
+      "narration": "Return from subset [1, 2, 3]; its subtree emitted 1 subset.",
       "step_index": 5,
       "variables": {
         "start": 3,
         "subset_size": 3,
-        "subtree_emitted": 0
+        "subtree_emitted": 1
       }
     },
     {
@@ -326,7 +326,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -337,7 +337,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -347,12 +347,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [1, 2]; its subtree emitted 1 subsets.",
+      "narration": "Return from subset [1, 2]; its subtree emitted 2 subsets.",
       "step_index": 6,
       "variables": {
         "start": 2,
         "subset_size": 2,
-        "subtree_emitted": 1
+        "subtree_emitted": 2
       }
     },
     {
@@ -393,7 +393,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -404,7 +404,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -470,7 +470,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -481,7 +481,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -492,7 +492,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -502,12 +502,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [1, 3]; its subtree emitted 0 subsets.",
+      "narration": "Return from subset [1, 3]; its subtree emitted 1 subset.",
       "step_index": 8,
       "variables": {
         "start": 3,
         "subset_size": 2,
-        "subtree_emitted": 0
+        "subtree_emitted": 1
       }
     },
     {
@@ -535,7 +535,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -546,7 +546,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -557,7 +557,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -568,7 +568,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -578,12 +578,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [1]; its subtree emitted 3 subsets.",
+      "narration": "Return from subset [1]; its subtree emitted 4 subsets.",
       "step_index": 9,
       "variables": {
         "start": 1,
         "subset_size": 1,
-        "subtree_emitted": 3
+        "subtree_emitted": 4
       }
     },
     {
@@ -612,7 +612,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -623,7 +623,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -634,7 +634,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -645,7 +645,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -701,7 +701,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -712,7 +712,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -723,7 +723,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -734,7 +734,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -800,7 +800,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -811,7 +811,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -822,7 +822,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -833,7 +833,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -855,7 +855,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -865,12 +865,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [2, 3]; its subtree emitted 0 subsets.",
+      "narration": "Return from subset [2, 3]; its subtree emitted 1 subset.",
       "step_index": 12,
       "variables": {
         "start": 3,
         "subset_size": 2,
-        "subtree_emitted": 0
+        "subtree_emitted": 1
       }
     },
     {
@@ -898,7 +898,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -909,7 +909,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -920,7 +920,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -931,7 +931,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -942,7 +942,7 @@
           "id": "f5",
           "label": "dfs(start=2, cur=[2])",
           "parent": 0,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -953,7 +953,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -963,12 +963,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [2]; its subtree emitted 1 subsets.",
+      "narration": "Return from subset [2]; its subtree emitted 2 subsets.",
       "step_index": 13,
       "variables": {
         "start": 2,
         "subset_size": 1,
-        "subtree_emitted": 1
+        "subtree_emitted": 2
       }
     },
     {
@@ -997,7 +997,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -1008,7 +1008,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1019,7 +1019,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1030,7 +1030,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1041,7 +1041,7 @@
           "id": "f5",
           "label": "dfs(start=2, cur=[2])",
           "parent": 0,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1052,7 +1052,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1106,7 +1106,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -1117,7 +1117,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1128,7 +1128,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1139,7 +1139,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1150,7 +1150,7 @@
           "id": "f5",
           "label": "dfs(start=2, cur=[2])",
           "parent": 0,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1161,7 +1161,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1172,7 +1172,7 @@
           "id": "f7",
           "label": "dfs(start=3, cur=[3])",
           "parent": 0,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -1182,12 +1182,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset [3]; its subtree emitted 0 subsets.",
+      "narration": "Return from subset [3]; its subtree emitted 1 subset.",
       "step_index": 15,
       "variables": {
         "start": 3,
         "subset_size": 1,
-        "subtree_emitted": 0
+        "subtree_emitted": 1
       }
     },
     {
@@ -1202,7 +1202,7 @@
           "id": "f0",
           "label": "dfs(start=0, cur=[])",
           "parent": null,
-          "return_value": "7 emitted",
+          "return_value": "8 emitted",
           "state": "returned"
         },
         {
@@ -1213,7 +1213,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -1224,7 +1224,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1235,7 +1235,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1246,7 +1246,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1257,7 +1257,7 @@
           "id": "f5",
           "label": "dfs(start=2, cur=[2])",
           "parent": 0,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1268,7 +1268,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1279,7 +1279,7 @@
           "id": "f7",
           "label": "dfs(start=3, cur=[3])",
           "parent": 0,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],
@@ -1289,12 +1289,12 @@
         "java": 24,
         "py": 13
       },
-      "narration": "Return from subset []; its subtree emitted 7 subsets.",
+      "narration": "Return from subset []; its subtree emitted 8 subsets.",
       "step_index": 16,
       "variables": {
         "start": 0,
         "subset_size": 0,
-        "subtree_emitted": 7
+        "subtree_emitted": 8
       }
     },
     {
@@ -1309,7 +1309,7 @@
           "id": "f0",
           "label": "dfs(start=0, cur=[])",
           "parent": null,
-          "return_value": "7 emitted",
+          "return_value": "8 emitted",
           "state": "returned"
         },
         {
@@ -1320,7 +1320,7 @@
           "id": "f1",
           "label": "dfs(start=1, cur=[1])",
           "parent": 0,
-          "return_value": "3 emitted",
+          "return_value": "4 emitted",
           "state": "returned"
         },
         {
@@ -1331,7 +1331,7 @@
           "id": "f2",
           "label": "dfs(start=2, cur=[1, 2])",
           "parent": 1,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1342,7 +1342,7 @@
           "id": "f3",
           "label": "dfs(start=3, cur=[1, 2, 3])",
           "parent": 2,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1353,7 +1353,7 @@
           "id": "f4",
           "label": "dfs(start=3, cur=[1, 3])",
           "parent": 1,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1364,7 +1364,7 @@
           "id": "f5",
           "label": "dfs(start=2, cur=[2])",
           "parent": 0,
-          "return_value": "1 emitted",
+          "return_value": "2 emitted",
           "state": "returned"
         },
         {
@@ -1375,7 +1375,7 @@
           "id": "f6",
           "label": "dfs(start=3, cur=[2, 3])",
           "parent": 5,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         },
         {
@@ -1386,7 +1386,7 @@
           "id": "f7",
           "label": "dfs(start=3, cur=[3])",
           "parent": 0,
-          "return_value": "0 emitted",
+          "return_value": "1 emitted",
           "state": "returned"
         }
       ],

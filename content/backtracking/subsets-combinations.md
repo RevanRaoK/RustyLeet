@@ -39,7 +39,7 @@ is the empty subset, its children add one value, and each child only considers
 indices to the right of the value that created it. An `enter` step marks a node
 active and appends it to the call stack; the matching `exit` step marks that
 node returned and reports how many subsets its subtree produced. The first
-four nodes cover `[]`, `[1]`, `[1, 2]`, `[1, 2, 3]`, `[1, 3]`, and then the
+five nodes cover `[]`, `[1]`, `[1, 2]`, `[1, 2, 3]`, and `[1, 3]`; then the
 search unwinds to start the `[2]` branch.
 
 Watch the subtle point that the root emits the empty subset before any loop

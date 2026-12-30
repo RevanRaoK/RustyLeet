@@ -67,6 +67,7 @@ def emit_trace() -> dict[str, Any]:
             }
         )
         stack.append(idx)
+        before = leaves
         if depth == len(values):
             leaves += 1
             add_step(
@@ -82,7 +83,6 @@ def emit_trace() -> dict[str, Any]:
                 idx,
                 {"depth": depth, "cur": list(cur), "used": used_str()},
             )
-        before = leaves
         if depth < len(values):
             for i in range(len(values)):
                 if used[i]:
@@ -90,18 +90,20 @@ def emit_trace() -> dict[str, Any]:
                 used[i] = True
                 permute(depth + 1, cur + [values[i]], idx)
                 used[i] = False
+        produced = leaves - before
         frames[idx]["state"] = "returned"
-        frames[idx]["return_value"] = str(leaves - before)
+        frames[idx]["return_value"] = str(produced)
         stack.pop()
         active = stack[-1] if stack else None
+        unit = "leaf" if produced == 1 else "leaves"
         add_step(
             "exit",
-            f"Backtrack from partial permutation {fmt(cur)}; subtree produced {leaves - before} leaves.",
+            f"Backtrack from partial permutation {fmt(cur)}; subtree produced {produced} {unit}.",
             active,
             {
                 "depth": depth,
                 "cur": list(cur),
-                "subtree_leaves": leaves - before,
+                "subtree_leaves": produced,
             },
         )
 

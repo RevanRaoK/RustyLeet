@@ -41,8 +41,8 @@ but its exit step is labeled as a cache hit and returns without creating
 children. That is the pruning effect: the naive tree would expand every
 repeated subtree again. The `memo_keys` variable in the trace grows as new
 values are stored; after the run it contains the computed entries `2`, `3`,
-`4`, and `5`, while `0` and `1` return from the base case before touching the
-table.
+`4`, `5`, and `6`, while `0` and `1` return from the base case before touching
+the table.
 
 ## Brute Force: Direct Recursion on the Recurrence
 

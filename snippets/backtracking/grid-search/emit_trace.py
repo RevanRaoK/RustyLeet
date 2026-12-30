@@ -96,14 +96,16 @@ def emit_trace() -> dict[str, Any]:
             on_path.add((nr, nc))
             path.append([nr, nc])
             visited_all.append([nr, nc])
+            is_target = nr == rows - 1 and nc == cols - 1
+            enter_frontier = [] if is_target else candidates(nr, nc)
             add_step(
                 "enter",
                 f"Step into {fmt_cell((nr, nc))}; push it onto the current path.",
                 [[nr, nc]],
-                candidates(nr, nc),
+                enter_frontier,
                 {"r": nr, "c": nc, "path_length": len(path)},
             )
-            if nr == rows - 1 and nc == cols - 1:
+            if is_target:
                 add_step(
                     "found",
                     f"Reached target {fmt_cell((nr, nc))}; unwind with this path.",

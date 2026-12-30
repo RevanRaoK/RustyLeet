@@ -52,8 +52,8 @@ def emit_trace() -> dict[str, Any]:
         "Start with slow=0 and fast=1; indices 0..slow hold the unique sorted prefix.",
         [],
         None,
-        {"slow": 0, "fast": 0, "sorted": 1},
-        {"n": n, "slow": slow, "unique_length": 1},
+        {"slow": 0, "fast": 1, "sorted": 1},
+        {"n": n, "slow": slow, "fast": 1, "unique_length": 1},
     )
     for fast in range(1, n):
         add_step(

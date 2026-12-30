@@ -72,22 +72,24 @@ def emit_trace() -> dict[str, Any]:
                 "subsets_seen": emitted + 1,
             },
         )
-        emitted += 1
         before = emitted
+        emitted += 1
         for i in range(start, len(values)):
             dfs(i + 1, cur + [values[i]], idx)
+        produced = emitted - before
         frames[idx]["state"] = "returned"
-        frames[idx]["return_value"] = f"{emitted - before} emitted"
+        frames[idx]["return_value"] = f"{produced} emitted"
         stack.pop()
         active = stack[-1] if stack else None
+        unit = "subset" if produced == 1 else "subsets"
         add_step(
             "exit",
-            f"Return from subset {fmt(cur)}; its subtree emitted {emitted - before} subsets.",
+            f"Return from subset {fmt(cur)}; its subtree emitted {produced} {unit}.",
             active,
             {
                 "start": start,
                 "subset_size": len(cur),
-                "subtree_emitted": emitted - before,
+                "subtree_emitted": produced,
             },
         )
 

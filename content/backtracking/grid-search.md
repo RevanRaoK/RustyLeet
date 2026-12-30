@@ -48,7 +48,9 @@ step records that dead end, and a `backtrack` step pops `(0, 1)`.
 
 Back at `(0, 0)`, the next candidate is `(1, 0)`. From there the search walks
 down to `(2, 0)`, steps right onto `(2, 1)` and `(2, 2)`, and reaches the
-target. The successful call stack keeps every cell marked, so the path stored
+target. Entering the target records an empty frontier because the search stops
+immediately instead of exploring the target's neighbors. The successful call
+stack keeps every cell marked, so the path stored
 in memory is exactly the sequence `(0,0) (1,0) (2,0) (2,1) (2,2)`. Notice how
 the `visited` list in the trace is cumulative exploration history, while
 `path` shrinks and grows with the recursion. That distinction is useful when

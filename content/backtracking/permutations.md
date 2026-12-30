@@ -29,9 +29,10 @@ printed as an empty line.
 
 The trace uses `[1, 2, 3]` and contains 34 steps. The recursion tree has 16
 frames: one root at depth zero, three frames at depth one, six at depth two,
-and six leaves at depth three. Each internal frame is labeled with its current
-partial arrangement and depth; its arguments also record the `used` flags as a
-compact bit string. The `active` field points to the frame currently being
+and six leaves at depth three. Each frame's label and arguments record its
+partial arrangement and depth, while the per-step `variables` also record the
+`used` flags as a compact bit string. The `active` field points to the frame
+currently being
 processed, and `call_stack` shows the path from the root to that frame.
 
 An `enter` step appears for every non-leaf frame, and a `leaf` step appears
@@ -215,10 +216,12 @@ The six emitted lines are:
 3 2 1
 ```
 
-In the trace, the root is `f0`; its three children are `f1`, `f2`, and `f3`.
-The `f0` exit step reports six leaves, `f1` reports two, `f2` reports two, and
-`f3` reports two. The six leaf frames each report one on their exit step, and
-cache-like pruning never appears because every leaf is unique.
+In the trace, the root is `f0`; its three depth-one children in pre-order are
+`f1` (prefix `[1]`), `f6` (prefix `[2]`), and `f11` (prefix `[3]`). The `f0`
+exit step reports six leaves, while `f1`, `f6`, and `f11` each report two.
+Every depth-two frame reports one, and the six leaf frames (`f3`, `f5`, `f8`,
+`f10`, `f13`, and `f15`) each report one on their exit step. Cache-like pruning
+never appears because every leaf is unique.
 
 ## Proof: One Path per Ordering and Lexicographic Output
 

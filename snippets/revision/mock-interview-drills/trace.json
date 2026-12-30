@@ -21,13 +21,14 @@
         "py": 7
       },
       "markers": {
-        "fast": 0,
+        "fast": 1,
         "slow": 0,
         "sorted": 1
       },
       "narration": "Start with slow=0 and fast=1; indices 0..slow hold the unique sorted prefix.",
       "step_index": 0,
       "variables": {
+        "fast": 1,
         "n": 7,
         "slow": 0,
         "unique_length": 1
