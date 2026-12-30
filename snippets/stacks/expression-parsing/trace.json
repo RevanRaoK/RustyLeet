@@ -1,0 +1,398 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 67,
+        "cpp": 57,
+        "java": 52,
+        "py": 37
+      },
+      "markers": {},
+      "narration": "Scan the infix expression left to right with a value stack and an operator stack.",
+      "step_index": 0,
+      "variables": {
+        "expression": "3+5*2-4",
+        "pos": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 81,
+        "cpp": 71,
+        "java": 68,
+        "py": 50
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Read number 3; push it onto the value stack.",
+      "step_index": 1,
+      "variables": {
+        "number": 3,
+        "pos": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 109,
+        "cpp": 101,
+        "java": 98,
+        "py": 71
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Push operator '+' onto the operator stack after the pending reductions.",
+      "step_index": 2,
+      "variables": {
+        "op": "+",
+        "ops": "+",
+        "pos": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        3,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 81,
+        "cpp": 71,
+        "java": 68,
+        "py": 50
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Read number 5; push it onto the value stack.",
+      "step_index": 3,
+      "variables": {
+        "number": 5,
+        "pos": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        3,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 109,
+        "cpp": 101,
+        "java": 98,
+        "py": 71
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Push operator '*' onto the operator stack after the pending reductions.",
+      "step_index": 4,
+      "variables": {
+        "op": "*",
+        "ops": "+*",
+        "pos": 3
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        3,
+        5,
+        2
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 81,
+        "cpp": 71,
+        "java": 68,
+        "py": 50
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Read number 2; push it onto the value stack.",
+      "step_index": 5,
+      "variables": {
+        "number": 2,
+        "pos": 4
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        3,
+        5,
+        2
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        2
+      ],
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Before pushing '-', pop '*' with higher or equal precedence; its operands are 5 and 2.",
+      "step_index": 6,
+      "variables": {
+        "left": 5,
+        "op": "*",
+        "pos": 5,
+        "right": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        3,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Apply 5 * 2 = 10; push 10 onto the value stack.",
+      "step_index": 7,
+      "variables": {
+        "op": "*",
+        "pos": 5,
+        "result": 10
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        3,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Before pushing '-', pop '+' with higher or equal precedence; its operands are 3 and 10.",
+      "step_index": 8,
+      "variables": {
+        "left": 3,
+        "op": "+",
+        "pos": 5,
+        "right": 10
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        13
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Apply 3 + 10 = 13; push 13 onto the value stack.",
+      "step_index": 9,
+      "variables": {
+        "op": "+",
+        "pos": 5,
+        "result": 13
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        13
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 109,
+        "cpp": 101,
+        "java": 98,
+        "py": 71
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Push operator '-' onto the operator stack after the pending reductions.",
+      "step_index": 10,
+      "variables": {
+        "op": "-",
+        "ops": "-",
+        "pos": 5
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        13,
+        4
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 81,
+        "cpp": 71,
+        "java": 68,
+        "py": 50
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Read number 4; push it onto the value stack.",
+      "step_index": 11,
+      "variables": {
+        "number": 4,
+        "pos": 6
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        13,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Before pushing 'end', pop '-' with higher or equal precedence; its operands are 13 and 4.",
+      "step_index": 12,
+      "variables": {
+        "left": 13,
+        "op": "-",
+        "pos": 7,
+        "right": 4
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 16,
+        "cpp": 14,
+        "java": 14,
+        "py": 10
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Apply 13 - 4 = 9; push 9 onto the value stack.",
+      "step_index": 13,
+      "variables": {
+        "op": "-",
+        "pos": 7,
+        "result": 9
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 128,
+        "cpp": 119,
+        "java": 120,
+        "py": 82
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "The stack holds one value, 9; that is the expression result.",
+      "step_index": 14,
+      "variables": {
+        "result": 9
+      }
+    }
+  ]
+}

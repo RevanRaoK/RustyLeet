@@ -1,0 +1,842 @@
+{
+  "kind": "linear_node",
+  "steps": [
+    {
+      "active": 0,
+      "line_map": {
+        "c": 47,
+        "cpp": 28,
+        "java": 34,
+        "py": 21
+      },
+      "narration": "Initial chain: n0(4) -> n1(7) -> n2(1) -> n3(9) -> null.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 0,
+        "head": 0
+      },
+      "step_index": 0,
+      "variables": {
+        "length": 4,
+        "operation": "build"
+      },
+      "visited": []
+    },
+    {
+      "active": 0,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Visit node n0 with value 4 and follow its next link.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 0,
+        "head": 0
+      },
+      "step_index": 1,
+      "variables": {
+        "index": 0,
+        "value": 4
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active": 1,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Visit node n1 with value 7 and follow its next link.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 1,
+        "head": 0
+      },
+      "step_index": 2,
+      "variables": {
+        "index": 1,
+        "value": 7
+      },
+      "visited": [
+        0,
+        1
+      ]
+    },
+    {
+      "active": 2,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Visit node n2 with value 1 and follow its next link.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 2,
+        "head": 0
+      },
+      "step_index": 3,
+      "variables": {
+        "index": 2,
+        "value": 1
+      },
+      "visited": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "active": 3,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Visit node n3 with value 9 and follow its next link.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 3,
+        "head": 0
+      },
+      "step_index": 4,
+      "variables": {
+        "index": 3,
+        "value": 9
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active": null,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "curr is null; the traversal has reached the end of the chain.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": null,
+        "head": 0
+      },
+      "step_index": 5,
+      "variables": {
+        "index": 4
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active": 0,
+      "line_map": {
+        "c": 73,
+        "cpp": 49,
+        "java": 50,
+        "py": 39
+      },
+      "narration": "Delete target 7: inspect node n0 with value 4; it does not match.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 0,
+        "head": 0,
+        "prev": null
+      },
+      "step_index": 6,
+      "variables": {
+        "target": 7,
+        "value": 4
+      },
+      "visited": []
+    },
+    {
+      "active": 1,
+      "line_map": {
+        "c": 73,
+        "cpp": 49,
+        "java": 50,
+        "py": 39
+      },
+      "narration": "Inspect node n1 with value 7; it matches the delete target.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 1
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": 2
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 1,
+        "head": 0,
+        "prev": 0
+      },
+      "step_index": 7,
+      "variables": {
+        "target": 7,
+        "value": 7
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active": 2,
+      "line_map": {
+        "c": 81,
+        "cpp": 57,
+        "java": 58,
+        "py": 46
+      },
+      "narration": "Rewire n0.next to n2 and detach n1; the list is now n0(4) -> n2(1) -> n3(9).",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 2,
+        "head": 0,
+        "prev": 0
+      },
+      "step_index": 8,
+      "variables": {
+        "new_next": 1,
+        "removed": 7
+      },
+      "visited": []
+    },
+    {
+      "active": 0,
+      "line_map": {
+        "c": 94,
+        "cpp": 67,
+        "java": 67,
+        "py": 54
+      },
+      "narration": "Insert 5 before position 2: index 0 is before the target, so advance prev to n0.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 0,
+        "head": 0,
+        "prev": null
+      },
+      "step_index": 9,
+      "variables": {
+        "index": 0,
+        "target_pos": 2
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active": 2,
+      "line_map": {
+        "c": 94,
+        "cpp": 67,
+        "java": 67,
+        "py": 54
+      },
+      "narration": "At index 1, prev is n0(4) and curr is n2(1); index is still below 2, so advance once more.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 2,
+        "head": 0,
+        "prev": 0
+      },
+      "step_index": 10,
+      "variables": {
+        "index": 1,
+        "target_pos": 2
+      },
+      "visited": [
+        0,
+        2
+      ]
+    },
+    {
+      "active": 3,
+      "line_map": {
+        "c": 94,
+        "cpp": 67,
+        "java": 67,
+        "py": 54
+      },
+      "narration": "Index 2 equals the target position; INSERT goes before curr, node n3(9).",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 3
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        }
+      ],
+      "pointers": {
+        "curr": 3,
+        "head": 0,
+        "prev": 2
+      },
+      "step_index": 11,
+      "variables": {
+        "index": 2,
+        "target_pos": 2
+      },
+      "visited": [
+        0,
+        2
+      ]
+    },
+    {
+      "active": 4,
+      "line_map": {
+        "c": 101,
+        "cpp": 72,
+        "java": 72,
+        "py": 58
+      },
+      "narration": "Allocate n4(5), point n4.next to n3, and point n2.next to n4.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": 3,
+        "head": 0,
+        "new": 4,
+        "prev": 2
+      },
+      "step_index": 12,
+      "variables": {
+        "pos": 2,
+        "value": 5
+      },
+      "visited": []
+    },
+    {
+      "active": 0,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Final walk visits node n0 with value 4.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": 0,
+        "head": 0
+      },
+      "step_index": 13,
+      "variables": {
+        "value": 4
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active": 2,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Final walk visits node n2 with value 1.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": 2,
+        "head": 0
+      },
+      "step_index": 14,
+      "variables": {
+        "value": 1
+      },
+      "visited": [
+        0,
+        2
+      ]
+    },
+    {
+      "active": 4,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Final walk visits node n4 with value 5.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": 4,
+        "head": 0
+      },
+      "step_index": 15,
+      "variables": {
+        "value": 5
+      },
+      "visited": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "active": 3,
+      "line_map": {
+        "c": 119,
+        "cpp": 90,
+        "java": 96,
+        "py": 75
+      },
+      "narration": "Final walk visits node n3 with value 9.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": 3,
+        "head": 0
+      },
+      "step_index": 16,
+      "variables": {
+        "value": 9
+      },
+      "visited": [
+        0,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "active": null,
+      "line_map": {
+        "c": 125,
+        "cpp": 96,
+        "java": 100,
+        "py": 77
+      },
+      "narration": "The linked list now reads 4 1 5 9 from head to null.",
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "4",
+          "next": 2
+        },
+        {
+          "id": "n1",
+          "label": "7",
+          "next": null
+        },
+        {
+          "id": "n2",
+          "label": "1",
+          "next": 4
+        },
+        {
+          "id": "n3",
+          "label": "9",
+          "next": null
+        },
+        {
+          "id": "n4",
+          "label": "5",
+          "next": 3
+        }
+      ],
+      "pointers": {
+        "curr": null,
+        "head": 0
+      },
+      "step_index": 17,
+      "variables": {
+        "length": 4,
+        "result": "4 1 5 9"
+      },
+      "visited": [
+        0,
+        2,
+        4,
+        3
+      ]
+    }
+  ]
+}

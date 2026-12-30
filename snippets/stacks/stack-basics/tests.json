@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "empty_operations",
+      "stdin": "2\npop\ntop\n",
+      "expected_stdout": "empty\nempty\n\n"
+    },
+    {
+      "name": "push_and_pop_underflow",
+      "stdin": "3\npush 5\npop\npop\n",
+      "expected_stdout": "5\nempty\n\n"
+    },
+    {
+      "name": "mixed_commands",
+      "stdin": "6\npush 10\npush 20\ntop\npop\nsize\npush 30\n",
+      "expected_stdout": "20\n20\n1\n10 30\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "5\npush 4\npush 4\npush 4\nsize\npop\n",
+      "expected_stdout": "3\n4\n4 4\n"
+    },
+    {
+      "name": "negative_values",
+      "stdin": "5\npush -1\npush 0\npush 7\npush 7\ntop\n",
+      "expected_stdout": "7\n-1 0 7 7\n"
+    },
+    {
+      "name": "single_push_bounds",
+      "stdin": "5\npush 42\npop\ntop\nsize\npop\n",
+      "expected_stdout": "42\nempty\n0\nempty\n\n"
+    }
+  ]
+}

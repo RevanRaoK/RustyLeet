@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "empty_expression",
+      "stdin": "\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_number_large",
+      "stdin": "1000000\n",
+      "expected_stdout": "1000000\n"
+    },
+    {
+      "name": "precedence",
+      "stdin": "3 + 5 * 2\n",
+      "expected_stdout": "13\n"
+    },
+    {
+      "name": "parentheses",
+      "stdin": "(3 + 5) * (2 - 4)\n",
+      "expected_stdout": "-16\n"
+    },
+    {
+      "name": "left_associative_division",
+      "stdin": "20 / 3 / 2\n",
+      "expected_stdout": "3\n"
+    },
+    {
+      "name": "left_associative_subtraction",
+      "stdin": "10 - 3 - 2\n",
+      "expected_stdout": "5\n"
+    },
+    {
+      "name": "division_truncates_toward_zero",
+      "stdin": "(0 - 7) / 2\n",
+      "expected_stdout": "-3\n"
+    },
+    {
+      "name": "mixed_multidigit",
+      "stdin": "12*(3+4)-5\n",
+      "expected_stdout": "79\n"
+    }
+  ]
+}

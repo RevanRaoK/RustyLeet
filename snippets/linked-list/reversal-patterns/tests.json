@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n2\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "single_partial_group",
+      "stdin": "1\n7\n3\n",
+      "expected_stdout": "7\n"
+    },
+    {
+      "name": "k_one",
+      "stdin": "5\n1 2 3 4 5\n1\n",
+      "expected_stdout": "1 2 3 4 5\n"
+    },
+    {
+      "name": "k_two_even",
+      "stdin": "4\n1 2 3 4\n2\n",
+      "expected_stdout": "2 1 4 3\n"
+    },
+    {
+      "name": "k_three_remainder",
+      "stdin": "7\n1 2 3 4 5 6 7\n3\n",
+      "expected_stdout": "3 2 1 6 5 4 7\n"
+    },
+    {
+      "name": "k_equals_length",
+      "stdin": "5\n1 2 3 4 5\n5\n",
+      "expected_stdout": "5 4 3 2 1\n"
+    },
+    {
+      "name": "k_larger_than_list",
+      "stdin": "4\n9 8 7 6\n10\n",
+      "expected_stdout": "9 8 7 6\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "6\n2 2 1 2 2 3\n4\n",
+      "expected_stdout": "2 1 2 2 2 3\n"
+    }
+  ]
+}

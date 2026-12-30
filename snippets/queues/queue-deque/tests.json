@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "empty_operations",
+      "stdin": "3\npop_front\npop_back\nsize\n",
+      "expected_stdout": "empty\nempty\n0\n\n"
+    },
+    {
+      "name": "push_pop",
+      "stdin": "5\npush_back 1\npush_back 2\npop_front\npop_front\npop_back\n",
+      "expected_stdout": "1\n2\nempty\n\n"
+    },
+    {
+      "name": "deque_mix",
+      "stdin": "7\npush_back 2\npush_front 1\npush_back 3\npop_back\nfront\nback\nsize\n",
+      "expected_stdout": "3\n1\n2\n2\n1 2\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "6\npush_front 7\npush_front 7\npush_back 7\npop_front\npop_back\nsize\n",
+      "expected_stdout": "7\n7\n1\n7\n"
+    },
+    {
+      "name": "alternating_ends",
+      "stdin": "5\npush_back 4\npush_front 9\npush_back 6\npop_front\npop_back\n",
+      "expected_stdout": "9\n6\n4\n"
+    },
+    {
+      "name": "all_queries_empty",
+      "stdin": "4\npop_front\npop_back\nfront\nback\n",
+      "expected_stdout": "empty\nempty\nempty\nempty\n\n"
+    }
+  ]
+}

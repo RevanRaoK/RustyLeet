@@ -1,0 +1,267 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 9,
+        "cpp": 10,
+        "java": 21,
+        "py": 9
+      },
+      "markers": {},
+      "narration": "Start with an empty stack; the top index is undefined until the first push.",
+      "step_index": 0,
+      "variables": {
+        "size": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 28,
+        "py": 17
+      },
+      "markers": {
+        "top": 0
+      },
+      "narration": "Push 5 onto the top; the stack grows at the right end.",
+      "step_index": 1,
+      "variables": {
+        "op": "push",
+        "size": 1,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        8
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 28,
+        "py": 17
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Push 8 onto the top; the stack grows at the right end.",
+      "step_index": 2,
+      "variables": {
+        "op": "push",
+        "size": 2,
+        "value": 8
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        8,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 28,
+        "py": 17
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Push 3 onto the top; the stack grows at the right end.",
+      "step_index": 3,
+      "variables": {
+        "op": "push",
+        "size": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        8,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 44,
+        "cpp": 36,
+        "java": 39,
+        "py": 28
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Peek the top element 3 without changing the stack.",
+      "step_index": 4,
+      "variables": {
+        "op": "top",
+        "result": 3,
+        "size": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        8
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 28,
+        "java": 33,
+        "py": 23
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Pop removes the top value 3; only 5 and 8 remain.",
+      "step_index": 5,
+      "variables": {
+        "op": "pop",
+        "popped": 3,
+        "size": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        8,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 28,
+        "py": 17
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Push 7 onto the top after the pop; the vacated slot is reused.",
+      "step_index": 6,
+      "variables": {
+        "op": "push",
+        "size": 3,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        5,
+        8,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 47,
+        "cpp": 39,
+        "java": 42,
+        "py": 30
+      },
+      "markers": {
+        "top": 2
+      },
+      "narration": "Query size while three elements sit on the stack; it reports 3 without mutating anything.",
+      "step_index": 7,
+      "variables": {
+        "op": "size",
+        "result": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        8
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 28,
+        "java": 33,
+        "py": 23
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Pop removes 7 again; the final stack is 5 at the bottom and 8 at the top.",
+      "step_index": 8,
+      "variables": {
+        "op": "pop",
+        "popped": 7,
+        "size": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        5,
+        8
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 50,
+        "cpp": 42,
+        "java": 45,
+        "py": 31
+      },
+      "markers": {
+        "top": 1
+      },
+      "narration": "Final stack from bottom to top is 5 8; the top sits at index 1.",
+      "step_index": 9,
+      "variables": {
+        "result": "5 8",
+        "size": 2
+      }
+    }
+  ]
+}

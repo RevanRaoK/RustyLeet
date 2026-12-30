@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\n9\n",
+      "expected_stdout": "-1\n"
+    },
+    {
+      "name": "increasing",
+      "stdin": "5\n1 2 3 4 5\n",
+      "expected_stdout": "2 3 4 5 -1\n"
+    },
+    {
+      "name": "decreasing",
+      "stdin": "5\n9 7 5 3 1\n",
+      "expected_stdout": "-1 -1 -1 -1 -1\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "5\n2 2 3 3 1\n",
+      "expected_stdout": "3 3 -1 -1 -1\n"
+    },
+    {
+      "name": "mixed",
+      "stdin": "5\n2 1 2 4 3\n",
+      "expected_stdout": "4 2 4 -1 -1\n"
+    },
+    {
+      "name": "all_negative",
+      "stdin": "4\n-5 -2 -8 -1\n",
+      "expected_stdout": "-2 -1 -1 -1\n"
+    },
+    {
+      "name": "equal_values",
+      "stdin": "4\n5 5 5 6\n",
+      "expected_stdout": "6 6 6 -1\n"
+    }
+  ]
+}

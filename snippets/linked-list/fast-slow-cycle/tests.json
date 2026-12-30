@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n-1\n",
+      "expected_stdout": "no cycle\n"
+    },
+    {
+      "name": "single_no_cycle",
+      "stdin": "1\n5\n-1\n",
+      "expected_stdout": "no cycle\n"
+    },
+    {
+      "name": "single_self_cycle",
+      "stdin": "1\n5\n0\n",
+      "expected_stdout": "cycle at 0\n"
+    },
+    {
+      "name": "two_node_cycle",
+      "stdin": "2\n10 20\n0\n",
+      "expected_stdout": "cycle at 0\n"
+    },
+    {
+      "name": "no_cycle_even",
+      "stdin": "6\n1 2 3 4 5 6\n-1\n",
+      "expected_stdout": "no cycle\n"
+    },
+    {
+      "name": "cycle_middle",
+      "stdin": "5\n3 6 9 12 15\n1\n",
+      "expected_stdout": "cycle at 1\n"
+    },
+    {
+      "name": "cycle_self_last",
+      "stdin": "4\n2 4 6 8\n3\n",
+      "expected_stdout": "cycle at 3\n"
+    },
+    {
+      "name": "duplicates_cycle",
+      "stdin": "6\n7 7 7 7 7 7\n2\n",
+      "expected_stdout": "cycle at 2\n"
+    }
+  ]
+}

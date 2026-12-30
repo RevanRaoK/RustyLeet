@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n0\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "single_insert_delete",
+      "stdin": "1\n5\n2\nr\nd 5\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "delete_head_middle_tail",
+      "stdin": "5\n10 20 30 40 50\n3\nd 10\nd 20\nd 50\n",
+      "expected_stdout": "30 40\n"
+    },
+    {
+      "name": "insert_positions",
+      "stdin": "3\n1 2 3\n4\ni 0 0\ni 2 9\ni 99 8\ni 1 7\n",
+      "expected_stdout": "0 7 1 9 2 3 8\n"
+    },
+    {
+      "name": "duplicates_delete_first",
+      "stdin": "5\n4 4 7 4 4\n3\nd 4\nd 7\nd 4\n",
+      "expected_stdout": "4 4\n"
+    },
+    {
+      "name": "reverse_even",
+      "stdin": "4\n1 2 3 4\n1\nr\n",
+      "expected_stdout": "4 3 2 1\n"
+    },
+    {
+      "name": "delete_missing",
+      "stdin": "3\n8 9 10\n2\nd 99\nd 8\n",
+      "expected_stdout": "9 10\n"
+    }
+  ]
+}

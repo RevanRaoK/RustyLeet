@@ -1,0 +1,642 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 21,
+        "java": 30,
+        "py": 11
+      },
+      "markers": {},
+      "narration": "Start with an empty deque of indices; it will hold candidates in decreasing value order.",
+      "step_index": 0,
+      "variables": {
+        "k": 3,
+        "n": 8
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 35,
+        "java": 41,
+        "py": 21
+      },
+      "markers": {
+        "back": 0,
+        "front": 0,
+        "i": 0
+      },
+      "narration": "Push index 0; the window is not full yet (1 of 3 elements).",
+      "step_index": 1,
+      "variables": {
+        "front": 0,
+        "i": 0,
+        "size": 1
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        1
+      ],
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 0,
+        "front": 0,
+        "i": 1
+      },
+      "narration": "Back index 0 has value 1 <= 3; pop it because it can never lead this window.",
+      "step_index": 2,
+      "variables": {
+        "back": 0,
+        "back_value": 1,
+        "i": 1,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 35,
+        "java": 41,
+        "py": 21
+      },
+      "markers": {
+        "back": 1,
+        "front": 1,
+        "i": 1
+      },
+      "narration": "Push index 1; the window is not full yet (2 of 3 elements).",
+      "step_index": 3,
+      "variables": {
+        "front": 1,
+        "i": 1,
+        "size": 1
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        3,
+        -1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 2,
+        "front": 1,
+        "i": 2
+      },
+      "narration": "Push index 2; window ending at 2 has maximum 3 at deque front index 1.",
+      "step_index": 4,
+      "variables": {
+        "front": 1,
+        "i": 2,
+        "outputs": 1,
+        "window_max": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        3,
+        -1,
+        -3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 3,
+        "front": 1,
+        "i": 3
+      },
+      "narration": "Push index 3; window ending at 3 has maximum 3 at deque front index 1.",
+      "step_index": 5,
+      "variables": {
+        "front": 1,
+        "i": 3,
+        "outputs": 2,
+        "window_max": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        -1,
+        -3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 47,
+        "cpp": 29,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "back": 3,
+        "front": 2,
+        "i": 4
+      },
+      "narration": "Index 1 is outside the window ending at 4; drop it from the deque front.",
+      "step_index": 6,
+      "variables": {
+        "expired": 1,
+        "i": 4
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        -1,
+        -3
+      ],
+      "compare": [
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 3,
+        "front": 2,
+        "i": 4
+      },
+      "narration": "Back index 3 has value -3 <= 5; pop it because it can never lead this window.",
+      "step_index": 7,
+      "variables": {
+        "back": 3,
+        "back_value": -3,
+        "i": 4,
+        "value": 5
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        -1
+      ],
+      "compare": [
+        2,
+        4
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 2,
+        "front": 2,
+        "i": 4
+      },
+      "narration": "Back index 2 has value -1 <= 5; pop it because it can never lead this window.",
+      "step_index": 8,
+      "variables": {
+        "back": 2,
+        "back_value": -1,
+        "i": 4,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        5
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 4,
+        "front": 4,
+        "i": 4
+      },
+      "narration": "Push index 4; window ending at 4 has maximum 5 at deque front index 4.",
+      "step_index": 9,
+      "variables": {
+        "front": 4,
+        "i": 4,
+        "outputs": 3,
+        "window_max": 5
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        5,
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 5,
+        "front": 4,
+        "i": 5
+      },
+      "narration": "Push index 5; window ending at 5 has maximum 5 at deque front index 4.",
+      "step_index": 10,
+      "variables": {
+        "front": 4,
+        "i": 5,
+        "outputs": 4,
+        "window_max": 5
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        5,
+        3
+      ],
+      "compare": [
+        5,
+        6
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 5,
+        "front": 4,
+        "i": 6
+      },
+      "narration": "Back index 5 has value 3 <= 6; pop it because it can never lead this window.",
+      "step_index": 11,
+      "variables": {
+        "back": 5,
+        "back_value": 3,
+        "i": 6,
+        "value": 6
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        5
+      ],
+      "compare": [
+        4,
+        6
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 4,
+        "front": 4,
+        "i": 6
+      },
+      "narration": "Back index 4 has value 5 <= 6; pop it because it can never lead this window.",
+      "step_index": 12,
+      "variables": {
+        "back": 4,
+        "back_value": 5,
+        "i": 6,
+        "value": 6
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        6
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 6,
+        "front": 6,
+        "i": 6
+      },
+      "narration": "Push index 6; window ending at 6 has maximum 6 at deque front index 6.",
+      "step_index": 13,
+      "variables": {
+        "front": 6,
+        "i": 6,
+        "outputs": 5,
+        "window_max": 6
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        6
+      ],
+      "compare": [
+        6,
+        7
+      ],
+      "line_map": {
+        "c": 50,
+        "cpp": 32,
+        "java": 38,
+        "py": 19
+      },
+      "markers": {
+        "back": 6,
+        "front": 6,
+        "i": 7
+      },
+      "narration": "Back index 6 has value 6 <= 7; pop it because it can never lead this window.",
+      "step_index": 14,
+      "variables": {
+        "back": 6,
+        "back_value": 6,
+        "i": 7,
+        "value": 7
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        7
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 55,
+        "cpp": 37,
+        "java": 46,
+        "py": 24
+      },
+      "markers": {
+        "back": 7,
+        "front": 7,
+        "i": 7
+      },
+      "narration": "Push index 7; window ending at 7 has maximum 7 at deque front index 7.",
+      "step_index": 15,
+      "variables": {
+        "front": 7,
+        "i": 7,
+        "outputs": 6,
+        "window_max": 7
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        3,
+        -1,
+        -3,
+        5,
+        3,
+        6,
+        7
+      ],
+      "aux": [
+        7
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 59,
+        "cpp": 41,
+        "java": 51,
+        "py": 25
+      },
+      "markers": {},
+      "narration": "Every window of length 3 has been processed; maxima are 3 3 5 5 6 7.",
+      "step_index": 16,
+      "variables": {
+        "result": "3 3 5 5 6 7",
+        "windows": 6
+      }
+    }
+  ]
+}
