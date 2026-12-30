@@ -6,6 +6,7 @@ use std::collections::HashSet;
 use dsa_content::{ContentPaths, LessonDoc};
 use dsa_core::curriculum::{Curriculum, Track};
 use dsa_core::sheet::SheetProblem;
+use dsa_runner::Language;
 use dsa_storage::repo::Storage;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
@@ -20,6 +21,7 @@ use crate::keymap::{
 use crate::state::{Route, SheetFilter, SplitRatio};
 use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeMode, ThemeTokens};
 
+pub mod quick_ref;
 pub mod sidebar;
 pub mod topbar;
 
@@ -165,6 +167,7 @@ pub struct RustyLeetApp {
     pub(crate) sidebar_collapsed: bool,
     pub(crate) overlay_sidebar_open: bool,
     pub(crate) quick_ref_open: bool,
+    pub(crate) quick_ref_lang: Language,
     pub(crate) split_ratio: SplitRatio,
     pub(crate) lesson: Option<LessonDoc>,
     pub(crate) sheet_filter: SheetFilter,
@@ -194,6 +197,7 @@ impl RustyLeetApp {
             sidebar_collapsed: data.prefs.sidebar_collapsed,
             overlay_sidebar_open: false,
             quick_ref_open: false,
+            quick_ref_lang: Language::Cpp20,
             split_ratio: data.prefs.split_ratio,
             lesson: None,
             sheet_filter: SheetFilter::default(),
@@ -243,10 +247,10 @@ impl RustyLeetApp {
     }
 
     pub(crate) fn close_overlay(&mut self, cx: &mut Context<Self>) {
-        let changed = self.overlay_sidebar_open || self.quick_ref_open;
+        let sidebar = self.overlay_sidebar_open;
         self.overlay_sidebar_open = false;
-        self.quick_ref_open = false;
-        if changed {
+        let quick_ref = quick_ref::close_on_escape(&mut self.quick_ref_open);
+        if sidebar || quick_ref {
             cx.notify();
         }
     }
@@ -282,7 +286,7 @@ impl RustyLeetApp {
     }
 
     pub(crate) fn toggle_quick_ref(&mut self, cx: &mut Context<Self>) {
-        self.quick_ref_open = !self.quick_ref_open;
+        quick_ref::toggle_open(&mut self.quick_ref_open);
         cx.notify();
     }
 
@@ -517,21 +521,34 @@ impl Render for RustyLeetApp {
                 this.navigate(Route::Mistakes, cx)
             }));
 
-        match layout {
-            SidebarLayout::Docked => root
-                .flex()
-                .flex_row()
-                .child(sidebar)
-                .child(main_column)
-                .into_any_element(),
-            SidebarLayout::Hidden => root.flex().child(main_column).into_any_element(),
+        let mut content = match layout {
+            SidebarLayout::Docked => root.flex().flex_row().child(sidebar).child(main_column),
+            SidebarLayout::Hidden => root.flex().child(main_column),
             SidebarLayout::Overlay => root
                 .flex()
                 .child(main_column)
                 .child(scrim)
-                .child(sidebar)
-                .into_any_element(),
+                .child(sidebar),
+        };
+
+        if self.quick_ref_open {
+            let quick_ref_scrim = div()
+                .id("quick-ref-scrim")
+                .absolute()
+                .top(px(0.))
+                .left(px(0.))
+                .right(px(0.))
+                .bottom(px(0.))
+                .bg(scrim_color)
+                .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                    if quick_ref::close_on_escape(&mut this.quick_ref_open) {
+                        cx.notify();
+                    }
+                }));
+            let drawer = self.render_quick_ref(&tokens, cx);
+            content = content.child(quick_ref_scrim).child(drawer);
         }
+        content.into_any_element()
     }
 }
 
