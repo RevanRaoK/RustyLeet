@@ -89,6 +89,8 @@ pub fn format_split_ratio(ratio: SplitRatio) -> String {
 
 /// Reduced motion is opt-in through `RUSTYLEET_REDUCED_MOTION=1|true|yes`.
 /// GPUI has no CSS media query, so the app reads this environment variable.
+/// Visualizers/playback already update via crisp state swaps with no
+/// transform/scale animation, so playback remains available either way.
 pub fn parse_reduced_motion(value: Option<&str>) -> bool {
     matches!(
         value.map(str::trim).map(str::to_ascii_lowercase).as_deref(),
@@ -106,6 +108,55 @@ pub fn default_lesson_chapter(curriculum: &Curriculum, track: Track) -> Option<S
         .first()
         .and_then(|volume| volume.chapters.first())
         .map(|chapter| chapter.slug.clone())
+}
+
+/// Keeps `slug` when it is visible under `track` (unknown slugs are preserved
+/// so load errors still surface), otherwise falls back to the first visible
+/// chapter. Passing `None` selects the first visible chapter.
+pub fn resolve_visible_chapter(
+    curriculum: &Curriculum,
+    track: Track,
+    slug: Option<&str>,
+) -> Option<String> {
+    match slug {
+        Some(slug) => match curriculum.find_chapter(slug) {
+            Some((_, chapter)) if !track.includes_advanced() && chapter.advanced => {
+                default_lesson_chapter(curriculum, track)
+            }
+            _ => Some(slug.to_string()),
+        },
+        None => default_lesson_chapter(curriculum, track),
+    }
+}
+
+/// Reconciles an active/loaded lesson selection with `track`.
+/// Mutates `active_chapter` to a track-visible chapter and returns true when a
+/// loaded session for a different (or hidden) chapter must be discarded.
+/// ADV chrome is only shown in the Complete track; Sprint never advertises
+/// advanced chapters or sections.
+pub fn show_advanced_badge(
+    track: Track,
+    chapter_advanced: bool,
+    has_advanced_sections: bool,
+) -> bool {
+    track == Track::Complete && (chapter_advanced || has_advanced_sections)
+}
+
+pub fn apply_track_to_lesson_selection(
+    curriculum: &Curriculum,
+    track: Track,
+    active_chapter: &mut Option<String>,
+    loaded_chapter: Option<&str>,
+) -> bool {
+    let candidate = active_chapter.as_deref().or(loaded_chapter);
+    let resolved = resolve_visible_chapter(curriculum, track, candidate);
+    let discard = match (resolved.as_deref(), loaded_chapter) {
+        (Some(target), Some(loaded)) => target != loaded,
+        (None, Some(_)) => true,
+        _ => false,
+    };
+    *active_chapter = resolved;
+    discard
 }
 
 pub const SPEEDS: [f32; 4] = [0.5, 1.0, 1.5, 2.0];
@@ -570,6 +621,50 @@ mod tests {
             volume: Some("sorting".to_string()),
         };
         assert_eq!(ids(&filter_sheet(&problems, &filter)), vec![3]);
+    }
+
+    #[test]
+    fn resolve_visible_chapter_redirects_hidden_advanced() {
+        use dsa_core::curriculum::{Chapter, Curriculum, Volume};
+        let chapter = |slug: &str, advanced: bool| Chapter {
+            slug: slug.to_string(),
+            title: slug.to_string(),
+            summary: String::new(),
+            est_minutes: 10,
+            advanced,
+            snippet_dir: slug.to_string(),
+        };
+        let curriculum = Curriculum {
+            volumes: vec![Volume {
+                number: 1,
+                slug: "sorting".to_string(),
+                title: "Sorting".to_string(),
+                summary: String::new(),
+                chapters: vec![
+                    chapter("sorting/advanced", true),
+                    chapter("sorting/merge-sort", false),
+                ],
+            }],
+            topics: Vec::new(),
+        };
+        // Complete keeps the advanced chapter; Sprint redirects to the first visible.
+        assert_eq!(
+            resolve_visible_chapter(&curriculum, Track::Complete, Some("sorting/advanced")).as_deref(),
+            Some("sorting/advanced")
+        );
+        assert_eq!(
+            resolve_visible_chapter(&curriculum, Track::Sprint, Some("sorting/advanced")).as_deref(),
+            Some("sorting/merge-sort")
+        );
+        assert_eq!(
+            resolve_visible_chapter(&curriculum, Track::Sprint, None).as_deref(),
+            Some("sorting/merge-sort")
+        );
+        assert!(!show_advanced_badge(Track::Sprint, true, true));
+        assert!(!show_advanced_badge(Track::Sprint, false, true));
+        assert!(show_advanced_badge(Track::Complete, true, false));
+        assert!(show_advanced_badge(Track::Complete, false, true));
+        assert!(!show_advanced_badge(Track::Complete, false, false));
     }
 
     #[test]

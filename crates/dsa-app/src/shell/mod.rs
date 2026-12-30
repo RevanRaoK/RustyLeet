@@ -25,7 +25,8 @@ use crate::keymap::{
     CloseOverlay, GoHub, GoLesson, GoMistakes, GoSheet, GoTopics, ToggleQuickRef, ToggleSidebar,
 };
 use crate::state::{
-    LessonSession, Route, SheetFilter, SplitRatio, default_lesson_chapter,
+    LessonSession, Route, SheetFilter, SplitRatio, apply_track_to_lesson_selection,
+    resolve_visible_chapter,
 };
 use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
 use crate::views::hub::HeatmapFocus;
@@ -312,7 +313,7 @@ impl RustyLeetApp {
         let today = CivilDate::today_utc();
         let route = data.prefs.last_route;
         let active_chapter = if route == Route::Lesson {
-            default_lesson_chapter(&data.curriculum, data.prefs.track)
+            resolve_visible_chapter(&data.curriculum, data.prefs.track, None)
         } else {
             None
         };
@@ -416,13 +417,36 @@ impl RustyLeetApp {
         }
     }
 
+    /// Ensures neither the active chapter nor a loaded lesson session points at
+    /// a chapter hidden by the current track (e.g. an ADV chapter in Sprint).
+    fn enforce_visible_lesson_chapter(&mut self) -> bool {
+        let before = self.active_chapter.clone();
+        let loaded = self
+            .lesson_session
+            .as_ref()
+            .map(|session| session.loaded.chapter_slug.clone());
+        let discard = apply_track_to_lesson_selection(
+            &self.curriculum,
+            self.track,
+            &mut self.active_chapter,
+            loaded.as_deref(),
+        );
+        let changed = before != self.active_chapter;
+        if discard {
+            self.playback_token = self.playback_token.wrapping_add(1);
+            self.lesson_session = None;
+        }
+        if discard || changed {
+            self.lesson_error = None;
+            self.lesson_completed_recorded = false;
+        }
+        discard || changed
+    }
+
     pub(crate) fn navigate(&mut self, route: Route, cx: &mut Context<Self>) {
         self.route = route;
         if route == Route::Lesson {
-            if self.active_chapter.is_none() {
-                self.active_chapter = default_lesson_chapter(&self.curriculum, self.track);
-                self.lesson_error = None;
-            }
+            self.enforce_visible_lesson_chapter();
             self.lesson_focus_pending = true;
         } else {
             self.playback_token = self.playback_token.wrapping_add(1);
@@ -444,6 +468,7 @@ impl RustyLeetApp {
             Track::Sprint => "sprint",
         };
         self.persist_pref("track", value);
+        self.enforce_visible_lesson_chapter();
         if let Some(session) = &mut self.lesson_session {
             let resolved = resolve_toc_section(
                 &session.loaded.doc,
@@ -492,14 +517,19 @@ impl RustyLeetApp {
     }
 
     pub(crate) fn open_chapter(&mut self, slug: &str, cx: &mut Context<Self>) {
-        self.active_chapter = Some(slug.to_string());
+        self.active_chapter = resolve_visible_chapter(&self.curriculum, self.track, Some(slug));
         self.route = Route::Lesson;
         self.lesson_error = None;
         if let Err(err) = persist_route(&self.storage, Route::Lesson) {
             self.errors.push(format!("failed to save last_route: {err:#}"));
         }
         self.overlay_sidebar_open = false;
-        self.load_active_lesson(cx);
+        if self.active_chapter.is_some() {
+            self.load_active_lesson(cx);
+        } else {
+            self.lesson_session = None;
+            cx.notify();
+        }
     }
 
     fn render_current_view(
@@ -514,6 +544,7 @@ impl RustyLeetApp {
             Route::Sheet => self.render_sheet(tokens, window, cx),
             Route::Mistakes => self.render_mistakes(tokens, window, cx),
             Route::Lesson => {
+                self.enforce_visible_lesson_chapter();
                 if self.active_chapter.is_some()
                     && self.lesson_session.is_none()
                     && self.lesson_error.is_none()
@@ -804,7 +835,9 @@ impl Render for RustyLeetApp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{SplitKey, apply_split_key, format_split_ratio};
+    use crate::state::{
+        SplitKey, apply_split_key, default_lesson_chapter, format_split_ratio,
+    };
     use dsa_storage::repo::Storage;
     use std::path::PathBuf;
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -995,6 +1028,80 @@ mod tests {
         assert!(collapsed);
         assert!(!toggle_sidebar_state(600.0, &mut collapsed, &mut overlay));
         assert!(!overlay);
+    }
+
+    #[test]
+    fn sprint_switch_redirects_advanced_chapter_and_discards_session() {
+        use dsa_core::curriculum::{Chapter, Curriculum, Volume};
+
+        let chapter = |slug: &str, advanced: bool| Chapter {
+            slug: slug.to_string(),
+            title: slug.to_string(),
+            summary: String::new(),
+            est_minutes: 10,
+            advanced,
+            snippet_dir: slug.to_string(),
+        };
+        let curriculum = Curriculum {
+            volumes: vec![Volume {
+                number: 1,
+                slug: "sorting".to_string(),
+                title: "Sorting".to_string(),
+                summary: String::new(),
+                chapters: vec![
+                    chapter("sorting/advanced", true),
+                    chapter("sorting/merge-sort", false),
+                ],
+            }],
+            topics: Vec::new(),
+        };
+
+        // Complete track keeps the loaded advanced chapter.
+        let mut active = Some("sorting/advanced".to_string());
+        let discard = apply_track_to_lesson_selection(
+            &curriculum,
+            Track::Complete,
+            &mut active,
+            Some("sorting/advanced"),
+        );
+        assert!(!discard);
+        assert_eq!(active.as_deref(), Some("sorting/advanced"));
+
+        // Switching to Sprint redirects and discards the advanced session.
+        let discard = apply_track_to_lesson_selection(
+            &curriculum,
+            Track::Sprint,
+            &mut active,
+            Some("sorting/advanced"),
+        );
+        assert!(discard);
+        assert_eq!(active.as_deref(), Some("sorting/merge-sort"));
+        let chapter = curriculum.find_chapter(active.as_deref().unwrap()).unwrap().1;
+        assert!(!chapter.advanced);
+
+        // GoLesson with no active chapter picks a visible Sprint chapter.
+        let mut empty = None;
+        let discard = apply_track_to_lesson_selection(&curriculum, Track::Sprint, &mut empty, None);
+        assert!(!discard);
+        assert_eq!(empty.as_deref(), Some("sorting/merge-sort"));
+
+        // A visible non-advanced chapter keeps its loaded session on Sprint.
+        let mut visible = Some("sorting/merge-sort".to_string());
+        let discard = apply_track_to_lesson_selection(
+            &curriculum,
+            Track::Sprint,
+            &mut visible,
+            Some("sorting/merge-sort"),
+        );
+        assert!(!discard);
+        assert_eq!(visible.as_deref(), Some("sorting/merge-sort"));
+
+        // Direct hidden open resolves to the first visible Sprint chapter.
+        assert_eq!(
+            resolve_visible_chapter(&curriculum, Track::Sprint, Some("sorting/advanced"))
+                .as_deref(),
+            Some("sorting/merge-sort")
+        );
     }
 
     #[test]

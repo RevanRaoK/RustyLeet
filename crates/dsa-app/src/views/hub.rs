@@ -100,13 +100,15 @@ fn continue_choice(volume: &Volume, chapter: &Chapter, pct: u32, all_complete: b
 
 /// Highest-scroll incomplete progress first, then the first unstarted chapter,
 /// then the first chapter at 100% with `all_complete`.
-pub fn select_continue_chapter(
+/// Track-aware Continue selection so Sprint never suggests an ADV chapter.
+pub fn select_continue_chapter_for_track(
     curriculum: &Curriculum,
+    track: Track,
     progress: &[LessonProgress],
 ) -> Option<ContinueChoice> {
     let mut chapters: Vec<(&Volume, &Chapter)> = Vec::new();
     for volume in &curriculum.volumes {
-        for chapter in &volume.chapters {
+        for chapter in track.filtered_chapters(volume) {
             chapters.push((volume, chapter));
         }
     }
@@ -334,6 +336,7 @@ impl RustyLeetApp {
         progress: &[LessonProgress],
         cx: &mut Context<Self>,
     ) -> Div {
+        let ring_color = rgb(tokens.accent_text);
         let card_style = div()
             .flex()
             .flex_col()
@@ -342,7 +345,8 @@ impl RustyLeetApp {
             .border_color(rgb(tokens.line))
             .bg(rgb(tokens.surface))
             .p(px(20.));
-        let Some(choice) = select_continue_chapter(&self.curriculum, progress) else {
+        let Some(choice) = select_continue_chapter_for_track(&self.curriculum, self.track, progress)
+        else {
             return card_style
                 .text_size(px(14.))
                 .text_color(rgb(tokens.ink_secondary))
@@ -384,8 +388,10 @@ impl RustyLeetApp {
             .text_size(px(13.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(0xFFFFFF))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                 this.open_chapter(&slug, cx)
             }))
@@ -461,6 +467,7 @@ impl RustyLeetApp {
     }
 
     fn render_solve_twice_card(&mut self, tokens: &ThemeTokens, cx: &mut Context<Self>) -> Div {
+        let ring_color = rgb(tokens.accent_text);
         let now = unix_now();
         let items = self.storage.active_solve_twice().unwrap_or_default();
         let titles: HashMap<u32, &str> = self
@@ -536,8 +543,10 @@ impl RustyLeetApp {
                     .text_size(px(12.))
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(rgb(tokens.ink_secondary))
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(done_bg).border_color(done_border))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                         let now = unix_now();
                         if let Err(err) = this.storage.complete_solve_twice(item_id, now) {
@@ -1020,6 +1029,7 @@ fn heatmap_day_cell(
     let bg = rgb(tokens.heatmap[usize::from(day.intensity.min(4))]);
     let hover_border = rgb(tokens.control_border);
     let selected_hover = rgb(tokens.accent_text);
+    let ring_color = rgb(tokens.accent_text);
     let mut cell = div()
         .id(format!(
             "heatmap-day-{}-{}-{}",
@@ -1037,6 +1047,7 @@ fn heatmap_day_cell(
         .border_1()
         .border_color(bg)
         .cursor_pointer()
+        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
         .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
             this.heatmap_focus.selected = day.date;
             window.focus(&this.heatmap_focus_handle, cx);
@@ -1185,7 +1196,7 @@ mod tests {
             progress("basics/b", 65.0, false),
             progress("sorting/merge", 30.0, false),
         ];
-        let choice = select_continue_chapter(&c, &rows).unwrap();
+        let choice = select_continue_chapter_for_track(&c, Track::Complete, &rows).unwrap();
         assert_eq!(choice.chapter_slug, "basics/b");
         assert_eq!(choice.title, "Chapter B");
         assert_eq!(choice.progress_pct, 65);
@@ -1196,7 +1207,7 @@ mod tests {
     fn continue_falls_back_to_first_unstarted_then_review() {
         let c = curriculum();
         let rows = vec![progress("basics/a", 100.0, true)];
-        let choice = select_continue_chapter(&c, &rows).unwrap();
+        let choice = select_continue_chapter_for_track(&c, Track::Complete, &rows).unwrap();
         assert_eq!(choice.chapter_slug, "basics/b");
         assert_eq!(choice.progress_pct, 0);
         assert!(!choice.all_complete);
@@ -1206,10 +1217,47 @@ mod tests {
             progress("basics/b", 100.0, true),
             progress("sorting/merge", 100.0, true),
         ];
-        let choice = select_continue_chapter(&c, &all).unwrap();
+        let choice = select_continue_chapter_for_track(&c, Track::Complete, &all).unwrap();
         assert_eq!(choice.chapter_slug, "basics/a");
         assert_eq!(choice.progress_pct, 100);
         assert!(choice.all_complete);
+    }
+
+    #[test]
+    fn continue_for_track_skips_advanced_chapters_in_sprint() {
+        let c = curriculum();
+        let rows = vec![
+            progress("basics/a", 10.0, false),
+            progress("basics/b", 65.0, false),
+        ];
+        assert_eq!(
+            select_continue_chapter_for_track(&c, Track::Complete, &rows)
+                .unwrap()
+                .chapter_slug,
+            "basics/b"
+        );
+        assert_eq!(
+            select_continue_chapter_for_track(&c, Track::Sprint, &rows)
+                .unwrap()
+                .chapter_slug,
+            "basics/a"
+        );
+        let done = vec![
+            progress("basics/a", 100.0, true),
+            progress("basics/b", 65.0, false),
+        ];
+        assert_eq!(
+            select_continue_chapter_for_track(&c, Track::Complete, &done)
+                .unwrap()
+                .chapter_slug,
+            "basics/b"
+        );
+        assert_eq!(
+            select_continue_chapter_for_track(&c, Track::Sprint, &done)
+                .unwrap()
+                .chapter_slug,
+            "sorting/merge"
+        );
     }
 
     #[test]

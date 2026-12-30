@@ -844,12 +844,6 @@ impl RustyLeetApp {
         let Some(session) = self.lesson_session.as_mut() else {
             return;
         };
-        if crate::state::reduced_motion() {
-            session.playing = false;
-            self.playback_token = self.playback_token.wrapping_add(1);
-            cx.notify();
-            return;
-        }
         let count = session.loaded.trace.step_count();
         if count == 0 {
             session.playing = false;
@@ -1057,8 +1051,11 @@ impl RustyLeetApp {
         let split_ratio = self.split_ratio.as_f32();
         let ring_color = rgb(tokens.accent_text);
         let progress_pct = session.progress_pct.clamp(0.0, 100.0);
-        let show_adv = frontmatter.advanced
-            || (track == Track::Complete && doc.sections.iter().any(|section| section.advanced));
+        let show_adv = crate::state::show_advanced_badge(
+            track,
+            frontmatter.advanced,
+            doc.sections.iter().any(|section| section.advanced),
+        );
 
         let title = frontmatter.title.clone();
         let summary = frontmatter.summary.clone();
@@ -1921,7 +1918,9 @@ impl RustyLeetApp {
             .h(px(18.))
             .flex()
             .items_center()
+            .tab_index(0)
             .cursor_pointer()
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|this, event: &MouseDownEvent, _window, cx| {

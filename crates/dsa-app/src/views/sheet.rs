@@ -18,7 +18,7 @@ use gpui_kit::{
 
 use crate::shell::{RustyLeetApp, text_label};
 use crate::state::{SheetFilter, filter_sheet};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
 use crate::views::hub::{DSA_SHEET_TOTAL, card};
 
 const CHECK_COL_W: f32 = 44.0;
@@ -178,6 +178,7 @@ impl RustyLeetApp {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let input_state = self.ensure_sheet_input(window, cx);
+        let ring_color = rgb(tokens.accent_text);
         let filter = self.sheet_filter.clone();
         let visible = filter_sheet(&self.sheet, &filter);
         let tags = available_tags(&self.sheet, &filter);
@@ -303,8 +304,10 @@ impl RustyLeetApp {
                     .text_size(px(12.))
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(fg)
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                         this.sheet_filter.difficulty = value;
                         cx.notify();
@@ -400,8 +403,10 @@ impl RustyLeetApp {
                         .border_color(border)
                         .text_size(px(12.))
                         .text_color(fg)
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                             if active {
                                 this.sheet_filter.tag = None;
@@ -438,8 +443,10 @@ impl RustyLeetApp {
                         .text_size(px(12.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(rgb(tokens.ink_secondary))
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                             this.sheet_filter.volume = None;
                             cx.notify();
@@ -471,8 +478,10 @@ impl RustyLeetApp {
                         .text_size(px(12.))
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(rgb(tokens.ink_secondary))
+                        .tab_index(0)
                         .cursor_pointer()
                         .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                             this.sheet_filter.tag = None;
                             cx.notify();
@@ -589,6 +598,7 @@ fn clear_filters_button(
 ) -> AnyElement {
     let hover_bg = rgb(tokens.surface);
     let hover_border = rgb(tokens.ink_secondary);
+    let ring_color = rgb(tokens.accent_text);
     div()
         .id(format!("sheet-clear-filters-{suffix}"))
         .role(Role::Button)
@@ -605,8 +615,10 @@ fn clear_filters_button(
         .text_size(px(12.))
         .font_weight(FontWeight::SEMIBOLD)
         .text_color(rgb(tokens.ink_secondary))
+        .tab_index(0)
         .cursor_pointer()
         .hover(move |style| style.bg(hover_bg).border_color(hover_border))
+        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
         .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
             this.sheet_filter = SheetFilter::default();
             input.update(cx, |state, cx| state.set_value("", window, cx));
@@ -662,6 +674,7 @@ fn render_sheet_row(
     weak: &WeakEntity<RustyLeetApp>,
 ) -> Div {
     let checkbox_hover_bg = rgb(tokens.surface_2);
+    let ring_color = rgb(tokens.accent_text);
     let toggle_weak = weak.clone();
     let toggle_problem = problem.clone();
     let checkbox = div()
@@ -679,8 +692,10 @@ fn render_sheet_row(
         .items_center()
         .justify_center()
         .rounded(px(6.))
+        .tab_index(0)
         .cursor_pointer()
         .hover(move |style| style.bg(checkbox_hover_bg))
+        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
         .on_click(move |_: &ClickEvent, _window: &mut Window, cx: &mut App| {
             let _ = toggle_weak.update(cx, |this, cx| {
                 this.toggle_sheet_problem(&toggle_problem, cx);
@@ -861,8 +876,10 @@ fn render_sheet_row(
                     .bg(rgb(tokens.surface))
                     .text_size(px(12.))
                     .text_color(rgb(tokens.ink_secondary))
+                    .tab_index(0)
                     .cursor_pointer()
                     .hover(move |style| style.bg(alt_hover_bg))
+                    .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                     .on_click(move |_: &ClickEvent, _window: &mut Window, cx: &mut App| {
                         let _ = alt_weak.update(cx, |this, cx| this.open_sheet_url(&url, cx));
                     })
@@ -906,8 +923,10 @@ fn render_sheet_row(
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.ink_secondary))
+            .tab_index(0)
             .cursor_pointer()
             .hover(move |style| style.bg(link_hover_bg).border_color(link_hover_border))
+            .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(move |_: &ClickEvent, _window: &mut Window, cx: &mut App| {
                 let _ = open_weak.update(cx, |this, cx| this.open_sheet_url(&open_url, cx));
             })
