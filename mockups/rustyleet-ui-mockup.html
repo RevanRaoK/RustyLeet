@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RustyLeet — Full Dota 2 Desktop UI Mockup</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/rustyleet-logo.svg" />
+  <style>
+    /* Bundled offline OFL fonts (falls back gracefully when opened standalone) */
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("../assets/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans";
+      src: url("../assets/fonts/IBMPlexSans-Variable.ttf") format("truetype");
+      font-weight: 100 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("../assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+      font-weight: 100 800;
+      font-display: swap;
+    }
+
+    /* =====================================================================
+       RustyLeet — Locked Design System: Full Dota 2 (Dark Default + Light)
+       - Sidebar  : Hero app logo, Complete / Sprint toggle, Course tree only
+       - Top bar  : Sidebar toggle, breadcrumb, Hub/Topics/Lesson/Sheet/
+                    Mistakes, Quick-Ref drawer toggle, Light/Dark toggle
+       - Hub      : Default opening view + compact LeetCode month-wise grid
+       ===================================================================== */
+    :root {
+      --font-display: "Bricolage Grotesque", "Inter Display", "Inter", system-ui, sans-serif;
+      --font-sans: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --r-xs: 6px;
+      --r-sm: 9px;
+      --r-md: 12px;
+      --r-lg: 14px;
+      --r-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --sidebar-w: 244px;
+      --topbar-h: 54px;
+      --split-left: 48%;
+    }
+
+    /* ---------- DARK MODE: Full Dota 2 (Default) ---------- */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181818;
+      --bg-rail: #121212;
+      --surface: #232323;
+      --surface-2: #2D2D2D;
+      --surface-hover: #373737;
+      --surface-code: #101010;
+      --dot-grid: rgba(231, 163, 75, 0.075);
+      --scrim: rgba(0, 0, 0, 0.64);
+
+      --line: #353535;
+      --line-strong: #4B4B4B;
+      --control-border: #7D7D7D; /* >=3:1 SC 1.4.11 */
+
+      --ink: #F4F1EC;
+      --ink-secondary: #BEB9B2;
+      --ink-muted: #9E9992;
+
+      --accent: #BF2E1A;
+      --accent-hover: #D43B26;
+      --accent-ink: #FFFFFF;
+      --accent-text: #F0715E;
+      --accent-soft: rgba(191, 46, 26, 0.20);
+      --accent-border: rgba(240, 113, 94, 0.42);
+
+      --warn: #E7A34B;
+      --warn-soft: rgba(231, 163, 75, 0.14);
+      --warn-border: rgba(231, 163, 75, 0.38);
+      --success: #34D399;
+      --danger: #FCA5A5;
+      --danger-soft: rgba(252, 165, 165, 0.12);
+
+      --topbar-bg: rgba(24, 24, 24, 0.86);
+
+      --syn-kw: #F0715E;
+      --syn-num: #E7A34B;
+
+      --ill-bg: #101010;
+      --ill-stroke: #D4D8DD;
+      --ill-dim: #545A63;
+      --ill-fill: #232323;
+
+      --hm-0: #2B2B2B;
+      --hm-1: #4F1912;
+      --hm-2: #852619;
+      --hm-3: #BF2E1A;
+      --hm-4: #E7A34B;
+
+      --selection: rgba(191, 46, 26, 0.32);
+      --scroll-thumb: #4B4B4B;
+      --scroll-hover: #7D7D7D;
+    }
+
+    /* ---------- LIGHT MODE: Full Dota 2 Paper ---------- */
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #F6F4F1;
+      --bg-rail: #EDEAE5;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE7;
+      --surface-hover: #E6E1DA;
+      --surface-code: #FAF9F7;
+      --dot-grid: rgba(180, 43, 24, 0.08);
+      --scrim: rgba(26, 26, 26, 0.38);
+
+      --line: #DAD4CC;
+      --line-strong: #C2B9AE;
+      --control-border: #736B62;
+
+      --ink: #1A1A1A;
+      --ink-secondary: #4B4640;
+      --ink-muted: #615A52;
+
+      --accent: #B42B18;
+      --accent-hover: #922111;
+      --accent-ink: #FFFFFF;
+      --accent-text: #992313;
+      --accent-soft: rgba(180, 43, 24, 0.10);
+      --accent-border: rgba(180, 43, 24, 0.34);
+
+      --warn: #8F5405;
+      --warn-soft: rgba(231, 163, 75, 0.20);
+      --warn-border: rgba(170, 105, 20, 0.35);
+      --success: #15803D;
+      --danger: #991B1B;
+      --danger-soft: rgba(153, 27, 27, 0.08);
+
+      --topbar-bg: rgba(246, 244, 241, 0.88);
+
+      --syn-kw: #992313;
+      --syn-num: #8F5405;
+
+      --ill-bg: #FAF9F7;
+      --ill-stroke: #26282E;
+      --ill-dim: #A6ABB2;
+      --ill-fill: #FFFFFF;
+
+      --hm-0: #E9E3DC;
+      --hm-1: #F4C3BC;
+      --hm-2: #DF7E70;
+      --hm-3: #BF2E1A;
+      --hm-4: #7F1D10;
+
+      --selection: rgba(180, 43, 24, 0.18);
+      --scroll-thumb: #C2B9AE;
+      --scroll-hover: #736B62;
+    }
+
+    /* ---------- Reset & Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--selection); color: var(--ink); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); background-clip: padding-box; }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; padding: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .mono { font-family: var(--font-mono); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    body[data-track="sprint"] .adv-only { display: none !important; }
+
+    /* ---------- App Shell ---------- */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      height: 100vh;
+      overflow: hidden;
+      transition: grid-template-columns 200ms var(--ease-out);
+      position: relative;
+    }
+    .shell.collapsed { grid-template-columns: 0px minmax(0, 1fr); }
+
+    .drawer-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 50;
+    }
+    .shell.drawer-open .drawer-scrim { display: block; }
+
+    /* ---------- Left Rail (Course Tree + Track ONLY) ---------- */
+    .sidebar {
+      background: var(--bg-rail);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-width: 0;
+      overflow: hidden;
+      z-index: 60;
+    }
+    .shell.collapsed .sidebar { border-right-color: transparent; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--topbar-h);
+      padding: 0 10px 0 13px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-xs);
+      display: inline-grid;
+      place-items: center;
+      color: var(--ink-secondary);
+      transition: background 140ms ease, color 140ms ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 10px 16px;
+    }
+
+    .track-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin: 0 2px 16px;
+    }
+    .track-btn {
+      min-height: 32px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .track-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+    .rail-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 2px 10px 8px;
+    }
+
+    .volume { margin-bottom: 3px; }
+    .volume-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 34px;
+      padding: 5px 8px;
+      border-radius: var(--r-xs);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 140ms ease;
+    }
+    .volume-btn:hover { background: var(--surface-hover); }
+    .volume-left { display: flex; align-items: center; gap: 7px; }
+    .chev { color: var(--ink-muted); transition: transform 150ms ease; }
+    .volume.open .chev { transform: rotate(90deg); }
+    .volume-list {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      padding: 2px 0 6px 12px;
+      margin-left: 11px;
+      border-left: 1px solid var(--line);
+    }
+    .volume.open .volume-list { display: flex; }
+
+    .ch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 9px;
+      border-radius: var(--r-xs);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      text-align: left;
+      width: 100%;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .ch-item:hover { background: var(--surface-hover); color: var(--ink); }
+    .ch-item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .ch-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+
+    .adv-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      padding: 0 6px;
+      border-radius: 4px;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .done-icon { color: var(--success); flex-shrink: 0; }
+    .dot-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Main Area & Unified Top Bar ---------- */
+    .main {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      z-index: 30;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    #expandBtn { display: none; }
+    .shell.collapsed #expandBtn { display: inline-grid; }
+
+    .crumb {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .nav-pill-group {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .top-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      color: var(--ink-secondary);
+      transition: background 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+    .top-tab:hover { color: var(--ink); background: var(--surface-hover); }
+    .top-tab.active { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
+
+    .ref-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .ref-btn:hover, .ref-btn[aria-expanded="true"] {
+      color: var(--ink);
+      background: var(--surface-hover);
+      border-color: var(--accent-border);
+    }
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--surface-2);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-pill);
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .theme-btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-hover); }
+
+    /* ---------- Views ---------- */
+    .views-root { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+    .view {
+      display: none;
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      scroll-padding-top: 68px;
+    }
+    .view.active { display: block; animation: viewFade 160ms var(--ease-out); }
+    .view-lesson.active { display: grid; overflow: hidden; }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-pad {
+      width: 100%;
+      padding: 24px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Shared Primitives */
+    .h1-display {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .page-sub { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-secondary); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 240ms var(--ease-out); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 15px;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 140ms ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn-outline:hover { background: var(--surface-hover); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 36px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-title { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink); }
+    .empty-sub { margin: 0; font-size: 14px; color: var(--ink-secondary); }
+
+    /* ---------- VIEW 1: STUDY HUB ---------- */
+    .hub-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .continue-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .continue-kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-text); margin-bottom: 5px; }
+    .continue-title { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .continue-desc { margin: 5px 0 14px; font-size: 14.5px; color: var(--ink-secondary); }
+    .prog-row { display: flex; align-items: center; gap: 12px; max-width: 420px; }
+    .prog-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .hub-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-title { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
+    .card-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    .queue-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .queue-row:first-of-type { border-top: none; padding-top: 2px; }
+    .queue-row:last-of-type { padding-bottom: 2px; }
+    .queue-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .queue-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .due-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+    .due-pill.overdue { background: var(--warn-soft); color: var(--warn); }
+
+    .combo-item + .combo-item { margin-top: 16px; }
+    .combo-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+    .combo-top span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .combo-note { font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; }
+
+    /* Compact LeetCode-style Month-Wise Heatmap */
+    .hm-card { padding: 16px 20px; }
+    .hm-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .hm-stats strong { color: var(--ink); font-weight: 600; }
+    .hm-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .hm-months {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-width: max-content;
+    }
+    .hm-month {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .hm-month-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 11px);
+      grid-auto-flow: column;
+      grid-auto-columns: 11px;
+      gap: 3px;
+    }
+    .hm-month-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+    .hm-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      background: var(--hm-0);
+      transition: transform 110ms ease;
+    }
+    .hm-cell.empty { visibility: hidden; pointer-events: none; }
+    .hm-cell:hover, .hm-cell:focus-visible {
+      transform: scale(1.28);
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      z-index: 2;
+    }
+    .hm-1 { background: var(--hm-1); }
+    .hm-2 { background: var(--hm-2); }
+    .hm-3 { background: var(--hm-3); }
+    .hm-4 { background: var(--hm-4); }
+    .hm-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hm-scale { display: flex; align-items: center; gap: 4px; }
+    .hm-swatch { width: 11px; height: 11px; border-radius: 2.5px; }
+
+    /* ---------- VIEW 2: TOPICS GRID ---------- */
+    .topics-toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .topics-search {
+      width: 300px;
+      max-width: 100%;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      border: 1px solid var(--control-border);
+      font-size: 13.5px;
+    }
+    .topics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; width: 100%; }
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 150ms ease, transform 150ms var(--ease-out);
+    }
+    .topic-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    .topic-top { padding: 14px 16px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .topic-num { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .topic-count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .topic-art {
+      margin: 0 14px;
+      height: 112px;
+      border-radius: var(--r-md);
+      background-color: var(--ill-bg);
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+    .topic-art svg { width: 100%; height: 100%; max-width: 220px; }
+    .topic-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .topic-title { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .topic-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-secondary); flex: 1; }
+    .topic-prog { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .topic-pct { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+    .topic-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .topic-actions .btn-primary { flex: 1; }
+
+    /* ---------- VIEW 3: FULL-WIDTH SPLIT-PANE LESSON ---------- */
+    .view-lesson {
+      grid-template-columns: minmax(380px, var(--split-left)) 8px minmax(380px, 1fr);
+      height: 100%;
+    }
+    .prose-pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px 32px 56px;
+      min-width: 0;
+      scroll-padding-top: 24px;
+    }
+    .prose-inner { max-width: 68ch; margin: 0 auto; }
+
+    .toc-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .toc-pills { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+    .toc-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--r-xs);
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 130ms ease, color 130ms ease;
+    }
+    .toc-pill:hover { background: var(--surface-hover); color: var(--ink); }
+    .toc-pill.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+    .toc-mini-prog { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; min-width: 96px; flex-shrink: 0; }
+
+    .lesson-lead { margin: 12px 0 18px; font-size: 16.5px; line-height: 1.62; color: var(--ink-secondary); }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .chip.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); font-weight: 600; }
+
+    .lesson-sec { padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+    .lesson-sec h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lesson-sec p { margin: 0 0 13px; font-size: 16px; line-height: 1.68; color: var(--ink-secondary); }
+    .lesson-sec strong { color: var(--ink); font-weight: 600; }
+    .lesson-sec ul { margin: 8px 0 14px; padding: 0; }
+    .lesson-sec li { list-style: none; position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 15.5px; line-height: 1.6; color: var(--ink-secondary); }
+    .lesson-sec li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 1.5px; background: var(--accent); }
+    .lesson-sec code { font-family: var(--font-mono); font-size: 0.88em; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--ink); }
+
+    .callout { padding: 14px 16px; border-radius: var(--r-md); background: var(--warn-soft); border: 1px solid var(--warn-border); font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+    .callout-head { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--warn); margin-bottom: 5px; display: inline-flex; align-items: center; gap: 6px; }
+
+    .table-wrap { border: 1px solid var(--line); border-radius: var(--r-md); overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: none; }
+    th { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--ink-muted); background: var(--surface-2); white-space: nowrap; }
+    td { background: var(--surface); color: var(--ink-secondary); }
+    td strong { color: var(--ink); font-weight: 600; }
+    td.mono { white-space: nowrap; }
+
+    .lesson-pager { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pager-card { padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); text-align: left; transition: border-color 140ms ease, background 140ms ease; }
+    .pager-card:hover { border-color: var(--line-strong); background: var(--surface-hover); }
+    .pager-card.next { text-align: right; }
+    .pager-dir { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+    .pager-name { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+
+    .split-handle {
+      background: var(--bg);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transition: background 140ms ease;
+    }
+    .split-handle:hover, .split-handle.dragging, .split-handle:focus-visible { background: var(--accent-soft); }
+    .split-handle:focus-visible { outline-offset: -2px; }
+    .split-grip { width: 2px; height: 36px; border-radius: 99px; background: var(--line-strong); }
+    .split-handle:hover .split-grip, .split-handle:focus-visible .split-grip { background: var(--accent); }
+
+    .lab-pane { height: 100%; display: flex; flex-direction: column; background: var(--surface); overflow: hidden; min-width: 0; }
+    .lab-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg-rail); flex-shrink: 0; flex-wrap: wrap; }
+    .lang-tabs { display: inline-flex; gap: 3px; }
+    .lang-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: var(--r-xs);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background 130ms ease, color 130ms ease;
+    }
+    .lang-tab:hover { color: var(--ink); background: var(--surface-hover); }
+    .lang-tab.active { background: var(--surface); color: var(--accent-text); font-weight: 600; border: 1px solid var(--line-strong); }
+    .step-badge { font-family: var(--font-mono); font-size: 12px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .viz-stage {
+      padding: 16px 20px 12px;
+      background-color: var(--surface-code);
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .viz-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .viz-text { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .var-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .var-chip {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .var-chip strong { color: var(--accent-text); }
+
+    .bars-wrap { height: 166px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; padding: 28px 4px 28px; }
+    .bar-col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .bar-rect {
+      width: 100%;
+      max-width: 72px;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      transition: height 260ms var(--ease-out), background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms var(--ease-out);
+    }
+    .bar-rect.in-range { background: var(--surface); border-color: var(--ink-muted); color: var(--ink); }
+    .bar-rect.compare { background: var(--warn-soft); border-color: var(--warn); border-style: dashed; color: var(--warn); transform: translateY(-4px); }
+    .bar-rect.writing { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-6px); }
+    .bar-rect.sorted { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+    .bar-ptr { position: absolute; top: -24px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+    .bar-ptr.cmp-tag { color: var(--warn); }
+    .bar-idx { position: absolute; bottom: -22px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+
+    .viz-legend { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--ink-muted); flex-wrap: wrap; }
+    .key-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .key-box { width: 10px; height: 10px; border-radius: 2.5px; border: 1px solid transparent; }
+
+    .code-pane { flex: 1; min-height: 180px; overflow: auto; background: var(--surface-code); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .code-line { display: grid; grid-template-columns: 44px minmax(max-content, 1fr); padding: 1.5px 24px 1.5px 0; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.65; font-variant-ligatures: none; }
+    .code-line.active-line { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+    .ln { text-align: right; padding-right: 14px; color: var(--ink-muted); font-size: 12px; user-select: none; opacity: 0.78; }
+    .code-line.active-line .ln { color: var(--accent-text); opacity: 1; font-weight: 600; }
+    .code-txt { white-space: pre; color: var(--ink); }
+    .tok-kw { color: var(--syn-kw); font-weight: 500; }
+    .tok-num { color: var(--syn-num); }
+
+    .lab-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 12px; background: var(--bg-rail); flex-shrink: 0; flex-wrap: nowrap; overflow-x: auto; }
+    .ctrl-row { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; min-width: 0; }
+    .ctrl-row:first-child { flex: 1; }
+    .ctrl-btn { min-height: 34px; padding: 0 9px; border-radius: var(--r-xs); border: 1px solid var(--control-border); background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: background 130ms ease; flex-shrink: 0; }
+    #playBtn { min-width: 78px; justify-content: center; }
+    .ctrl-btn:hover { background: var(--surface-hover); }
+    .ctrl-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .ctrl-btn.primary:hover { background: var(--accent-hover); }
+    .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .scrubber { flex: 1; min-width: 48px; max-width: 110px; accent-color: var(--accent); cursor: pointer; }
+
+    .run-drawer { display: none; padding: 12px 16px; background: var(--surface-code); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; flex-shrink: 0; }
+    .run-drawer.open { display: block; }
+    .run-cmd { color: var(--ink-muted); }
+    .run-ok { color: var(--success); font-weight: 600; }
+    .run-err { color: var(--danger); font-weight: 600; }
+
+    /* ---------- VIEW 4: DSA SHEET ---------- */
+    .sheet-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .diff-pills { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .diff-pill { min-height: 34px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--ink-secondary); white-space: nowrap; }
+    .diff-pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    .search-box { flex: 1; min-width: 240px; height: 38px; padding: 0 13px; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--control-border); font-size: 13.5px; }
+    .diff-easy { color: var(--success); font-weight: 600; }
+    .diff-med { color: var(--warn); font-weight: 600; }
+    .diff-hard { color: var(--danger); font-weight: 600; }
+    .tag-row { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+    .tag-chip { font-family: var(--font-mono); font-size: 12px; padding: 1px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-secondary); white-space: nowrap; }
+    .route-link { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-decoration: none; background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border); white-space: nowrap; }
+    .route-link.fallback { background: var(--surface-2); border-color: var(--control-border); color: var(--ink); }
+    .fb-note { font-size: 12px; color: var(--ink-muted); margin-left: 8px; white-space: nowrap; }
+    .check-hit { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 7px; }
+    .check-hit:hover { background: var(--surface-hover); }
+    .check-box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--control-border); display: inline-grid; place-items: center; color: transparent; transition: background 130ms ease, border-color 130ms ease; }
+    .check-hit.done .check-box { background: var(--success); border-color: var(--success); color: var(--accent-ink); }
+
+    /* ---------- VIEW 5: MISTAKE LOG ---------- */
+    .mistake-form {
+      display: grid;
+      grid-template-columns: minmax(195px, 1.15fr) minmax(135px, 0.75fr) minmax(240px, 2fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .field-input, .field-select {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      background: var(--surface-code);
+      border: 1px solid var(--control-border);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .mistake-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .mistake-row:last-child { border-bottom: none; }
+    .mistake-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .mistake-note { margin: 0; font-size: 14.5px; color: var(--ink); line-height: 1.5; }
+    .mistake-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+    .tag-pill-warn { font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 5px; background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .tag-pill-err { font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 5px; background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(252,165,165,0.34); }
+
+    /* ---------- PINNED QUICK-REFERENCE DRAWER ---------- */
+    .ref-scrim {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 80;
+    }
+    .ref-scrim.open { display: block; }
+    .ref-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(500px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--line-strong);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 200ms var(--ease-out);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.35);
+    }
+    .ref-drawer.open { transform: translateX(0); }
+    .ref-head {
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 20px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .ref-title { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .ref-body { flex: 1; overflow-y: auto; padding: 18px 20px 32px; display: flex; flex-direction: column; gap: 22px; }
+    .ref-subhead { margin: 0 0 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-text); letter-spacing: 0.04em; text-transform: uppercase; }
+    .ref-code {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-code);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .view-lesson.active { display: block; overflow-y: auto; }
+      .prose-pane { height: auto; overflow: visible; padding: 20px 18px; }
+      .split-handle { display: none; }
+      .lab-pane { height: auto; border-top: 1px solid var(--line); }
+      .code-pane { max-height: 380px; }
+      .kbd-hint { display: none; }
+    }
+    @media (max-width: 960px) {
+      .mistake-form { grid-template-columns: 1fr 1fr; }
+      .top-tab .tab-label { display: none; }
+      .top-tab { padding: 0 9px; }
+      .ref-btn .ref-label { display: none; }
+    }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(272px, 84vw);
+        transform: translateX(-100%);
+        transition: transform 200ms var(--ease-out);
+      }
+      .shell.drawer-open .sidebar { transform: translateX(0); }
+      #expandBtn { display: inline-grid !important; }
+      .hub-grid { grid-template-columns: 1fr; }
+      .page-pad { padding: 18px 14px 36px; }
+      .crumb { display: none; }
+    }
+
+    @media (pointer: coarse) {
+      .top-tab, .track-btn, .lang-tab, .diff-pill, .ctrl-btn { min-height: 42px; }
+      .check-hit, .icon-btn, .theme-btn { width: 42px; height: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topic-card:hover, .bar-rect, .hm-cell:hover, .hm-cell:focus-visible { transform: none !important; }
+      .view.active { animation: none !important; }
+      .bar-rect { transition: background 120ms ease, border-color 120ms ease, color 120ms ease; }
+      .shell, .sidebar, .ref-drawer { transition: none; }
+    }
+  </style>
+</head>
+<body data-track="complete">
+  <div class="shell" id="shell">
+    <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+
+    <!-- ==================== LEFT NAVIGATION RAIL (Track + Course Tree ONLY) ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Course curriculum">
+      <div class="brand-row">
+        <a class="brand" href="#hub" data-nav="hub">
+          <svg class="brand-logo" width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RustyLeet logo">
+  <defs>
+    <linearGradient id="rl-bg" x1="16" y1="8" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D93D26"/>
+      <stop offset="52%" stop-color="#BF2E1A"/>
+      <stop offset="100%" stop-color="#7D1A0D"/>
+    </linearGradient>
+    <linearGradient id="rl-inner" x1="22" y1="16" x2="106" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25201E"/>
+      <stop offset="100%" stop-color="#110F0E"/>
+    </linearGradient>
+    <linearGradient id="rl-gold" x1="22" y1="40" x2="106" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8CA74"/>
+      <stop offset="100%" stop-color="#D98E2E"/>
+    </linearGradient>
+    <linearGradient id="rl-rust" x1="48" y1="42" x2="79" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D7BC"/>
+      <stop offset="30%" stop-color="#D98448"/>
+      <stop offset="68%" stop-color="#C04E24"/>
+      <stop offset="100%" stop-color="#8A2A12"/>
+    </linearGradient>
+    <linearGradient id="rl-sheen" x1="0" y1="4" x2="0" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="rl-r-clip">
+      <path d="M49.5 42.5h15.5c8.4 0 13.5 4.8 13.5 12.1 0 5.7-3.2 9.6-8.7 11.2l9 19.7h-9.4l-8-18.3H58v18.3h-8.5V72.2l2.1-1.3-2.1-1.6V54.6l1.7-1.1-1.7-1.4v-9.6zm8.5 7.7v9.5h6.6c3.7 0 5.9-1.7 5.9-4.7s-2.2-4.8-5.9-4.8H58z"/>
+    </clipPath>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#rl-bg)"/>
+  <rect x="4" y="4" width="120" height="58" rx="28" fill="url(#rl-sheen)"/>
+  <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#F6C36B" stroke-opacity="0.24" stroke-width="1.5"/>
+  <path d="M55 12H73L76.5 20.5L86 24.4L94.4 20.8L107.2 33.6L103.6 42L107.5 51.5L116 55V73L107.5 76.5L103.6 86L107.2 94.4L94.4 107.2L86 103.6L76.5 107.5L73 116H55L51.5 107.5L42 103.6L33.6 107.2L20.8 94.4L24.4 86L20.5 76.5L12 73V55L20.5 51.5L24.4 42L20.8 33.6L33.6 20.8L42 24.4L51.5 20.5Z"
+        fill="url(#rl-inner)" stroke="#F4F1EC" stroke-opacity="0.16" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M39.5 45.5L26.5 64l13 18.5" fill="none" stroke="url(#rl-gold)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#rl-r-clip)">
+    <rect x="48" y="41" width="33" height="46" fill="url(#rl-rust)"/>
+    <path d="M49 62l7.5-2.5 2.5 4.8-3.8 5.2-6.2-1.8z" fill="#7D2410" opacity="0.72"/>
+    <path d="M68 44l9.5 4.5-2.2 6.8-6.4-2.5z" fill="#9E3415" opacity="0.68"/>
+    <path d="M65.5 70l9 2 4.5 13-7.5 1-5-11z" fill="#6E1E0C" opacity="0.62"/>
+    <circle cx="54.2" cy="77.5" r="2.6" fill="#E36D31" opacity="0.88"/>
+    <circle cx="71.5" cy="59.2" r="2.1" fill="#F09A55" opacity="0.8"/>
+    <circle cx="56.5" cy="48.5" r="1.7" fill="#B53E19" opacity="0.85"/>
+    <circle cx="73.2" cy="78.8" r="1.8" fill="#E06229" opacity="0.82"/>
+    <path d="M51 44.5h13" stroke="#FFF2DF" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M59.5 63.5l5.5 3.2" stroke="#231816" stroke-opacity="0.48" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <path d="M49.5 42.5h15.5c8.4 0 13.5 4.8 13.5 12.1 0 5.7-3.2 9.6-8.7 11.2l9 19.7h-9.4l-8-18.3H58v18.3h-8.5V72.2l2.1-1.3-2.1-1.6V54.6l1.7-1.1-1.7-1.4v-9.6zm8.5 7.7v9.5h6.6c3.7 0 5.9-1.7 5.9-4.7s-2.2-4.8-5.9-4.8H58z"
+        fill="none" stroke="#F8D8B4" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M88.5 45.5l13 18.5-13 18.5" fill="none" stroke="url(#rl-gold)" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+          <span>RustyLeet</span>
+        </a>
+        <button type="button" class="icon-btn" id="collapseBtn" title="Close sidebar" aria-label="Close sidebar" aria-expanded="true" aria-controls="sidebar">
+          <svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="4" rx="2.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="9.2" y1="4" x2="9.2" y2="20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="track-switch" role="group" aria-label="Course track">
+          <button type="button" class="track-btn active" data-track-set="complete" aria-pressed="true">Complete</button>
+          <button type="button" class="track-btn" data-track-set="sprint" aria-pressed="false">Sprint</button>
+        </div>
+
+        <div class="rail-label">
+          <span>COURSE</span>
+          <span id="sidebarProg">18 / 48</span>
+        </div>
+
+        <div class="volume">
+          <button type="button" class="volume-btn" aria-expanded="false">
+            <span class="volume-left"><svg class="chev" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Foundations</span>
+          </button>
+          <div class="volume-list">
+            <button type="button" class="ch-item" data-nav="lesson"><span class="ch-left"><svg class="done-icon" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Big-O &amp; Constraints</span></button>
+            <button type="button" class="ch-item" data-nav="lesson"><span class="ch-left"><svg class="done-icon" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Memory &amp; Cache</span></button>
+          </div>
+        </div>
+
+        <div class="volume open">
+          <button type="button" class="volume-btn" aria-expanded="true">
+            <span class="volume-left"><svg class="chev" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Sorting &amp; Recursion</span>
+          </button>
+          <div class="volume-list">
+            <button type="button" class="ch-item" data-nav="lesson"><span class="ch-left"><svg class="done-icon" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Recursion Basics</span></button>
+            <button type="button" class="ch-item active" data-nav="lesson" aria-current="page"><span class="ch-left"><span class="dot-ring" style="border-color:var(--accent)"></span>Merge Sort</span></button>
+            <button type="button" class="ch-item" data-nav="lesson"><span class="ch-left"><span class="dot-ring"></span>Quick Sort</span></button>
+            <button type="button" class="ch-item adv-only" data-nav="lesson"><span class="ch-left"><span class="dot-ring"></span>Inversions</span><span class="adv-tag">ADV</span></button>
+          </div>
+        </div>
+
+        <div class="volume">
+          <button type="button" class="volume-btn" aria-expanded="false">
+            <span class="volume-left"><svg class="chev" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Trees &amp; Graphs</span>
+          </button>
+          <div class="volume-list">
+            <button type="button" class="ch-item" data-nav="lesson">Binary Trees</button>
+            <button type="button" class="ch-item" data-nav="lesson">Shortest Paths</button>
+            <button type="button" class="ch-item adv-only" data-nav="lesson"><span>Segment Trees</span><span class="adv-tag">ADV</span></button>
+          </div>
+        </div>
+
+        <div class="volume">
+          <button type="button" class="volume-btn" aria-expanded="false">
+            <span class="volume-left"><svg class="chev" width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Dynamic Programming</span>
+          </button>
+          <div class="volume-list">
+            <button type="button" class="ch-item" data-nav="lesson">1D Transitions</button>
+            <button type="button" class="ch-item" data-nav="lesson">Knapsack Patterns</button>
+            <button type="button" class="ch-item adv-only" data-nav="lesson"><span>Bitmask DP</span><span class="adv-tag">ADV</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 3.5l7 2.8v5.2c0 4.6-2.9 7.8-7 9.1-4.1-1.3-7-4.5-7-9.1V6.3l7-2.8z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="9.2" x2="12" y2="12.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><circle cx="12" cy="15.6" r="0.9" stroke="none" fill="#4B4640"/></svg>
+        <span>Local runner (not sandboxed)</span>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="expandBtn" title="Open sidebar" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar">
+            <svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="4" rx="2.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="9.2" y1="4" x2="9.2" y2="20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>
+          </button>
+          <span class="crumb" id="crumb">RustyLeet / <strong>Study Hub</strong></span>
+        </div>
+
+        <div class="topbar-right">
+          <nav class="nav-pill-group" aria-label="Workspace views">
+            <button type="button" class="top-tab active" data-nav="hub" aria-current="page" title="Study Hub"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M3.5 11L11.2 4.3a1.2 1.2 0 0 1 1.6 0L20.5 11" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M5.5 9.8V18.8A1.7 1.7 0 0 0 7.2 20.5h9.6a1.7 1.7 0 0 0 1.7-1.7V9.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M10 20.5v-4.2a2 2 0 0 1 4 0v4.2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span class="tab-label">Hub</span></button>
+            <button type="button" class="top-tab" data-nav="topics" title="Topics catalog"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="3.5" rx="1.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><rect x="13.5" y="3.5" rx="1.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><rect x="3.5" y="13.5" rx="1.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><rect x="13.5" y="13.5" rx="1.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span class="tab-label">Topics</span><span class="tab-badge" id="topicsCount">12</span></button>
+            <button type="button" class="top-tab" data-nav="lesson" title="Active lesson IDE"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 6.2c-1.8-1.3-4.3-1.8-7.5-1.5v13.2c3.2-.3 5.7.2 7.5 1.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M12 6.2c1.8-1.3 4.3-1.8 7.5-1.5v13.2c-3.2-.3-5.7.2-7.5 1.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="6.2" x2="12" y2="19.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span class="tab-label">Lesson</span></button>
+            <button type="button" class="top-tab" data-nav="sheet" title="DSA Sheet (520)"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="4" rx="2.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="3.5" y1="9.5" x2="20.5" y2="9.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="9.5" y1="9.5" x2="9.5" y2="20" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span class="tab-label">Sheet</span><span class="tab-badge">520</span></button>
+            <button type="button" class="top-tab" data-nav="mistakes" title="Mistake Log"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11.1 4.6L3.9 17.5a1.2 1.2 0 0 0 1.1 1.8h14a1.2 1.2 0 0 0 1.1-1.8L12.9 4.6a1.1 1.1 0 0 0-1.8 0z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="9.5" x2="12" y2="13.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><circle cx="12" cy="16.2" r="1" stroke="none" fill="#4B4640"/></svg><span class="tab-label">Mistakes</span><span class="tab-badge" id="mistakesCount">3</span></button>
+          </nav>
+
+          <button type="button" class="ref-btn" id="refBtn" aria-expanded="false" aria-controls="refDrawer" title="Open Quick-Reference Drawer (Ctrl+/)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M6.5 4.2h11a1.6 1.6 0 0 1 1.6 1.6v14.2l-7.1-4.1-7.1 4.1V5.8a1.6 1.6 0 0 1 1.6-1.6z"/></svg>
+            <span class="ref-label">Quick-Ref</span>
+            <span class="kbd-hint">Ctrl+/</span>
+          </button>
+
+          <button type="button" class="theme-btn" id="themeBtn" title="Toggle light / dark mode" aria-label="Switch to light mode">
+            <span id="themeIcon"><svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="3.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="3.6" x2="12" y2="5.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="18.7" x2="12" y2="20.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="3.6" y1="12" x2="5.3" y2="12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="18.7" y1="12" x2="20.4" y2="12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="6.1" y1="6.1" x2="7.3" y2="7.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="16.7" y1="16.7" x2="17.9" y2="17.9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="17.9" y1="6.1" x2="16.7" y2="7.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="7.3" y1="16.7" x2="6.1" y2="17.9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="views-root">
+
+        <!-- ==================== VIEW 1: STUDY HUB (OPENING SCREEN) ==================== -->
+        <section class="view active" id="view-hub" aria-label="Study Hub">
+          <div class="page-pad">
+            <div class="hub-head">
+              <div>
+                <h1 class="h1-display">Study Hub</h1>
+                <p class="page-sub">Resume your active chapter, clear today's blind re-solves, and track steady daily progress.</p>
+              </div>
+              <div class="track-switch" style="margin:0; width: 224px;" role="group" aria-label="Study Hub track filter">
+                <button type="button" class="track-btn active" data-track-set="complete" aria-pressed="true">Complete</button>
+                <button type="button" class="track-btn" data-track-set="sprint" aria-pressed="false">Placement Sprint</button>
+              </div>
+            </div>
+
+            <div class="card continue-card">
+              <div>
+                <div class="continue-kicker">RESUME · SORTING &amp; RECURSION</div>
+                <h2 class="continue-title">Merge Sort — Divide, Conquer &amp; Stability</h2>
+                <p class="continue-desc">Read the proof on the left while stepping through synchronized C++20, C17, Python 3.12, and Java code on the right.</p>
+                <div class="prog-row">
+                  <div class="bar-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Merge Sort reading progress"><div class="bar-fill" style="width: 62%"></div></div>
+                  <span class="prog-meta">62% read</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn-outline" data-nav="topics">Browse topics</button>
+                <button type="button" class="btn-primary" data-nav="lesson">Continue lesson →</button>
+              </div>
+            </div>
+
+            <div class="hub-grid">
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title" style="display:inline-flex;align-items:center;gap:7px"><svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5 9.5h13l-2.8-2.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M19 14.5H6l2.8 2.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Solve Twice queue</h2>
+                  <span class="card-meta">3 due today</span>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <div class="queue-name">Maximum Subarray (Kadane)</div>
+                    <div class="queue-sub">14-day blind re-solve · Arrays</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="due-pill overdue">Due</span>
+                    <button type="button" class="btn-outline" data-nav="sheet">Open</button>
+                  </div>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <div class="queue-name">Longest Substring Without Repeating</div>
+                    <div class="queue-sub">3-day blind re-solve · Sliding Window</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="due-pill">Today</span>
+                    <button type="button" class="btn-outline" data-nav="sheet">Open</button>
+                  </div>
+                </div>
+                <div class="queue-row">
+                  <div>
+                    <div class="queue-name">Binary Search on Answer</div>
+                    <div class="queue-sub">3-day blind re-solve · Search</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="due-pill">Today</span>
+                    <button type="button" class="btn-outline" data-nav="sheet">Open</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Track combo</h2>
+                  <span class="card-meta" id="trackBadge">Complete</span>
+                </div>
+                <div class="combo-item">
+                  <div class="combo-top"><strong>Complete Course</strong><span>18 / 48</span></div>
+                  <div class="bar-track" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Complete Course progress"><div class="bar-fill" style="width: 38%"></div></div>
+                  <div class="combo-note">Foundations through DP &amp; Strings (Competitive Programming excluded).</div>
+                </div>
+                <div class="combo-item">
+                  <div class="combo-top"><strong>Placement Sprint</strong><span>16 / 28</span></div>
+                  <div class="bar-track" role="progressbar" aria-valuenow="57" aria-valuemin="0" aria-valuemax="100" aria-label="Placement Sprint progress"><div class="bar-fill" style="width: 57%"></div></div>
+                  <div class="combo-note">Hides ADVANCED chapters and sections dynamically.</div>
+                </div>
+                <div class="combo-item">
+                  <div class="combo-top"><strong>DSA Sheet</strong><span><span id="hubSolved">2</span> / 520</span></div>
+                  <div class="bar-track" id="hubSolvedBarWrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="DSA Sheet progress"><div class="bar-fill" id="hubSolvedBar" style="width: 1%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact LeetCode-style Month-Wise Heatmap -->
+            <div class="card hm-card">
+              <div class="card-head" style="margin-bottom:12px">
+                <h2 class="card-title" style="display:inline-flex;align-items:center;gap:7px"><svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M12 3.8c2.4 3.2 6 5.4 6 9.8a6 6 0 1 1-12 0c0-2.5 1.1-4.4 2.7-6 .1 1.4.8 2.3 1.7 2.5-.1-2.6.6-4.5 1.6-6.3z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Practice streak</h2>
+                <div class="hm-stats" id="hmSummary">
+                  <span><strong id="hmTotalVal">0</strong> sessions in the past year</span>
+                  <span>Total active days: <strong id="hmDaysVal">0</strong></span>
+                  <span>Max streak: <strong id="hmMaxVal">0</strong></span>
+                </div>
+              </div>
+              <div class="hm-scroll">
+                <div class="hm-months" id="hmMonths" role="group" aria-label="12-month practice activity heatmap grouped by month. Use arrow keys to inspect individual days."></div>
+              </div>
+              <div class="hm-foot">
+                <span id="hmStatus" aria-live="polite">Hover or focus any day (arrow keys) to inspect completed sessions.</span>
+                <div class="hm-scale" aria-hidden="true">
+                  <span>Less</span>
+                  <span class="hm-swatch" style="background:var(--hm-0)"></span>
+                  <span class="hm-swatch" style="background:var(--hm-1)"></span>
+                  <span class="hm-swatch" style="background:var(--hm-2)"></span>
+                  <span class="hm-swatch" style="background:var(--hm-3)"></span>
+                  <span class="hm-swatch" style="background:var(--hm-4)"></span>
+                  <span>More</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: TOPICS GRID ==================== -->
+        <section class="view" id="view-topics" aria-label="Topics catalog">
+          <div class="page-pad">
+            <div class="topics-toolbar">
+              <div>
+                <h1 class="h1-display">Topics</h1>
+                <p class="page-sub" id="topicsSub">Visual intuition cards across the Complete Course—pick any module to read, visualize, or practice.</p>
+              </div>
+              <div>
+                <label class="sr-only" for="topicSearch">Filter topics</label>
+                <input class="topics-search" id="topicSearch" type="search" placeholder="Filter topics..." />
+              </div>
+            </div>
+            <div class="topics-grid" id="topicsGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: FULL-WIDTH SPLIT-PANE LESSON ==================== -->
+        <section class="view view-lesson" id="view-lesson" aria-label="Merge Sort split-pane lesson">
+          <div class="prose-pane" id="prosePane">
+            <div class="prose-inner">
+              <nav class="toc-strip" aria-label="In this lesson">
+                <div class="toc-pills">
+                  <a class="toc-pill active" href="#sec-why" data-toc="sec-why">Why</a>
+                  <a class="toc-pill" href="#sec-complexity" data-toc="sec-complexity">Complexity</a>
+                  <a class="toc-pill" href="#sec-pitfalls" data-toc="sec-pitfalls">Pitfalls</a>
+                  <a class="toc-pill adv-only" href="#sec-advanced" data-toc="sec-advanced">TimSort</a>
+                </div>
+                <div class="toc-mini-prog">
+                  <div class="bar-track" style="min-width:54px" role="progressbar" aria-valuenow="24" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson reading progress" id="readBarWrap"><div class="bar-fill" id="readBar" style="width:24%"></div></div>
+                  <span id="readPct">24%</span>
+                </div>
+              </nav>
+
+              <h1 class="h1-display">Merge Sort</h1>
+              <p class="lesson-lead">Split the array until every slice holds one element, then zip sorted halves back together in linear time—guaranteeing <strong>O(n log n)</strong> work on every input.</p>
+
+              <div class="meta-row">
+                <span class="chip accent">O(n log n) time</span>
+                <span class="chip">O(n) space</span>
+                <span class="chip">Stable</span>
+                <span class="chip" style="display:inline-flex;align-items:center;gap:5px"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M12 7.5v4.8l3.2 1.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>12 min read</span>
+              </div>
+
+              <section class="lesson-sec" id="sec-why">
+                <h2>Why Merge Sort exists</h2>
+                <p>Quadratic sorts stall past 10<sup>5</sup> elements. Quick Sort is fast on average, yet unlucky pivots still degrade it to <strong>O(n²)</strong>.</p>
+                <ul>
+                  <li><strong>Guaranteed split:</strong> always divides strictly at the midpoint, capping recursion depth at ⌈log₂ n⌉.</li>
+                  <li><strong>Predictable latency:</strong> each recursion level scans n elements once during the merge step.</li>
+                  <li><strong>Order preservation:</strong> equal values keep their original relative order when compared with <code>&lt;=</code>.</li>
+                </ul>
+                <p>Use the pinned lab on the right while reading—press <strong>Space</strong> to play/pause or <strong>← / →</strong> to step through every comparison and merge write.</p>
+              </section>
+
+              <section class="lesson-sec" id="sec-complexity">
+                <h2>Complexity &amp; trade-offs</h2>
+                <p>The recurrence <strong>T(n) = 2T(n/2) + O(n)</strong> resolves cleanly to <strong>Θ(n log n)</strong> across best, average, and worst cases.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>METRIC</th><th>VALUE</th><th>WHY IT HAPPENS</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Time (all cases)</strong></td><td class="mono tabular">O(n log n)</td><td>log₂ n balanced levels, n work merged per level.</td></tr>
+                      <tr><td><strong>Auxiliary space</strong></td><td class="mono tabular">O(n)</td><td>Temporary buffer keeps the merge linear and stable.</td></tr>
+                      <tr><td><strong>Stability</strong></td><td>Stable</td><td>Left-biased <code>&lt;=</code> preserves order of duplicate keys.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="lesson-sec" id="sec-pitfalls">
+                <h2>Common pitfalls</h2>
+                <div class="callout">
+                  <div class="callout-head"><svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M11.1 4.6L3.9 17.5a1.2 1.2 0 0 0 1.1 1.8h14a1.2 1.2 0 0 0 1.1-1.8L12.9 4.6a1.1 1.1 0 0 0-1.8 0z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="9.5" x2="12" y2="13.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><circle cx="12" cy="16.2" r="1" stroke="none" fill="#4B4640"/></svg>WATCH OUT IN INTERVIEWS</div>
+                  Compute midpoint as <code>l + (r - l) / 2</code> instead of <code>(l + r) / 2</code> to prevent signed overflow in C, C++, and Java. Always compare using <code>&lt;=</code>—changing it to <code>&lt;</code> silently breaks stability.
+                </div>
+              </section>
+
+              <section class="lesson-sec adv-only" id="sec-advanced">
+                <h2>Bottom-up iterative &amp; TimSort <span class="adv-tag">ADV</span></h2>
+                <p>Iterative Merge Sort builds runs of width <code>1, 2, 4, 8…</code> bottom up with zero recursion stack cost—handy for linked lists and constrained runtimes. Python and Java ship <strong>TimSort</strong>, pairing Merge Sort with Insertion Sort on naturally ordered runs.</p>
+              </section>
+
+              <div class="lesson-pager">
+                <button type="button" class="pager-card">
+                  <div class="pager-dir">← Previous</div>
+                  <div class="pager-name">Recursion Basics</div>
+                </button>
+                <button type="button" class="pager-card next">
+                  <div class="pager-dir">Next →</div>
+                  <div class="pager-name">Quick Sort</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-handle" id="splitHandle" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="36" aria-valuemax="62" aria-valuenow="48" aria-label="Resize lesson and lab panes (use Left or Right arrow keys)">
+            <span class="split-grip" aria-hidden="true"></span>
+          </div>
+
+          <div class="lab-pane" role="region" aria-label="Synchronized visualizer and code lab">
+            <div class="lab-top">
+              <div class="lang-tabs" role="tablist" aria-label="Code language">
+                <button type="button" class="lang-tab active" id="tab-cpp" role="tab" aria-selected="true" aria-controls="codePane" data-lang="cpp">C++20</button>
+                <button type="button" class="lang-tab" id="tab-c" role="tab" aria-selected="false" aria-controls="codePane" data-lang="c">C17</button>
+                <button type="button" class="lang-tab" id="tab-py" role="tab" aria-selected="false" aria-controls="codePane" data-lang="py">Python 3.12</button>
+                <button type="button" class="lang-tab" id="tab-java" role="tab" aria-selected="false" aria-controls="codePane" data-lang="java">Java</button>
+              </div>
+              <span class="step-badge" id="stepCounter">Step 5 / 28</span>
+            </div>
+
+            <div class="viz-stage">
+              <div class="viz-head">
+                <span class="viz-text" id="vizText" aria-live="polite">Compare a[0] = 38 and a[1] = 27</span>
+                <div class="var-row" id="varRow"></div>
+              </div>
+              <div class="bars-wrap" id="barsWrap" role="region" aria-label="Array bar state visualization"></div>
+              <div class="viz-legend">
+                <span class="key-item"><span class="key-box" style="background:var(--surface);border-color:var(--ink-muted)"></span>Active slice [l..r]</span>
+                <span class="key-item"><span class="key-box" style="background:var(--warn-soft);border-color:var(--warn);border-style:dashed"></span>Comparing (cmp)</span>
+                <span class="key-item"><span class="key-box" style="background:var(--accent)"></span>Writing (set)</span>
+                <span class="key-item"><span class="key-box" style="background:var(--accent-soft);border-color:var(--accent)"></span>Sorted (ok)</span>
+              </div>
+            </div>
+
+            <div class="code-pane" id="codePane" role="tabpanel" aria-labelledby="tab-cpp" aria-label="Highlighted snippet code"></div>
+
+            <div class="lab-bar">
+              <div class="ctrl-row">
+                <button type="button" class="ctrl-btn" id="resetBtn"><svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M5 5.2V9h3.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Reset</button>
+                <button type="button" class="ctrl-btn" id="prevBtn"><svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Prev</button>
+                <button type="button" class="ctrl-btn primary" id="playBtn"><svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M7.5 5.6l10.6 6.4-10.6 6.4V5.6z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span>Play</span></button>
+                <button type="button" class="ctrl-btn" id="nextBtn">Next<svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M9.5 6.5l5.5 5.5-5.5 5.5" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg></button>
+                <label class="sr-only" for="scrubber">Trace step scrubber</label>
+                <input class="scrubber" type="range" id="scrubber" min="0" max="0" value="0" />
+              </div>
+              <div class="ctrl-row">
+                <button type="button" class="ctrl-btn" id="speedBtn" aria-label="Change playback speed"><svg width="13" height="13" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M4.6 16.6a8.2 8.2 0 1 1 14.8 0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="14.2" x2="15.8" y2="9.6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><circle cx="12" cy="14.2" r="1.1" stroke="none" fill="#4B4640"/></svg><span>1×</span></button>
+                <button type="button" class="ctrl-btn" id="runBtn"><svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="3.5" y="4.5" rx="2.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M7.8 9.6L10.6 12l-2.8 2.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12.6" y1="14.4" x2="16.2" y2="14.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>Run locally</button>
+              </div>
+            </div>
+
+            <div class="run-drawer" id="runDrawer" role="status" aria-live="polite">
+              <div class="run-cmd" id="runCmd"></div>
+              <div id="runRes"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: DSA SHEET ==================== -->
+        <section class="view" id="view-sheet" aria-label="DSA Sheet">
+          <div class="page-pad">
+            <div>
+              <h1 class="h1-display">DSA Sheet — 520 Problems</h1>
+              <p class="page-sub">v1 redirects directly to free platforms. LeetCode Premium problems automatically route to free Code360, NeetCode, or GeeksforGeeks pages.</p>
+            </div>
+
+            <div class="sheet-bar">
+              <div class="diff-pills" role="group" aria-label="Filter by difficulty">
+                <button type="button" class="diff-pill active" data-diff="all" aria-pressed="true">All</button>
+                <button type="button" class="diff-pill" data-diff="Easy" aria-pressed="false">Easy</button>
+                <button type="button" class="diff-pill" data-diff="Medium" aria-pressed="false">Medium</button>
+                <button type="button" class="diff-pill" data-diff="Hard" aria-pressed="false">Hard</button>
+              </div>
+              <label class="sr-only" for="sheetSearch">Search problem name or pattern</label>
+              <input class="search-box" id="sheetSearch" type="search" placeholder="Search problem name or pattern..." />
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:58px">DONE</th>
+                    <th>PROBLEM</th>
+                    <th style="width:120px">LEVEL</th>
+                    <th style="width:320px">FREE PRACTICE LINK</th>
+                  </tr>
+                </thead>
+                <tbody id="sheetBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: MISTAKE LOG ==================== -->
+        <section class="view" id="view-mistakes" aria-label="Mistake Log">
+          <div class="page-pad">
+            <div>
+              <h1 class="h1-display">Mistake Log</h1>
+              <p class="page-sub">Capture off-by-one bugs, missed edge cases, and wrong complexity assumptions locally in SQLite so you never repeat them in interviews.</p>
+            </div>
+
+            <form class="card mistake-form" id="mistakeForm">
+              <label class="sr-only" for="mChapter">Topic or problem</label>
+              <input class="field-input" id="mChapter" type="text" placeholder="Topic (e.g. Binary Search)" required />
+              <label class="sr-only" for="mTag">Mistake category</label>
+              <select class="field-select" id="mTag">
+                <option value="Off-by-one">Off-by-one</option>
+                <option value="Overflow">Overflow</option>
+                <option value="Base case">Base case</option>
+                <option value="Stability">Stability</option>
+                <option value="Complexity">Complexity</option>
+              </select>
+              <label class="sr-only" for="mNote">What went wrong and the fix</label>
+              <input class="field-input" id="mNote" type="text" placeholder="What went wrong &amp; the invariant that fixes it..." required />
+              <button type="submit" class="btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><line x1="12" y1="5.5" x2="12" y2="18.5"/><line x1="5.5" y1="12" x2="18.5" y2="12"/></svg>Log mistake</button>
+            </form>
+
+            <div class="sheet-bar">
+              <div class="diff-pills" role="group" aria-label="Filter mistakes by tag" id="mistakeFilters">
+                <button type="button" class="diff-pill active" data-mtag="all" aria-pressed="true">All</button>
+                <button type="button" class="diff-pill" data-mtag="Off-by-one" aria-pressed="false">Off-by-one</button>
+                <button type="button" class="diff-pill" data-mtag="Overflow" aria-pressed="false">Overflow</button>
+                <button type="button" class="diff-pill" data-mtag="Base case" aria-pressed="false">Base case</button>
+                <button type="button" class="diff-pill" data-mtag="Stability" aria-pressed="false">Stability</button>
+                <button type="button" class="diff-pill" data-mtag="Complexity" aria-pressed="false">Complexity</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="mistakesList"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK-REFERENCE SLIDE-OVER DRAWER ==================== -->
+  <div class="ref-scrim" id="refScrim" aria-hidden="true"></div>
+  <aside class="ref-drawer" id="refDrawer" aria-label="Quick-Reference Drawer" aria-hidden="true">
+    <div class="ref-head">
+      <h2 class="ref-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M6.5 4.2h11a1.6 1.6 0 0 1 1.6 1.6v14.2l-7.1-4.1-7.1 4.1V5.8a1.6 1.6 0 0 1 1.6-1.6z"/></svg>Quick Reference</h2>
+      <button type="button" class="icon-btn" id="refCloseBtn" aria-label="Close Quick-Reference Drawer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/></svg></button>
+    </div>
+    <div class="ref-body">
+      <div>
+        <h3 class="ref-subhead">Constraint → Target Complexity</h3>
+        <div class="table-wrap" style="margin-top:0">
+          <table>
+            <thead><tr><th>INPUT SIZE (N)</th><th>MAX TIME</th><th>TYPICAL APPROACH</th></tr></thead>
+            <tbody>
+              <tr><td class="mono tabular">n ≤ 10</td><td class="mono tabular">O(n!)</td><td>Permutations, backtracking</td></tr>
+              <tr><td class="mono tabular">n ≤ 20</td><td class="mono tabular">O(2ⁿ)</td><td>Subsets, bitmask DP</td></tr>
+              <tr><td class="mono tabular">n ≤ 500</td><td class="mono tabular">O(n³)</td><td>Floyd-Warshall, interval DP</td></tr>
+              <tr><td class="mono tabular">n ≤ 5×10³</td><td class="mono tabular">O(n²)</td><td>2D DP, nested pair checks</td></tr>
+              <tr><td class="mono tabular">n ≤ 2×10⁵</td><td class="mono tabular">O(n log n)</td><td>Sorting, heaps, segment tree</td></tr>
+              <tr><td class="mono tabular">n ≤ 10⁷</td><td class="mono tabular">O(n)</td><td>Two pointers, sliding window, hash</td></tr>
+              <tr><td class="mono tabular">n ≤ 10¹⁸</td><td class="mono tabular">O(log n)</td><td>Binary search, fast power</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="ref-subhead">Portable Standard-Library Idioms</h3>
+        <div class="lang-tabs" style="margin-bottom:10px" role="tablist" aria-label="Cheat sheet language">
+          <button type="button" class="lang-tab active" data-reflang="cpp">C++20</button>
+          <button type="button" class="lang-tab" data-reflang="c">C17</button>
+          <button type="button" class="lang-tab" data-reflang="py">Python 3.12</button>
+          <button type="button" class="lang-tab" data-reflang="java">Java</button>
+        </div>
+        <pre class="ref-code" id="refCode"></pre>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const TOPICS = [
+      { num: "01", title: "Big-O & Complexity", sections: 14, pct: 100, desc: "Read constraints, spot bottlenecks, and compare growth curves before coding.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="28" y1="80" x2="196" y2="80" stroke="var(--ill-dim)" stroke-width="1.8"/><line x1="28" y1="80" x2="28" y2="14" stroke="var(--ill-dim)" stroke-width="1.8"/><path d="M28 74 C76 72, 132 68, 192 64" stroke="var(--accent)" stroke-width="2.4"/><path d="M28 78 C78 68, 130 48, 192 34" stroke="var(--ill-stroke)" stroke-width="2"/><path d="M28 78 C82 76, 118 54, 152 16" stroke="var(--warn)" stroke-width="2.2" stroke-dasharray="4 4"/><circle cx="192" cy="64" r="4" fill="var(--accent)"/><circle cx="152" cy="16" r="4" fill="var(--warn)"/></svg>` },
+      { num: "02", title: "Arrays & Sliding Window", sections: 24, pct: 63, desc: "Two pointers, prefix sums, and dynamic windows over contiguous ranges.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="34" width="28" height="28" rx="5" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="52" y="34" width="28" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="84" y="34" width="28" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="116" y="34" width="28" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="148" y="34" width="28" height="28" rx="5" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="180" y="34" width="20" height="28" rx="5" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="47" y="26" width="102" height="44" rx="9" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="5 3"/><path d="M162 20 H182 M176 14 L182 20 L176 26" stroke="var(--warn)" stroke-width="2"/></svg>` },
+      { num: "03", title: "Hash Tables", sections: 26, pct: 58, desc: "Key hashing, O(1) lookups, collision resolution, and frequency maps.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="48" r="14" stroke="var(--warn)" stroke-width="2.4" fill="var(--warn-soft)"/><circle cx="48" cy="48" r="4" fill="var(--warn)"/><path d="M62 48 H88 V42 H82 M88 48 V54" stroke="var(--warn)" stroke-width="2.4"/><path d="M98 48 C114 48, 114 26, 130 26" stroke="var(--accent)" stroke-width="2.2"/><path d="M98 48 H130" stroke="var(--ill-dim)" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M98 48 C114 48, 114 70, 130 70" stroke="var(--ill-dim)" stroke-width="1.8" stroke-dasharray="3 3"/><rect x="132" y="14" width="66" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="132" y="38" width="66" height="20" rx="5" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="132" y="60" width="66" height="22" rx="5" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/></svg>` },
+      { num: "04", title: "Sorting & Merge Sort", sections: 23, pct: 45, desc: "Divide and conquer, stability, partitioning, and counting inversions.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="82" y="10" width="56" height="18" rx="4" fill="var(--ill-fill)" stroke="var(--ill-stroke)" stroke-width="1.8"/><path d="M98 28 L66 44 M122 28 L154 44" stroke="var(--ill-dim)" stroke-width="1.8"/><rect x="34" y="44" width="56" height="18" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/><rect x="130" y="44" width="56" height="18" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><path d="M66 62 L98 76 M154 62 L122 76" stroke="var(--accent)" stroke-width="2"/><rect x="74" y="72" width="72" height="18" rx="4" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="94" cy="81" r="2.2" fill="var(--accent-ink)"/><circle cx="110" cy="81" r="2.2" fill="var(--accent-ink)"/><circle cx="126" cy="81" r="2.2" fill="var(--accent-ink)"/></svg>` },
+      { num: "05", title: "Binary Search", sections: 19, pct: 20, desc: "Halve sorted arrays and monotonic answer spaces without off-by-one bugs.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="24" y1="54" x2="196" y2="54" stroke="var(--ill-dim)" stroke-width="2"/><rect x="30" y="42" width="160" height="24" rx="6" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="110" y="42" width="80" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><line x1="110" y1="22" x2="110" y2="76" stroke="var(--warn)" stroke-width="2.2"/><circle cx="110" cy="22" r="5" fill="var(--warn)"/><circle cx="150" cy="54" r="5" fill="var(--accent)"/></svg>` },
+      { num: "06", title: "Linked Lists", sections: 22, pct: 0, desc: "In-place reversal, fast/slow cycle detection, and sentinel dummy nodes.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="34" width="40" height="28" rx="6" fill="var(--ill-fill)" stroke="var(--ill-stroke)" stroke-width="1.8"/><line x1="45" y1="34" x2="45" y2="62" stroke="var(--ill-dim)" stroke-width="1.4"/><path d="M58 48 H84 M78 42 L84 48 L78 54" stroke="var(--accent)" stroke-width="2"/><rect x="88" y="34" width="40" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><line x1="115" y1="34" x2="115" y2="62" stroke="var(--accent-border)" stroke-width="1.4"/><path d="M128 48 H154 M148 42 L154 48 L148 54" stroke="var(--accent)" stroke-width="2"/><rect x="158" y="34" width="40" height="28" rx="6" fill="var(--ill-fill)" stroke="var(--ill-stroke)" stroke-width="1.8"/><path d="M178 34 C178 14, 108 14, 108 32" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="4 3"/></svg>` },
+      { num: "07", title: "Stacks & Queues", sections: 20, pct: 0, desc: "Monotonic stacks, sliding deque maxima, and expression parsing.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 22 V80 H92 V22" stroke="var(--ill-stroke)" stroke-width="2"/><rect x="44" y="60" width="40" height="14" rx="3" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.5"/><rect x="44" y="42" width="40" height="14" rx="3" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.5"/><rect x="44" y="24" width="40" height="14" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><path d="M122 36 H192 M122 68 H192" stroke="var(--ill-stroke)" stroke-width="2"/><rect x="128" y="42" width="16" height="20" rx="3" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/><rect x="148" y="42" width="16" height="20" rx="3" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.5"/><rect x="168" y="42" width="16" height="20" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/></svg>` },
+      { num: "08", title: "Trees & Heaps", sections: 34, pct: 0, desc: "DFS/BFS traversals, BST invariants, priority queues, and LCA patterns.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="110" y1="22" x2="66" y2="50" stroke="var(--ill-dim)" stroke-width="2"/><line x1="110" y1="22" x2="154" y2="50" stroke="var(--accent)" stroke-width="2.2"/><line x1="66" y1="50" x2="42" y2="78" stroke="var(--ill-dim)" stroke-width="1.8"/><line x1="66" y1="50" x2="90" y2="78" stroke="var(--ill-dim)" stroke-width="1.8"/><line x1="154" y1="50" x2="178" y2="78" stroke="var(--accent)" stroke-width="2.2"/><circle cx="110" cy="22" r="10" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="66" cy="50" r="9" fill="var(--ill-fill)" stroke="var(--ill-stroke)" stroke-width="1.8"/><circle cx="154" cy="50" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="42" cy="78" r="7" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><circle cx="90" cy="78" r="7" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><circle cx="178" cy="78" r="7" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/></svg>` },
+      { num: "09", title: "Graphs & Shortest Paths", sections: 30, pct: 0, desc: "BFS/DFS, topological sort, Dijkstra, union-find, and minimum spanning trees.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="50" x2="94" y2="24" stroke="var(--accent)" stroke-width="2.4"/><line x1="94" y1="24" x2="152" y2="30" stroke="var(--accent)" stroke-width="2.4"/><line x1="152" y1="30" x2="180" y2="66" stroke="var(--warn)" stroke-width="2.4"/><line x1="42" y1="50" x2="104" y2="72" stroke="var(--ill-dim)" stroke-width="1.6"/><line x1="104" y1="72" x2="180" y2="66" stroke="var(--ill-dim)" stroke-width="1.6"/><line x1="94" y1="24" x2="104" y2="72" stroke="var(--ill-dim)" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="42" cy="50" r="8" fill="var(--accent)"/><circle cx="94" cy="24" r="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="152" cy="30" r="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="104" cy="72" r="7" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><circle cx="180" cy="66" r="8" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.2"/></svg>` },
+      { num: "10", title: "Dynamic Programming", sections: 42, pct: 0, desc: "State definition, transitions, knapsack families, LIS, LCS, and grid DP.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--ill-dim)" stroke-width="1.5"><rect x="46" y="14" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="80" y="14" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="114" y="14" width="30" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="148" y="14" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="46" y="40" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="80" y="40" width="30" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="114" y="40" width="30" height="22" rx="4" fill="var(--warn-soft)" stroke="var(--warn)"/><rect x="148" y="40" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="46" y="66" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="80" y="66" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="114" y="66" width="30" height="22" rx="4" fill="var(--ill-fill)"/><rect x="148" y="66" width="30" height="22" rx="4" fill="var(--accent)" stroke="var(--accent)"/></g><path d="M129 36 V40 M110 51 H114 M144 51 L156 66" stroke="var(--accent)" stroke-width="2"/></svg>` },
+      { num: "11", title: "Greedy & Intervals", sections: 18, pct: 0, desc: "Exchange arguments, interval merging, and scheduling optimal non-overlaps.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="18" width="66" height="14" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><rect x="68" y="40" width="76" height="14" rx="4" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><rect x="104" y="18" width="54" height="14" rx="4" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/><rect x="128" y="62" width="66" height="14" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/><line x1="92" y1="12" x2="92" y2="82" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3"/></svg>` },
+      { num: "12", title: "Strings & Tries", sections: 20, pct: 0, adv: true, desc: "Prefix trees, rolling hashes, KMP failure links, and Z-function matching.",
+        svg: `<svg aria-hidden="true" viewBox="0 0 220 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 48 L84 26 L134 26 L180 26" stroke="var(--accent)" stroke-width="2.2"/><path d="M84 26 L134 52" stroke="var(--ill-dim)" stroke-width="1.8"/><path d="M40 48 L84 72 L134 72" stroke="var(--warn)" stroke-width="2"/><circle cx="40" cy="48" r="7" fill="var(--ill-fill)" stroke="var(--ill-stroke)" stroke-width="1.8"/><circle cx="84" cy="26" r="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="134" cy="26" r="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="180" cy="26" r="7" fill="var(--accent)"/><circle cx="134" cy="52" r="6" fill="var(--ill-fill)" stroke="var(--ill-dim)" stroke-width="1.6"/><circle cx="84" cy="72" r="7" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/><circle cx="134" cy="72" r="7" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/></svg>` }
+    ];
+
+    function renderTopics() {
+      const q = document.getElementById("topicSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("topicsGrid");
+      const matches = TOPICS.filter(t =>
+        !(state.track === "sprint" && t.adv) &&
+        (!q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q))
+      );
+      if (matches.length === 0) {
+        grid.innerHTML = `<div class="empty-state">
+          <h2 class="empty-title">No topics match "${q.replace(/[<>&"]/g, "")}"</h2>
+          <p class="empty-sub">Try a broader keyword like "Sort", "Tree", or "DP", or clear your filter.</p>
+          <button type="button" class="btn-outline" id="clearTopicsBtn">Clear filter</button>
+        </div>`;
+        document.getElementById("clearTopicsBtn").onclick = () => { document.getElementById("topicSearch").value = ""; renderTopics(); };
+        return;
+      }
+      grid.innerHTML = matches.map(t => `
+        <article class="topic-card">
+          <div class="topic-top">
+            <span class="topic-num">${t.num}${t.adv ? ' <span class="adv-tag">ADV</span>' : ""}</span>
+            <span class="topic-count">${t.sections} sections</span>
+          </div>
+          <div class="topic-art">${t.svg}</div>
+          <div class="topic-body">
+            <h2 class="topic-title">${t.title}</h2>
+            <p class="topic-desc">${t.desc}</p>
+            <div class="topic-prog">
+              <div class="bar-track" role="progressbar" aria-valuenow="${t.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${t.title} progress"><div class="bar-fill" style="width:${t.pct}%"></div></div>
+              <span class="topic-pct">${t.pct}%</span>
+            </div>
+            <div class="topic-actions">
+              <button type="button" class="btn-primary" data-topic-open="lesson">${t.pct > 0 ? "Continue" : "Start"}</button>
+              <button type="button" class="btn-outline" data-topic-open="sheet">Sheet</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll("[data-topic-open]").forEach(b => b.onclick = () => setView(b.dataset.topicOpen));
+    }
+    document.getElementById("topicSearch").oninput = renderTopics;
+
+    const CODE = {
+      cpp: [
+        "void merge_sort(std::vector<int>& a, int l, int r) {",
+        "    if (l >= r) return;",
+        "    int m = l + (r - l) / 2;",
+        "    merge_sort(a, l, m);",
+        "    merge_sort(a, m + 1, r);",
+        "    std::vector<int> tmp;",
+        "    int i = l, j = m + 1;",
+        "    while (i <= m && j <= r) {",
+        "        if (a[i] <= a[j]) tmp.push_back(a[i++]);",
+        "        else tmp.push_back(a[j++]);",
+        "    }",
+        "    while (i <= m) tmp.push_back(a[i++]);",
+        "    while (j <= r) tmp.push_back(a[j++]);",
+        "    for (int k = 0; k < (int)tmp.size(); ++k) a[l + k] = tmp[k];",
+        "}"
+      ],
+      c: [
+        "void merge_sort(int a[], int tmp[], int l, int r) {",
+        "    if (l >= r) return;",
+        "    int m = l + (r - l) / 2;",
+        "    merge_sort(a, tmp, l, m);",
+        "    merge_sort(a, tmp, m + 1, r);",
+        "    int i = l, j = m + 1, k = l;",
+        "    while (i <= m && j <= r) {",
+        "        if (a[i] <= a[j]) tmp[k++] = a[i++];",
+        "        else tmp[k++] = a[j++];",
+        "    }",
+        "    while (i <= m) tmp[k++] = a[i++];",
+        "    while (j <= r) tmp[k++] = a[j++];",
+        "    for (int p = l; p <= r; ++p) a[p] = tmp[p];",
+        "}"
+      ],
+      py: [
+        "def merge_sort(a: list[int], l: int, r: int) -> None:",
+        "    if l >= r:",
+        "        return",
+        "    m = l + (r - l) // 2",
+        "    merge_sort(a, l, m)",
+        "    merge_sort(a, m + 1, r)",
+        "    tmp, i, j = [], l, m + 1",
+        "    while i <= m and j <= r:",
+        "        if a[i] <= a[j]:",
+        "            tmp.append(a[i]); i += 1",
+        "        else:",
+        "            tmp.append(a[j]); j += 1",
+        "    tmp.extend(a[i:m + 1])",
+        "    tmp.extend(a[j:r + 1])",
+        "    a[l:r + 1] = tmp"
+      ],
+      java: [
+        "static void mergeSort(int[] a, int l, int r) {",
+        "    if (l >= r) return;",
+        "    int m = l + (r - l) / 2;",
+        "    mergeSort(a, l, m);",
+        "    mergeSort(a, m + 1, r);",
+        "    int[] tmp = new int[r - l + 1];",
+        "    int i = l, j = m + 1, k = 0;",
+        "    while (i <= m && j <= r) {",
+        "        if (a[i] <= a[j]) tmp[k++] = a[i++];",
+        "        else tmp[k++] = a[j++];",
+        "    }",
+        "    while (i <= m) tmp[k++] = a[i++];",
+        "    while (j <= r) tmp[k++] = a[j++];",
+        "    System.arraycopy(tmp, 0, a, l, tmp.length);",
+        "}"
+      ]
+    };
+    const LINE_MAP = { split: { cpp: 2, c: 2, py: 3, java: 2 }, cmp: { cpp: 8, c: 7, py: 8, java: 8 }, write: { cpp: 13, c: 12, py: 14, java: 13 }, done: { cpp: 0, c: 0, py: 0, java: 0 } };
+
+    function hi(line) {
+      const esc = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return esc.replace(/\b(void|int|if|else|while|for|return|def|None|list|and|static|new)\b|\b(\d+)\b/g, (m, kw, num) =>
+        kw ? `<span class="tok-kw">${kw}</span>` : num ? `<span class="tok-num">${num}</span>` : m
+      );
+    }
+
+    function buildTrace(input) {
+      const a = [...input];
+      const steps = [{ arr: [...a], range: [0, a.length - 1], compare: [], writing: [], sorted: [], vars: { l: 0, r: a.length - 1 }, ev: "split", text: "Start Merge Sort on [0..6]." }];
+      function ms(l, r) {
+        if (l >= r) return;
+        const m = l + Math.floor((r - l) / 2);
+        steps.push({ arr: [...a], range: [l, r], compare: [], writing: [], sorted: [], vars: { l, m, r }, ev: "split", text: `Split [${l}..${r}] at mid = ${m}.` });
+        ms(l, m); ms(m + 1, r);
+        const tmp = [];
+        let i = l, j = m + 1;
+        while (i <= m && j <= r) {
+          steps.push({ arr: [...a], range: [l, r], compare: [i, j], writing: [], sorted: [], vars: { l, m, r, i, j }, ev: "cmp", text: `Compare a[${i}] = ${a[i]} and a[${j}] = ${a[j]} — pick ${Math.min(a[i], a[j])}.` });
+          if (a[i] <= a[j]) tmp.push(a[i++]); else tmp.push(a[j++]);
+        }
+        while (i <= m) tmp.push(a[i++]);
+        while (j <= r) tmp.push(a[j++]);
+        const w = [];
+        for (let k = 0; k < tmp.length; k++) { a[l + k] = tmp[k]; w.push(l + k); }
+        const final = (l === 0 && r === a.length - 1);
+        steps.push({ arr: [...a], range: [l, r], compare: [], writing: final ? [] : w, sorted: final ? w : [], vars: { l, m, r }, ev: "write", text: final ? "Final merge complete." : `Write sorted slice [${l}..${r}].` });
+      }
+      ms(0, a.length - 1);
+      steps.push({ arr: [...a], range: [], compare: [], writing: [], sorted: a.map((_, i) => i), vars: { n: a.length }, ev: "done", text: "Sorted in O(n log n) time." });
+      return steps;
+    }
+
+    const TRACE = buildTrace([38, 27, 43, 3, 9, 82, 10]);
+
+    const state = { view: "hub", theme: "dark", track: "complete", lang: "cpp", refLang: "cpp", diff: "all", mTag: "all", step: 4, playing: false, speed: 1, timer: null, splitPct: 48 };
+    const scrubber = document.getElementById("scrubber");
+    scrubber.max = String(TRACE.length - 1);
+
+    function hi(line) {
+      const esc = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return esc.replace(/\b(void|int|if|else|while|for|return|def|None|list|and|static|new)\b|\b(\d+)\b/g, (m, kw, num) =>
+        kw ? `<span class="tok-kw">${kw}</span>` : num ? `<span class="tok-num">${num}</span>` : m
+      );
+    }
+
+    function renderCode(ev) {
+      const activeIdx = LINE_MAP[ev]?.[state.lang] ?? 0;
+      document.getElementById("codePane").innerHTML = CODE[state.lang].map((line, i) =>
+        `<div class="code-line${i === activeIdx ? " active-line" : ""}"><span class="ln">${i + 1}</span><span class="code-txt">${hi(line)}</span></div>`
+      ).join("");
+    }
+
+    function renderStep() {
+      const s = TRACE[state.step];
+      document.getElementById("stepCounter").textContent = `Step ${state.step + 1} / ${TRACE.length}`;
+      document.getElementById("vizText").textContent = s.text;
+      scrubber.value = String(state.step);
+      document.getElementById("prevBtn").disabled = state.step === 0;
+      document.getElementById("nextBtn").disabled = state.step === TRACE.length - 1;
+      document.getElementById("varRow").innerHTML = Object.entries(s.vars).map(([k, v]) => `<span class="var-chip">${k}=<strong>${v}</strong></span>`).join("");
+      const max = Math.max(...s.arr);
+      document.getElementById("barsWrap").innerHTML = s.arr.map((v, i) => {
+        const cls = ["bar-rect"];
+        const tags = [];
+        let isCmp = false;
+        if (s.vars.i === i) tags.push("i");
+        if (s.vars.j === i) tags.push("j");
+        if (s.vars.m === i && !tags.length) tags.push("m");
+        if (s.sorted.includes(i)) { cls.push("sorted"); tags.push("ok"); }
+        else if (s.writing.includes(i)) { cls.push("writing"); tags.push("set"); }
+        else if (s.compare.includes(i)) { cls.push("compare"); tags.push("cmp"); isCmp = true; }
+        else if (s.range.length === 2 && i >= s.range[0] && i <= s.range[1]) cls.push("in-range");
+        const h = Math.max(26, Math.round((v / max) * 90));
+        const ptrHtml = tags.length ? '<span class="bar-ptr' + (isCmp ? ' cmp-tag' : '') + '">' + tags.join("·") + '</span>' : '';
+        return '<div class="bar-col">' + ptrHtml + '<div class="' + cls.join(" ") + '" style="height:' + h + '%">' + v + '</div><span class="bar-idx">' + i + '</span></div>';
+      }).join("");
+      renderCode(s.ev);
+    }
+
+    const PLAY_HTML = `<svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M7.5 5.6l10.6 6.4-10.6 6.4V5.6z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span>Play</span>`;
+    const PAUSE_HTML = `<svg width="14" height="14" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><rect x="6.5" y="5.2" rx="1.2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><rect x="13.7" y="5.2" rx="1.2" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg><span>Pause</span>`;
+    function stop() { state.playing = false; clearInterval(state.timer); state.timer = null; document.getElementById("playBtn").innerHTML = PLAY_HTML; }
+    function play() {
+      if (state.step >= TRACE.length - 1) state.step = 0;
+      state.playing = true;
+      document.getElementById("playBtn").innerHTML = PAUSE_HTML;
+      state.timer = setInterval(() => { if (state.step < TRACE.length - 1) { state.step++; renderStep(); } else stop(); }, Math.round(900 / state.speed));
+    }
+
+    document.getElementById("prevBtn").onclick = () => { stop(); if (state.step > 0) { state.step--; renderStep(); } };
+    document.getElementById("nextBtn").onclick = () => { stop(); if (state.step < TRACE.length - 1) { state.step++; renderStep(); } };
+    document.getElementById("resetBtn").onclick = () => { stop(); state.step = 0; renderStep(); };
+    document.getElementById("playBtn").onclick = () => state.playing ? stop() : play();
+    scrubber.oninput = (e) => { stop(); state.step = Number(e.target.value); renderStep(); };
+    document.getElementById("speedBtn").onclick = (e) => {
+      const sp = [0.5, 1, 2];
+      state.speed = sp[(sp.indexOf(state.speed) + 1) % sp.length];
+      e.currentTarget.querySelector("span").textContent = `${state.speed}×`;
+      if (state.playing) { stop(); play(); }
+    };
+
+    document.querySelectorAll(".lab-top .lang-tab").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".lab-top .lang-tab").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-selected", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-selected", "true");
+      state.lang = b.dataset.lang;
+      document.getElementById("codePane").setAttribute("aria-labelledby", b.id);
+      renderCode(TRACE[state.step].ev);
+    });
+
+    document.getElementById("runBtn").onclick = () => {
+      const cmds = {
+        cpp: "$ g++ -std=c++20 -O2 -Wall -Wextra merge_sort.cpp -o /tmp/ms && /tmp/ms",
+        c: "$ gcc -std=c17 -O2 -Wall -Wextra merge_sort.c -o /tmp/ms && /tmp/ms",
+        py: "$ python3 merge_sort.py",
+        java: "$ javac MergeSort.java && java MergeSort"
+      };
+      document.getElementById("runDrawer").classList.add("open");
+      document.getElementById("runCmd").textContent = cmds[state.lang];
+      document.getElementById("runRes").innerHTML = `<span class="run-ok">PASS 4/4</span> · [3, 9, 10, 27, 38, 43, 82] · 0.4ms`;
+    };
+
+    /* Quick-Reference Drawer */
+    const REF_CODE = {
+      cpp: `// C++20 portable idioms (no <bits/stdc++.h>)
+#include <algorithm>
+#include <bit>          // std::popcount, std::countl_zero
+#include <queue>
+#include <unordered_map>
+#include <vector>
+
+std::vector<int> a;
+std::ranges::sort(a);
+std::priority_queue<int, std::vector<int>, std::greater<>> min_pq;
+int bits = std::popcount(static_cast<unsigned>(x));`,
+      c: `// C17 portable idioms
+#include <stdlib.h>
+#include <stdint.h>
+
+int cmp_int(const void *x, const void *y) {
+    int a = *(const int *)x, b = *(const int *)y;
+    return (a > b) - (a < b);
+}
+qsort(arr, n, sizeof(int), cmp_int);
+// Midpoint without overflow:
+int mid = l + (r - l) / 2;`,
+      py: `# Python 3.12+ idioms
+import bisect, heapq
+from collections import Counter, deque
+
+a.sort()
+idx = bisect.bisect_left(a, target)
+heapq.heappush(min_h, val)
+freq = Counter(a)
+bits = x.bit_count()`,
+      java: `// Java (OpenJDK 17–25) idioms
+import java.util.*;
+
+Arrays.sort(a);
+int idx = Arrays.binarySearch(a, target);
+PriorityQueue<Integer> minPq = new PriorityQueue<>();
+Map<Integer, Integer> freq = new HashMap<>();
+int bits = Integer.bitCount(x);`
+    };
+
+    const refDrawer = document.getElementById("refDrawer");
+    const refScrim = document.getElementById("refScrim");
+    const refBtn = document.getElementById("refBtn");
+    function setRefOpen(open) {
+      refDrawer.classList.toggle("open", open);
+      refScrim.classList.toggle("open", open);
+      refDrawer.setAttribute("aria-hidden", String(!open));
+      refBtn.setAttribute("aria-expanded", String(open));
+      if (open) document.getElementById("refCloseBtn").focus();
+    }
+    refBtn.onclick = () => setRefOpen(!refDrawer.classList.contains("open"));
+    document.getElementById("refCloseBtn").onclick = () => setRefOpen(false);
+    refScrim.onclick = () => setRefOpen(false);
+    document.querySelectorAll("[data-reflang]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-reflang]").forEach(x => x.classList.toggle("active", x === b));
+      state.refLang = b.dataset.reflang;
+      document.getElementById("refCode").textContent = REF_CODE[state.refLang];
+    });
+    document.getElementById("refCode").textContent = REF_CODE.cpp;
+
+    /* Global Keyboard Shortcuts */
+    const handle = document.getElementById("splitHandle");
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (refDrawer.classList.contains("open")) setRefOpen(false);
+        else closeDrawer();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === "/") {
+        e.preventDefault();
+        setRefOpen(!refDrawer.classList.contains("open"));
+        return;
+      }
+      if (state.view !== "lesson" || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName) || document.activeElement === handle) return;
+      if (e.key === "ArrowRight") { stop(); if (state.step < TRACE.length - 1) { state.step++; renderStep(); } }
+      if (e.key === "ArrowLeft") { stop(); if (state.step > 0) { state.step--; renderStep(); } }
+      if (e.key === " ") { e.preventDefault(); state.playing ? stop() : play(); }
+    });
+
+    /* Resizable Split Handle */
+    const lessonView = document.getElementById("view-lesson");
+    function setSplit(pct) {
+      state.splitPct = Math.min(62, Math.max(36, Math.round(pct * 10) / 10));
+      document.documentElement.style.setProperty("--split-left", `${state.splitPct}%`);
+      handle.setAttribute("aria-valuenow", String(Math.round(state.splitPct)));
+    }
+    let dragging = false;
+    handle.addEventListener("pointerdown", (e) => { dragging = true; handle.classList.add("dragging"); handle.setPointerCapture(e.pointerId); });
+    handle.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const rect = lessonView.getBoundingClientRect();
+      setSplit(((e.clientX - rect.left) / rect.width) * 100);
+    });
+    const endDrag = () => { dragging = false; handle.classList.remove("dragging"); };
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 5 : 2;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setSplit(state.splitPct - step); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setSplit(state.splitPct + step); }
+      else if (e.key === "Home") { e.preventDefault(); setSplit(36); }
+      else if (e.key === "End") { e.preventDefault(); setSplit(62); }
+    });
+
+    /* Sidebar Collapse / Drawer */
+    const shell = document.getElementById("shell");
+    const expandBtn = document.getElementById("expandBtn");
+    const collapseBtn = document.getElementById("collapseBtn");
+    const isMobile = () => window.matchMedia("(max-width: 820px)").matches;
+    function closeDrawer() {
+      shell.classList.remove("drawer-open");
+      expandBtn.setAttribute("aria-expanded", "false");
+    }
+    collapseBtn.onclick = () => {
+      if (isMobile()) closeDrawer();
+      else { shell.classList.add("collapsed"); collapseBtn.setAttribute("aria-expanded", "false"); expandBtn.setAttribute("aria-expanded", "false"); }
+    };
+    expandBtn.onclick = () => {
+      if (isMobile()) { shell.classList.add("drawer-open"); expandBtn.setAttribute("aria-expanded", "true"); collapseBtn.focus(); }
+      else { shell.classList.remove("collapsed"); collapseBtn.setAttribute("aria-expanded", "true"); expandBtn.setAttribute("aria-expanded", "true"); }
+    };
+    document.getElementById("drawerScrim").onclick = closeDrawer;
+
+    document.querySelectorAll(".volume-btn").forEach(b => b.onclick = () => {
+      const open = b.closest(".volume").classList.toggle("open");
+      b.setAttribute("aria-expanded", String(open));
+    });
+
+    /* Navigation & Theme */
+    const crumbs = {
+      hub: "RustyLeet / <strong>Study Hub</strong>",
+      topics: "Course / <strong>Topics</strong>",
+      lesson: "Sorting &amp; Recursion / <strong>Merge Sort</strong>",
+      sheet: "Practice / <strong>DSA Sheet (520)</strong>",
+      mistakes: "Review / <strong>Mistake Log</strong>"
+    };
+    function setView(v) {
+      state.view = v;
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${v}`).classList.add("active");
+      document.querySelectorAll(".top-tab[data-nav]").forEach(el => {
+        const active = el.dataset.nav === v;
+        el.classList.toggle("active", active);
+        if (active) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+      });
+      document.getElementById("crumb").innerHTML = crumbs[v];
+      if (isMobile()) closeDrawer();
+    }
+    document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", (e) => {
+      e.preventDefault();
+      setView(el.dataset.nav);
+    }));
+
+    const SUN_HTML = `<svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><circle cx="12" cy="12" r="3.8" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="3.6" x2="12" y2="5.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="12" y1="18.7" x2="12" y2="20.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="3.6" y1="12" x2="5.3" y2="12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="18.7" y1="12" x2="20.4" y2="12" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="6.1" y1="6.1" x2="7.3" y2="7.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="16.7" y1="16.7" x2="17.9" y2="17.9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="17.9" y1="6.1" x2="16.7" y2="7.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="7.3" y1="16.7" x2="6.1" y2="17.9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>`;
+    const MOON_HTML = `<svg width="16" height="16" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M19.6 14.3A7.8 7.8 0 0 1 9.7 4.4a7.8 7.8 0 1 0 9.9 9.9z" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>`;
+    try {
+      state.theme = localStorage.getItem("rl_theme") === "light" ? "light" : "dark";
+    } catch (_) {}
+    function applyTheme(mode) {
+      state.theme = mode;
+      document.documentElement.dataset.theme = mode;
+      document.getElementById("themeBtn").setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      document.getElementById("themeIcon").innerHTML = mode === "dark" ? SUN_HTML : MOON_HTML;
+      try { localStorage.setItem("rl_theme", mode); } catch (_) {}
+    }
+    document.getElementById("themeBtn").onclick = () => applyTheme(state.theme === "dark" ? "light" : "dark");
+
+    document.querySelectorAll("[data-track-set]").forEach(b => b.onclick = () => {
+      state.track = b.dataset.trackSet;
+      document.body.dataset.track = state.track;
+      document.querySelectorAll("[data-track-set]").forEach(x => {
+        const act = x.dataset.trackSet === state.track;
+        x.classList.toggle("active", act);
+        x.setAttribute("aria-pressed", String(act));
+      });
+      document.getElementById("sidebarProg").textContent = state.track === "sprint" ? "16 / 28" : "18 / 48";
+      document.getElementById("trackBadge").textContent = state.track === "sprint" ? "Placement Sprint" : "Complete";
+      document.getElementById("topicsCount").textContent = state.track === "sprint" ? "11" : "12";
+      document.getElementById("topicsSub").textContent = state.track === "sprint"
+        ? "Core modules for Placement Sprint—ADVANCED sections are hidden."
+        : "Visual intuition cards across the Complete Course—pick any module to read, visualize, or practice.";
+      renderTopics();
+    });
+
+    /* Reading progress + TOC spy */
+    const pp = document.getElementById("prosePane");
+    const secs = ["sec-why", "sec-complexity", "sec-pitfalls", "sec-advanced"];
+    pp.addEventListener("scroll", () => {
+      const max = Math.max(1, pp.scrollHeight - pp.clientHeight);
+      const r = pp.scrollTop / max;
+      const pct = Math.min(100, Math.max(20, Math.round(r * 100)));
+      document.getElementById("readPct").textContent = `${pct}%`;
+      document.getElementById("readBar").style.width = `${pct}%`;
+      document.getElementById("readBarWrap").setAttribute("aria-valuenow", String(pct));
+      const vis = secs.filter(id => { const el = document.getElementById(id); return el && getComputedStyle(el).display !== "none"; });
+      let cur = vis[0];
+      if (r >= 0.94) cur = vis[vis.length - 1];
+      else for (const id of vis) { if (document.getElementById(id).getBoundingClientRect().top <= 200) cur = id; }
+      document.querySelectorAll(".toc-pill").forEach(a => a.classList.toggle("active", a.dataset.toc === cur));
+    });
+
+    /* Compact LeetCode-style Month-Wise Heatmap (12 rolling months ending Dec 2026) */
+    const hmMonths = document.getElementById("hmMonths");
+    const hmStatus = document.getElementById("hmStatus");
+    const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const pat = [0,1,2,0,3,2,1,2,4,1,0,1,3,2,4,3,1,2,0,2,3,4,2,1,0,1,2,3];
+    const hmButtons = [];
+    let hmTotal = 0, activeDays = 0, curStreak = 0, maxStreak = 0;
+
+    for (let m = 0; m < 12; m++) {
+      const mWrap = document.createElement("div");
+      mWrap.className = "hm-month";
+      const grid = document.createElement("div");
+      grid.className = "hm-month-grid";
+
+      const firstDow = new Date(2026, m, 1).getDay();
+      const daysInMonth = new Date(2026, m + 1, 0).getDate();
+
+      for (let pad = 0; pad < firstDow; pad++) {
+        const blank = document.createElement("span");
+        blank.className = "hm-cell empty";
+        blank.setAttribute("aria-hidden", "true");
+        grid.appendChild(blank);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const seed = m * 31 + d;
+        const lv = (m === 11 && d > 30) ? 0 : pat[(seed * 7 + (d % 5) + Math.floor(seed / 11)) % pat.length];
+        hmTotal += lv;
+        if (lv > 0) { activeDays++; curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
+        else curStreak = 0;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `hm-cell${lv ? " hm-" + lv : ""}`;
+        const idx = hmButtons.length;
+        btn.tabIndex = -1;
+        const label = lv === 0 ? `${MONTH_NAMES[m]} ${d}, 2026: no sessions` : `${MONTH_NAMES[m]} ${d}, 2026: ${lv} completed`;
+        btn.setAttribute("aria-label", label);
+        btn.onmouseenter = btn.onfocus = () => { hmStatus.textContent = label; };
+        btn.onkeydown = (e) => {
+          let next = idx;
+          if (e.key === "ArrowRight") next = Math.min(hmButtons.length - 1, idx + 7);
+          else if (e.key === "ArrowLeft") next = Math.max(0, idx - 7);
+          else if (e.key === "ArrowDown") next = Math.min(hmButtons.length - 1, idx + 1);
+          else if (e.key === "ArrowUp") next = Math.max(0, idx - 1);
+          else return;
+          e.preventDefault();
+          btn.tabIndex = -1;
+          hmButtons[next].tabIndex = 0;
+          hmButtons[next].focus();
+        };
+        hmButtons.push(btn);
+        grid.appendChild(btn);
+      }
+
+      const mLabel = document.createElement("span");
+      mLabel.className = "hm-month-label";
+      mLabel.textContent = MONTH_NAMES[m];
+      mWrap.appendChild(grid);
+      mWrap.appendChild(mLabel);
+      hmMonths.appendChild(mWrap);
+    }
+    if (hmButtons.length) hmButtons[hmButtons.length - 1].tabIndex = 0;
+    document.getElementById("hmTotalVal").textContent = String(hmTotal);
+    document.getElementById("hmDaysVal").textContent = String(activeDays);
+    document.getElementById("hmMaxVal").textContent = String(maxStreak);
+
+    /* DSA Sheet */
+    const ROWS = [
+      { id: 1, title: "Two Sum", tags: ["arrays", "hash-tables"], diff: "Easy", p: "LeetCode", fb: false, done: true, url: "https://leetcode.com/problems/two-sum/" },
+      { id: 2, title: "Sort an Array (Merge Sort)", tags: ["divide-and-conquer", "sorting"], diff: "Medium", p: "LeetCode", fb: false, done: false, url: "https://leetcode.com/problems/sort-an-array/" },
+      { id: 3, title: "Meeting Rooms II", tags: ["intervals", "heap"], diff: "Medium", p: "Code360", fb: true, note: "Premium → free", done: false, url: "https://www.naukri.com/code360/problems/meeting-rooms-ii_893106" },
+      { id: 4, title: "Encode and Decode Strings", tags: ["strings", "design"], diff: "Medium", p: "NeetCode", fb: true, note: "Premium → free", done: false, url: "https://neetcode.io/problems/string-encode-and-decode" },
+      { id: 5, title: "Count Inversions", tags: ["merge-sort", "arrays"], diff: "Hard", p: "GeeksforGeeks", fb: false, done: false, url: "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1" },
+      { id: 6, title: "Maximum Subarray", tags: ["kadane", "dp"], diff: "Medium", p: "LeetCode", fb: false, done: true, url: "https://leetcode.com/problems/maximum-subarray/" }
+    ];
+    function renderSheet() {
+      const q = document.getElementById("sheetSearch").value.trim().toLowerCase();
+      const body = document.getElementById("sheetBody");
+      const filtered = ROWS.filter(r => (state.diff === "all" || r.diff === state.diff) && (!q || r.title.toLowerCase().includes(q) || r.tags.some(t => t.includes(q))));
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:34px 16px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <strong style="color:var(--ink);">No problems match your filters</strong>
+            <span style="font-size:13.5px;color:var(--ink-secondary);">Adjust the difficulty or search term, or reset all filters.</span>
+            <button type="button" class="btn-outline" id="clearSheetBtn">Clear filters</button>
+          </div>
+        </td></tr>`;
+        document.getElementById("clearSheetBtn").onclick = () => {
+          document.getElementById("sheetSearch").value = "";
+          state.diff = "all";
+          document.querySelectorAll("[data-diff]").forEach(x => { const act = x.dataset.diff === "all"; x.classList.toggle("active", act); x.setAttribute("aria-pressed", String(act)); });
+          renderSheet();
+        };
+        return;
+      }
+      body.innerHTML = filtered.map(r => {
+        const dc = r.diff === "Easy" ? "diff-easy" : r.diff === "Medium" ? "diff-med" : "diff-hard";
+        return `<tr>
+          <td><button type="button" class="check-hit${r.done ? " done" : ""}" data-sid="${r.id}" aria-pressed="${r.done}" aria-label="Mark ${r.title} done"><span class="check-box">${r.done ? `<svg width="12" height="12" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg>` : ""}</span></button></td>
+          <td><strong>${r.title}</strong><div class="tag-row">${r.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}</div></td>
+          <td class="${dc}">${r.diff}</td>
+          <td><a class="route-link${r.fb ? " fallback" : ""}" href="${r.url}" target="_blank" rel="noreferrer">${r.p} <svg width="12" height="12" style="flex-shrink:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true"><path d="M14 4h6v6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><line x1="11" y1="13" x2="19.6" y2="4.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/><path d="M18.5 13.5v4.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8V7.7a2.2 2.2 0 0 1 2.2-2.2h4.3" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#4B4640"/></svg></a>${r.fb ? `<span class="fb-note">${r.note}</span>` : ""}</td>
+        </tr>`;
+      }).join("");
+      body.querySelectorAll("[data-sid]").forEach(b => b.onclick = () => {
+        const row = ROWS.find(x => x.id === Number(b.dataset.sid));
+        row.done = !row.done;
+        updateHubSheetProgress();
+        renderSheet();
+      });
+    }
+    function updateHubSheetProgress() {
+      const solved = ROWS.filter(x => x.done).length;
+      const pct = Math.round((solved / 520) * 1000) / 10;
+      document.getElementById("hubSolved").textContent = String(solved);
+      document.getElementById("hubSolvedBar").style.width = `${Math.max(solved > 0 ? 1 : 0, pct)}%`;
+      document.getElementById("hubSolvedBarWrap").setAttribute("aria-valuenow", String(Math.round(pct)));
+    }
+    document.querySelectorAll("[data-diff]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-diff]").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      state.diff = b.dataset.diff;
+      renderSheet();
+    });
+    document.getElementById("sheetSearch").oninput = renderSheet;
+
+    /* Mistake Log */
+    let MISTAKES = [
+      { id: 1, chapter: "Merge Sort", tag: "Stability", note: "Used < instead of <= during merge comparison, silently swapping duplicate keys.", date: "2026-12-29" },
+      { id: 2, chapter: "Binary Search", tag: "Overflow", note: "Wrote (l + r) / 2 in C++20; switch to l + (r - l) / 2 for large indices.", date: "2026-12-27" },
+      { id: 3, chapter: "Sliding Window", tag: "Off-by-one", note: "Window length is r - l + 1, not r - l when both bounds are inclusive.", date: "2026-12-25" }
+    ];
+    function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function renderMistakes() {
+      const list = document.getElementById("mistakesList");
+      document.getElementById("mistakesCount").textContent = String(MISTAKES.length);
+      const filtered = MISTAKES.filter(m => state.mTag === "all" || m.tag === state.mTag);
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="padding:32px 16px;text-align:center;color:var(--ink-secondary)">No mistakes logged for <strong>${escHtml(state.mTag)}</strong>.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(m => `
+        <div class="mistake-row">
+          <div>
+            <div class="mistake-meta">
+              <strong style="color:var(--ink)">${escHtml(m.chapter)}</strong>
+              <span class="${m.tag === "Overflow" ? "tag-pill-err" : "tag-pill-warn"}">${escHtml(m.tag)}</span>
+              <span class="mistake-date">${escHtml(m.date)}</span>
+            </div>
+            <p class="mistake-note">${escHtml(m.note)}</p>
+          </div>
+          <button type="button" class="btn-outline" data-mdel="${m.id}">Resolved</button>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-mdel]").forEach(b => b.onclick = () => {
+        MISTAKES = MISTAKES.filter(m => m.id !== Number(b.dataset.mdel));
+        renderMistakes();
+      });
+    }
+    document.querySelectorAll("[data-mtag]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-mtag]").forEach(x => { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      state.mTag = b.dataset.mtag;
+      renderMistakes();
+    });
+    document.getElementById("mistakeForm").onsubmit = (e) => {
+      e.preventDefault();
+      const ch = document.getElementById("mChapter").value.trim();
+      const tag = document.getElementById("mTag").value;
+      const note = document.getElementById("mNote").value.trim();
+      if (!ch || !note) return;
+      MISTAKES.unshift({ id: Date.now(), chapter: ch, tag, note, date: "2026-12-30" });
+      e.target.reset();
+      renderMistakes();
+    };
+
+    /* Init */
+    applyTheme(state.theme);
+    renderTopics();
+    renderStep();
+    renderSheet();
+    renderMistakes();
+    updateHubSheetProgress();
+  </script>
+</body>
+</html>

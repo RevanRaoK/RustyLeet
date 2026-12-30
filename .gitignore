@@ -1,0 +1,38 @@
+# Rust / Cargo
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# Local databases & runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Compiled snippet artifacts & temp runs
+/snippets/**/a.out
+/snippets/**/*.class
+/snippets/**/*.o
+/snippets/**/build/
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Temporary scratch
+/tmp/
+*.log

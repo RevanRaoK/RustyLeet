@@ -1,0 +1,295 @@
+{
+  "name": "rustyleet-icons",
+  "style": "rustyleet-outline",
+  "framework": "svg",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "rustyleet-mark",
+      "label": "RustyLeet Mark",
+      "group": "brand",
+      "tags": [
+        "logo",
+        "brand",
+        "code"
+      ],
+      "component": "RustyleetMarkIcon"
+    },
+    {
+      "name": "hub",
+      "label": "Study Hub",
+      "group": "navigation",
+      "tags": [
+        "home",
+        "dashboard",
+        "overview"
+      ],
+      "component": "HubIcon"
+    },
+    {
+      "name": "topics",
+      "label": "Topics",
+      "group": "navigation",
+      "tags": [
+        "grid",
+        "catalog",
+        "modules"
+      ],
+      "component": "TopicsIcon"
+    },
+    {
+      "name": "lesson",
+      "label": "Lesson",
+      "group": "navigation",
+      "tags": [
+        "book",
+        "read",
+        "guide"
+      ],
+      "component": "LessonIcon"
+    },
+    {
+      "name": "sheet",
+      "label": "DSA Sheet",
+      "group": "navigation",
+      "tags": [
+        "table",
+        "problems",
+        "roadmap"
+      ],
+      "component": "SheetIcon"
+    },
+    {
+      "name": "sidebar-toggle",
+      "label": "Toggle Sidebar",
+      "group": "navigation",
+      "tags": [
+        "panel",
+        "drawer",
+        "collapse"
+      ],
+      "component": "SidebarToggleIcon"
+    },
+    {
+      "name": "chevron-right",
+      "label": "Expand",
+      "group": "navigation",
+      "tags": [
+        "chevron",
+        "next",
+        "open"
+      ],
+      "component": "ChevronRightIcon"
+    },
+    {
+      "name": "chevron-left",
+      "label": "Previous Item",
+      "group": "navigation",
+      "tags": [
+        "chevron",
+        "back",
+        "prev"
+      ],
+      "component": "ChevronLeftIcon"
+    },
+    {
+      "name": "arrow-right",
+      "label": "Forward",
+      "group": "navigation",
+      "tags": [
+        "arrow",
+        "next",
+        "continue"
+      ],
+      "component": "ArrowRightIcon"
+    },
+    {
+      "name": "arrow-left",
+      "label": "Back",
+      "group": "navigation",
+      "tags": [
+        "arrow",
+        "previous"
+      ],
+      "component": "ArrowLeftIcon"
+    },
+    {
+      "name": "external-link",
+      "label": "External Judge",
+      "group": "navigation",
+      "tags": [
+        "link",
+        "redirect",
+        "leetcode",
+        "open"
+      ],
+      "component": "ExternalLinkIcon"
+    },
+    {
+      "name": "search",
+      "label": "Search",
+      "group": "controls",
+      "tags": [
+        "find",
+        "filter",
+        "lookup"
+      ],
+      "component": "SearchIcon"
+    },
+    {
+      "name": "sun",
+      "label": "Light Mode",
+      "group": "controls",
+      "tags": [
+        "theme",
+        "day",
+        "bright"
+      ],
+      "component": "SunIcon"
+    },
+    {
+      "name": "moon",
+      "label": "Dark Mode",
+      "group": "controls",
+      "tags": [
+        "theme",
+        "night"
+      ],
+      "component": "MoonIcon"
+    },
+    {
+      "name": "play",
+      "label": "Play Trace",
+      "group": "lab",
+      "tags": [
+        "start",
+        "animate",
+        "run"
+      ],
+      "component": "PlayIcon"
+    },
+    {
+      "name": "pause",
+      "label": "Pause Trace",
+      "group": "lab",
+      "tags": [
+        "stop",
+        "hold"
+      ],
+      "component": "PauseIcon"
+    },
+    {
+      "name": "reset",
+      "label": "Reset Trace",
+      "group": "lab",
+      "tags": [
+        "restart",
+        "rewind",
+        "undo"
+      ],
+      "component": "ResetIcon"
+    },
+    {
+      "name": "terminal-run",
+      "label": "Run Locally",
+      "group": "lab",
+      "tags": [
+        "compile",
+        "execute",
+        "cli",
+        "gcc"
+      ],
+      "component": "TerminalRunIcon"
+    },
+    {
+      "name": "speed-gauge",
+      "label": "Playback Speed",
+      "group": "lab",
+      "tags": [
+        "fast",
+        "rate",
+        "tempo"
+      ],
+      "component": "SpeedGaugeIcon"
+    },
+    {
+      "name": "check",
+      "label": "Done",
+      "group": "status",
+      "tags": [
+        "complete",
+        "solved",
+        "pass"
+      ],
+      "component": "CheckIcon"
+    },
+    {
+      "name": "circle-todo",
+      "label": "Not Started",
+      "group": "status",
+      "tags": [
+        "pending",
+        "unsolved",
+        "empty"
+      ],
+      "component": "CircleTodoIcon"
+    },
+    {
+      "name": "warning-pitfall",
+      "label": "Common Pitfall",
+      "group": "status",
+      "tags": [
+        "alert",
+        "edge-case",
+        "mistake",
+        "advanced"
+      ],
+      "component": "WarningPitfallIcon"
+    },
+    {
+      "name": "shield-local",
+      "label": "Local Runner Notice",
+      "group": "status",
+      "tags": [
+        "security",
+        "unsandboxed",
+        "offline"
+      ],
+      "component": "ShieldLocalIcon"
+    },
+    {
+      "name": "repeat-twice",
+      "label": "Solve Twice",
+      "group": "pedagogy",
+      "tags": [
+        "spaced-repetition",
+        "queue",
+        "review"
+      ],
+      "component": "RepeatTwiceIcon"
+    },
+    {
+      "name": "flame-streak",
+      "label": "Practice Streak",
+      "group": "pedagogy",
+      "tags": [
+        "streak",
+        "daily",
+        "heatmap",
+        "combo"
+      ],
+      "component": "FlameStreakIcon"
+    },
+    {
+      "name": "clock-read",
+      "label": "Read Time",
+      "group": "pedagogy",
+      "tags": [
+        "duration",
+        "minutes",
+        "pace"
+      ],
+      "component": "ClockReadIcon"
+    }
+  ]
+}

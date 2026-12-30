@@ -1,0 +1,67 @@
+{
+  "name": "rustyleet-outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "stroke": { "width": 1.8, "linecap": "round", "linejoin": "round" },
+  "radius": { "outer": 2.5, "inner": 1.2 },
+  "prefix": "rl",
+  "tones": {
+    "line": { "fallback": "currentColor", "fallbackOpacity": 1 }
+  },
+  "palette": {
+    "light": {
+      "default":  { "line": { "hex": "#4B4640", "token": "--ink-secondary" } },
+      "hover":    { "line": { "hex": "#1A1A1A", "token": "--ink" } },
+      "active":   { "line": { "hex": "#B42B18", "token": "--accent" } },
+      "disabled": { "line": { "hex": "#A8A29A" } }
+    },
+    "dark": {
+      "default":  { "line": { "hex": "#BEB9B2", "token": "--ink-secondary" } },
+      "hover":    { "line": { "hex": "#F4F1EC", "token": "--ink" } },
+      "active":   { "line": { "hex": "#F0715E", "token": "--accent-text" } },
+      "disabled": { "line": { "hex": "#5E5A55" } }
+    }
+  },
+  "sizes": [16, 20, 24],
+  "darkMode": "class",
+  "darkSelector": [".dark", "[data-theme=\"dark\"]"],
+  "rendering": "geometricPrecision",
+  "primaryCheck": true,
+  "context": {
+    "font": "\"IBM Plex Sans\", \"Inter\", system-ui, sans-serif",
+    "radius": 9,
+    "brand": "#BF2E1A",
+    "onBrand": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "sidebar": "#EDEAE5",
+    "text": "#1A1A1A",
+    "border": "#DAD4CC",
+    "surfaceDark": "#232323",
+    "sidebarDark": "#121212",
+    "textDark": "#F4F1EC",
+    "borderDark": "#353535"
+  },
+  "rationale": [
+    {
+      "decision": "outline style, 1.8 stroke, round caps & joins",
+      "because": "Matches the existing 1.8px inline UI stroke weight in rustyleet-ui-mockup.html and keeps dense IDE toolbars crisp at 16px.",
+      "source": "mockups/rustyleet-ui-mockup.html"
+    },
+    {
+      "decision": "outer radius 2.5, inner radius 1.2",
+      "because": "Harmonizes with RustyLeet's UI radius scale (6px xs / 9px sm / 12px md) on a 24px grid.",
+      "source": "mockups/rustyleet-ui-mockup.html"
+    },
+    {
+      "decision": "Full Dota 2 palette tokens (light + dark)",
+      "because": "Locked brand theme: Ancient Slate (#181818/#232323), Dota Red (#BF2E1A/#F0715E), Radiant Gold (#E7A34B), and matching light paper (#F6F4F1/#FFFFFF/#B42B18).",
+      "source": "mockups/rustyleet-ui-mockup.html"
+    },
+    {
+      "decision": "Standalone SVG output (currentColor + hex)",
+      "because": "Directly consumed by native Rust gpui svg().path(...) assets as well as the HTML visual mockup and review catalog.",
+      "source": "design direction"
+    }
+  ]
+}
