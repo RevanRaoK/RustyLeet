@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "n_0",
+      "stdin": "0\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "n_1",
+      "stdin": "1\n",
+      "expected_stdout": "1\n"
+    },
+    {
+      "name": "n_2",
+      "stdin": "2\n",
+      "expected_stdout": "1\n"
+    },
+    {
+      "name": "n_5",
+      "stdin": "5\n",
+      "expected_stdout": "5\n"
+    },
+    {
+      "name": "n_10",
+      "stdin": "10\n",
+      "expected_stdout": "55\n"
+    },
+    {
+      "name": "n_20",
+      "stdin": "20\n",
+      "expected_stdout": "6765\n"
+    },
+    {
+      "name": "n_40",
+      "stdin": "40\n",
+      "expected_stdout": "102334155\n"
+    },
+    {
+      "name": "n_50",
+      "stdin": "50\n",
+      "expected_stdout": "12586269025\n"
+    }
+  ]
+}

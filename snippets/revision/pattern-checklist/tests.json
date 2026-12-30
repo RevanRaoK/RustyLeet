@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n\n5\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_hit",
+      "stdin": "1\n8\n8\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_miss_low",
+      "stdin": "1\n8\n5\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_miss_high",
+      "stdin": "1\n8\n9\n",
+      "expected_stdout": "1\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "7\n1 3 5 5 5 8 9\n5\n",
+      "expected_stdout": "2\n"
+    },
+    {
+      "name": "all_less",
+      "stdin": "5\n-9 -7 -3 -1 0\n4\n",
+      "expected_stdout": "5\n"
+    },
+    {
+      "name": "all_greater",
+      "stdin": "5\n2 4 6 8 10\n1\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "negatives",
+      "stdin": "6\n-10 -8 -8 -2 0 5\n-8\n",
+      "expected_stdout": "1\n"
+    }
+  ]
+}

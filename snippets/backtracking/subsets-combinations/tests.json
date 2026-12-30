@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\n7\n",
+      "expected_stdout": "\n7\n"
+    },
+    {
+      "name": "pair_unsorted",
+      "stdin": "2\n9 -2\n",
+      "expected_stdout": "\n-2\n-2 9\n9\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "5\n4 2 4 2 4\n",
+      "expected_stdout": "\n2\n2 4\n4\n"
+    },
+    {
+      "name": "negatives",
+      "stdin": "3\n0 -1 1\n",
+      "expected_stdout": "\n-1\n-1 0\n-1 0 1\n-1 1\n0\n0 1\n1\n"
+    },
+    {
+      "name": "all_duplicates",
+      "stdin": "6\n5 5 5 5 5 5\n",
+      "expected_stdout": "\n5\n"
+    },
+    {
+      "name": "four_values",
+      "stdin": "4\n3 1 4 2\n",
+      "expected_stdout": "\n1\n1 2\n1 2 3\n1 2 3 4\n1 2 4\n1 3\n1 3 4\n1 4\n2\n2 3\n2 3 4\n2 4\n3\n3 4\n4\n"
+    }
+  ]
+}

@@ -1,0 +1,1000 @@
+{
+  "kind": "grid_2d",
+  "steps": [
+    {
+      "active": [
+        [
+          0,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 80,
+        "cpp": 62,
+        "java": 68,
+        "py": 40
+      },
+      "narration": "Start at (0,0); moves are tried in right, down, left, up order.",
+      "path": [
+        [
+          0,
+          0
+        ]
+      ],
+      "step_index": 0,
+      "variables": {
+        "cols": 3,
+        "path_length": 1,
+        "rows": 3
+      },
+      "visited": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          0,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 20,
+        "cpp": 20,
+        "java": 20,
+        "py": 13
+      },
+      "narration": "At (0,0), legal unvisited neighbors are (0,1) (1,0).",
+      "path": [
+        [
+          0,
+          0
+        ]
+      ],
+      "step_index": 1,
+      "variables": {
+        "c": 0,
+        "candidate_count": 2,
+        "r": 0
+      },
+      "visited": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          0,
+          1
+        ]
+      ],
+      "frontier": [],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 27,
+        "cpp": 24,
+        "java": 27,
+        "py": 16
+      },
+      "narration": "Step into (0,1); push it onto the current path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "step_index": 2,
+      "variables": {
+        "c": 1,
+        "path_length": 2,
+        "r": 0
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          0,
+          1
+        ]
+      ],
+      "frontier": [],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 20,
+        "cpp": 20,
+        "java": 20,
+        "py": 13
+      },
+      "narration": "At (0,1), legal unvisited neighbors are none.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "step_index": 3,
+      "variables": {
+        "c": 1,
+        "candidate_count": 0,
+        "r": 0
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          0,
+          1
+        ]
+      ],
+      "frontier": [],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 31,
+        "java": 34,
+        "py": 21
+      },
+      "narration": "Every direction from (0,1) failed; return false.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "step_index": 4,
+      "variables": {
+        "c": 1,
+        "r": 0
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          0,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 28,
+        "java": 32,
+        "py": 19
+      },
+      "narration": "Backtrack from (0,1) to (0,0); try the next direction.",
+      "path": [
+        [
+          0,
+          0
+        ]
+      ],
+      "step_index": 5,
+      "variables": {
+        "c": 0,
+        "path_length": 1,
+        "r": 0
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          1,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          0
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 27,
+        "cpp": 24,
+        "java": 27,
+        "py": 16
+      },
+      "narration": "Step into (1,0); push it onto the current path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "step_index": 6,
+      "variables": {
+        "c": 0,
+        "path_length": 2,
+        "r": 1
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          1,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          0
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 20,
+        "cpp": 20,
+        "java": 20,
+        "py": 13
+      },
+      "narration": "At (1,0), legal unvisited neighbors are (2,0).",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "step_index": 7,
+      "variables": {
+        "c": 0,
+        "candidate_count": 1,
+        "r": 1
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          1
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 27,
+        "cpp": 24,
+        "java": 27,
+        "py": 16
+      },
+      "narration": "Step into (2,0); push it onto the current path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "step_index": 8,
+      "variables": {
+        "c": 0,
+        "path_length": 3,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          0
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          1
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 20,
+        "cpp": 20,
+        "java": 20,
+        "py": 13
+      },
+      "narration": "At (2,0), legal unvisited neighbors are (2,1).",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "step_index": 9,
+      "variables": {
+        "c": 0,
+        "candidate_count": 1,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          1
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 27,
+        "cpp": 24,
+        "java": 27,
+        "py": 16
+      },
+      "narration": "Step into (2,1); push it onto the current path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "step_index": 10,
+      "variables": {
+        "c": 1,
+        "path_length": 4,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          1
+        ]
+      ],
+      "frontier": [
+        [
+          2,
+          2
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 20,
+        "cpp": 20,
+        "java": 20,
+        "py": 13
+      },
+      "narration": "At (2,1), legal unvisited neighbors are (2,2).",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "step_index": 11,
+      "variables": {
+        "c": 1,
+        "candidate_count": 1,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          2
+        ]
+      ],
+      "frontier": [
+        [
+          1,
+          2
+        ]
+      ],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 27,
+        "cpp": 24,
+        "java": 27,
+        "py": 16
+      },
+      "narration": "Step into (2,2); push it onto the current path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "step_index": 12,
+      "variables": {
+        "c": 2,
+        "path_length": 5,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "active": [
+        [
+          2,
+          2
+        ]
+      ],
+      "frontier": [],
+      "grid": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "line_map": {
+        "c": 9,
+        "cpp": 10,
+        "java": 12,
+        "py": 7
+      },
+      "narration": "Reached target (2,2); unwind with this path.",
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "step_index": 13,
+      "variables": {
+        "c": 2,
+        "path_length": 5,
+        "r": 2
+      },
+      "visited": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

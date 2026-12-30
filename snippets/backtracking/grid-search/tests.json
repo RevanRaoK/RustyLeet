@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "single_open",
+      "stdin": "1 1\n0\n",
+      "expected_stdout": "(0,0)\n"
+    },
+    {
+      "name": "single_blocked",
+      "stdin": "1 1\n1\n",
+      "expected_stdout": "no path\n"
+    },
+    {
+      "name": "straight_row",
+      "stdin": "1 4\n0 0 0 0\n",
+      "expected_stdout": "(0,0) (0,1) (0,2) (0,3)\n"
+    },
+    {
+      "name": "requires_backtrack",
+      "stdin": "3 3\n0 0 1\n0 1 0\n0 0 0\n",
+      "expected_stdout": "(0,0) (1,0) (2,0) (2,1) (2,2)\n"
+    },
+    {
+      "name": "no_path",
+      "stdin": "3 3\n0 1 0\n1 1 0\n0 0 0\n",
+      "expected_stdout": "no path\n"
+    },
+    {
+      "name": "start_blocked",
+      "stdin": "2 2\n1 0\n0 0\n",
+      "expected_stdout": "no path\n"
+    },
+    {
+      "name": "open_3x3",
+      "stdin": "3 3\n0 0 0\n0 0 0\n0 0 0\n",
+      "expected_stdout": "(0,0) (0,1) (0,2) (1,2) (2,2)\n"
+    },
+    {
+      "name": "maze_4x5",
+      "stdin": "4 5\n0 0 0 1 0\n1 1 0 1 0\n0 0 0 0 0\n0 1 1 1 0\n",
+      "expected_stdout": "(0,0) (0,1) (0,2) (1,2) (2,2) (2,3) (2,4) (3,4)\n"
+    }
+  ]
+}

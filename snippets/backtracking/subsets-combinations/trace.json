@@ -1,0 +1,1406 @@
+{
+  "kind": "recursion_tree",
+  "steps": [
+    {
+      "active": null,
+      "call_stack": [],
+      "frames": [],
+      "line_map": {
+        "c": 72,
+        "cpp": 44,
+        "java": 45,
+        "py": 22
+      },
+      "narration": "Start subset enumeration for sorted values [1, 2, 3].",
+      "step_index": 0,
+      "variables": {
+        "n": 3,
+        "values": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset []; emit it, then branch on indices at least 0.",
+      "step_index": 1,
+      "variables": {
+        "start": 0,
+        "subset_size": 0,
+        "subsets_seen": 1
+      }
+    },
+    {
+      "active": 1,
+      "call_stack": [
+        0,
+        1
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [1]; emit it, then branch on indices at least 1.",
+      "step_index": 2,
+      "variables": {
+        "start": 1,
+        "subset_size": 1,
+        "subsets_seen": 2
+      }
+    },
+    {
+      "active": 2,
+      "call_stack": [
+        0,
+        1,
+        2
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [1, 2]; emit it, then branch on indices at least 2.",
+      "step_index": 3,
+      "variables": {
+        "start": 2,
+        "subset_size": 2,
+        "subsets_seen": 3
+      }
+    },
+    {
+      "active": 3,
+      "call_stack": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [1, 2, 3]; emit it, then branch on indices at least 3.",
+      "step_index": 4,
+      "variables": {
+        "start": 3,
+        "subset_size": 3,
+        "subsets_seen": 4
+      }
+    },
+    {
+      "active": 2,
+      "call_stack": [
+        0,
+        1,
+        2
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [1, 2, 3]; its subtree emitted 0 subsets.",
+      "step_index": 5,
+      "variables": {
+        "start": 3,
+        "subset_size": 3,
+        "subtree_emitted": 0
+      }
+    },
+    {
+      "active": 1,
+      "call_stack": [
+        0,
+        1
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [1, 2]; its subtree emitted 1 subsets.",
+      "step_index": 6,
+      "variables": {
+        "start": 2,
+        "subset_size": 2,
+        "subtree_emitted": 1
+      }
+    },
+    {
+      "active": 4,
+      "call_stack": [
+        0,
+        1,
+        4
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [1, 3]; emit it, then branch on indices at least 3.",
+      "step_index": 7,
+      "variables": {
+        "start": 3,
+        "subset_size": 2,
+        "subsets_seen": 5
+      }
+    },
+    {
+      "active": 1,
+      "call_stack": [
+        0,
+        1
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [1, 3]; its subtree emitted 0 subsets.",
+      "step_index": 8,
+      "variables": {
+        "start": 3,
+        "subset_size": 2,
+        "subtree_emitted": 0
+      }
+    },
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [1]; its subtree emitted 3 subsets.",
+      "step_index": 9,
+      "variables": {
+        "start": 1,
+        "subset_size": 1,
+        "subtree_emitted": 3
+      }
+    },
+    {
+      "active": 5,
+      "call_stack": [
+        0,
+        5
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [2]; emit it, then branch on indices at least 2.",
+      "step_index": 10,
+      "variables": {
+        "start": 2,
+        "subset_size": 1,
+        "subsets_seen": 6
+      }
+    },
+    {
+      "active": 6,
+      "call_stack": [
+        0,
+        5,
+        6
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [2, 3]; emit it, then branch on indices at least 3.",
+      "step_index": 11,
+      "variables": {
+        "start": 3,
+        "subset_size": 2,
+        "subsets_seen": 7
+      }
+    },
+    {
+      "active": 5,
+      "call_stack": [
+        0,
+        5
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [2, 3]; its subtree emitted 0 subsets.",
+      "step_index": 12,
+      "variables": {
+        "start": 3,
+        "subset_size": 2,
+        "subtree_emitted": 0
+      }
+    },
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [2]; its subtree emitted 1 subsets.",
+      "step_index": 13,
+      "variables": {
+        "start": 2,
+        "subset_size": 1,
+        "subtree_emitted": 1
+      }
+    },
+    {
+      "active": 7,
+      "call_stack": [
+        0,
+        7
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[3]"
+          ],
+          "id": "f7",
+          "label": "dfs(start=3, cur=[3])",
+          "parent": 0,
+          "return_value": null,
+          "state": "active"
+        }
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 19,
+        "py": 9
+      },
+      "narration": "Visit node for subset [3]; emit it, then branch on indices at least 3.",
+      "step_index": 14,
+      "variables": {
+        "start": 3,
+        "subset_size": 1,
+        "subsets_seen": 8
+      }
+    },
+    {
+      "active": 0,
+      "call_stack": [
+        0
+      ],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": null,
+          "state": "active"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[3]"
+          ],
+          "id": "f7",
+          "label": "dfs(start=3, cur=[3])",
+          "parent": 0,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset [3]; its subtree emitted 0 subsets.",
+      "step_index": 15,
+      "variables": {
+        "start": 3,
+        "subset_size": 1,
+        "subtree_emitted": 0
+      }
+    },
+    {
+      "active": null,
+      "call_stack": [],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": "7 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[3]"
+          ],
+          "id": "f7",
+          "label": "dfs(start=3, cur=[3])",
+          "parent": 0,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 25,
+        "java": 24,
+        "py": 13
+      },
+      "narration": "Return from subset []; its subtree emitted 7 subsets.",
+      "step_index": 16,
+      "variables": {
+        "start": 0,
+        "subset_size": 0,
+        "subtree_emitted": 7
+      }
+    },
+    {
+      "active": null,
+      "call_stack": [],
+      "frames": [
+        {
+          "args": [
+            "start=0",
+            "cur=[]"
+          ],
+          "id": "f0",
+          "label": "dfs(start=0, cur=[])",
+          "parent": null,
+          "return_value": "7 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=1",
+            "cur=[1]"
+          ],
+          "id": "f1",
+          "label": "dfs(start=1, cur=[1])",
+          "parent": 0,
+          "return_value": "3 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[1, 2]"
+          ],
+          "id": "f2",
+          "label": "dfs(start=2, cur=[1, 2])",
+          "parent": 1,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 2, 3]"
+          ],
+          "id": "f3",
+          "label": "dfs(start=3, cur=[1, 2, 3])",
+          "parent": 2,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[1, 3]"
+          ],
+          "id": "f4",
+          "label": "dfs(start=3, cur=[1, 3])",
+          "parent": 1,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=2",
+            "cur=[2]"
+          ],
+          "id": "f5",
+          "label": "dfs(start=2, cur=[2])",
+          "parent": 0,
+          "return_value": "1 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[2, 3]"
+          ],
+          "id": "f6",
+          "label": "dfs(start=3, cur=[2, 3])",
+          "parent": 5,
+          "return_value": "0 emitted",
+          "state": "returned"
+        },
+        {
+          "args": [
+            "start=3",
+            "cur=[3]"
+          ],
+          "id": "f7",
+          "label": "dfs(start=3, cur=[3])",
+          "parent": 0,
+          "return_value": "0 emitted",
+          "state": "returned"
+        }
+      ],
+      "line_map": {
+        "c": 75,
+        "cpp": 45,
+        "java": 46,
+        "py": 22
+      },
+      "narration": "All 8 subsets emitted in lexicographic order; the empty subset comes first.",
+      "step_index": 17,
+      "variables": {
+        "subsets": 8
+      }
+    }
+  ]
+}
