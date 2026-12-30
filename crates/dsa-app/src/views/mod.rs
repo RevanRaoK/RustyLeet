@@ -1,3 +1,4 @@
 //! Feature views: Study Hub, Topics, Lesson, Sheet, Mistakes.
 
 pub mod hub;
+pub mod topics;

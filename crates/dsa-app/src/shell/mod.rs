@@ -21,6 +21,7 @@ use crate::keymap::{
 use crate::state::{Route, SheetFilter, SplitRatio};
 use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
 use crate::views::hub::HeatmapFocus;
+use crate::views::topics::TopicFilterState;
 
 pub mod quick_ref;
 pub mod sidebar;
@@ -172,6 +173,8 @@ pub struct RustyLeetApp {
     pub(crate) split_ratio: SplitRatio,
     pub(crate) lesson: Option<LessonDoc>,
     pub(crate) sheet_filter: SheetFilter,
+    pub(crate) topics_filter: TopicFilterState,
+    pub(crate) topics_search_handle: FocusHandle,
     pub(crate) mistakes_query: String,
     pub(crate) toasts: Vec<String>,
     pub(crate) errors: Vec<String>,
@@ -205,6 +208,8 @@ impl RustyLeetApp {
             split_ratio: data.prefs.split_ratio,
             lesson: None,
             sheet_filter: SheetFilter::default(),
+            topics_filter: TopicFilterState::default(),
+            topics_search_handle: cx.focus_handle(),
             mistakes_query: String::new(),
             toasts: Vec::new(),
             errors: Vec::new(),
@@ -314,7 +319,7 @@ impl RustyLeetApp {
     fn render_current_view(&mut self, tokens: &ThemeTokens, cx: &mut Context<Self>) -> AnyElement {
         match self.route {
             Route::Hub => self.render_hub(tokens, cx),
-            Route::Topics => placeholder_view(tokens, "Topics", "The topic catalog will appear here."),
+            Route::Topics => self.render_topics(tokens, cx),
             Route::Sheet => placeholder_view(
                 tokens,
                 "DSA Sheet",

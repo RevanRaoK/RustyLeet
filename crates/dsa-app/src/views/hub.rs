@@ -13,8 +13,8 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, FontWeight, KeyDownEvent, Role, SharedString, div, px,
-    relative, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, ElementId, FontWeight, KeyDownEvent, Role, SharedString,
+    div, px, relative, rgb, svg,
 };
 
 use crate::keymap::{CONTEXT_HEATMAP, HeatmapDown, HeatmapLeft, HeatmapRight, HeatmapUp};
@@ -79,7 +79,7 @@ fn sanitize_pct(value: f32) -> u32 {
     }
 }
 
-fn round_percent(completed: usize, total: usize) -> u32 {
+pub(crate) fn round_percent(completed: usize, total: usize) -> u32 {
     if total == 0 {
         0
     } else {
@@ -842,7 +842,7 @@ impl RustyLeetApp {
     }
 }
 
-fn card(tokens: &ThemeTokens) -> Div {
+pub(crate) fn card(tokens: &ThemeTokens) -> Div {
     div()
         .flex()
         .flex_col()
@@ -853,8 +853,8 @@ fn card(tokens: &ThemeTokens) -> Div {
         .p(px(20.))
 }
 
-fn progress_bar(
-    id: &'static str,
+pub(crate) fn progress_bar(
+    id: impl Into<ElementId>,
     label: impl Into<SharedString>,
     pct: u32,
     tokens: &ThemeTokens,
