@@ -295,7 +295,7 @@ runs zero times.
 Open the **Sheet** tab and filter by chapter `strings/prefix-hashing` or tags
 such as `hashing`, `string`, and `binary-search`.
 
-- Implement double prefix hashing in all four languages and run the seven
+- Implement double prefix hashing in all four languages and run the six
   cases in `tests.json`, including empty input, repeated blocks, and length
   mismatches.
 - Solve "longest duplicate substring" by binary-searching the length and

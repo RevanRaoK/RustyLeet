@@ -273,7 +273,7 @@ string matches the definition of RLE.
 Open the **Sheet** tab and filter by chapter `strings/string-basics` or tags
 such as `string` and `two-pointers`.
 
-- Implement run-length encoding in all four languages and confirm the six
+- Implement run-length encoding in all four languages and confirm the seven
   cases in `tests.json`, including empty input, all-same characters, and the
   multi-digit `z12` output.
 - Write the decoder: parse each character and its decimal count, and verify

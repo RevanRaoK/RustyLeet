@@ -241,7 +241,7 @@ zero. The bounded loop also guarantees `prefix` indices stay within
 Open the **Sheet** tab and filter by chapter `arrays/prefix-sum` or tags such
 as `prefix-sum` and `range-query`.
 
-- Implement prefix sums from memory in all four languages and confirm the six
+- Implement prefix sums from memory in all four languages and confirm the seven
   cases in `tests.json`, including the empty array and the 5-billion sum.
 - Turn the same table into a range counter: given a binary array, answer how
   many ones appear in `[l, r)` with one subtraction.

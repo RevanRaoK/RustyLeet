@@ -282,7 +282,7 @@ Open the **Sheet** tab and filter by chapter `two-pointers/opposite-ends` or
 tags such as `two-pointers` and `sorted-array`.
 
 - Implement pair-sum on a sorted array in all four languages and confirm the
-  six cases in `tests.json`, including duplicates and negative targets.
+  seven cases in `tests.json`, including duplicates and negative targets.
 - Extend the routine to count *all* pairs summing to the target. When a match
   is found, count duplicate runs at both ends before moving both pointers.
 - Solve the three-sum problem by fixing one index and running this convergent

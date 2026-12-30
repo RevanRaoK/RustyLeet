@@ -36,12 +36,15 @@ or more shrink steps highlight the outgoing left cell and deduct it. Finally a
 check step highlights the current valid window and compares its length with
 `best`.
 
-Follow the critical moment at `r = 3`. Expanding adds `2`, taking the sum from
-`6` to `8`. The shrink step drops `a[0] = 2`, returning the sum to `6` with
-`l = 1`; the window `[1, 3]` has length 3 and ties the earlier best `[0, 2]`.
-The strict comparison keeps the earliest best, so the answer remains
-`3 0`. Later `r = 5` shrinks twice more, first dropping `1` and then `3`, and
-the maximum length never exceeds 3. The trace has 17 steps.
+Follow the critical moments at `r = 3`, `r = 4`, and `r = 5`. At `r = 3`,
+expanding adds `2`, taking the sum from `6` to `8`; the shrink step drops
+`a[0] = 2`, returning the sum to `6` with `l = 1`, and window `[1, 3]` has
+length 3, tying the earlier best `[0, 2]`. At `r = 4`, one shrink drops
+`a[1] = 1` (sum `7 → 6`, `l = 2`, window `[2, 4]`, length 3). At `r = 5`, one
+shrink drops `a[2] = 3` (sum `7 → 4`, `l = 3`, window `[3, 5]`, length 3). The
+strict comparison keeps the earliest best, so the answer remains `3 0`, and
+the maximum length never exceeds 3. The trace has 17 steps across three
+single-shrink steps at `r = 3`, `r = 4`, and `r = 5`.
 
 ## Brute Force: Enumerate Every Start and End
 
@@ -242,8 +245,8 @@ window starts at the smallest valid `left`, has length `right - left + 1`,
 and is at least as long as every other valid window ending at `right`. Taking
 the strict maximum over all `right` gives the global optimal length, and
 keeping the first occurrence gives the smallest starting index among ties.
-Phase-three pointers both stay within `[0, n]`, and each element is added
-once and removed at most once, so total work is `O(n)`.
+Both pointers stay within `[0, n]`, and each element is added once and
+removed at most once, so total work is `O(n)`.
 :::
 
 ## Edge Cases and Common Mistakes
@@ -292,13 +295,15 @@ total count:
 
 ```text
 count_at_most_k(a, k):
+    if k < 0:
+        return 0
     left = 0
     distinct = 0
     freq = map()
     answer = 0
     for right from 0 to n - 1:
         freq[a[right]] += 1
-        if freq[a[right]] == 1 and k >= 0:
+        if freq[a[right]] == 1:
             distinct += 1
         while distinct > k:
             freq[a[left]] -= 1
@@ -328,9 +333,12 @@ exactly_k(a, k) = count_at_most_k(a, k) - count_at_most_k(a, k - 1)
 
 Every subarray with at most `K` distinct values either has at most `K - 1`
 distinct values or has exactly `K`; the difference isolates the latter. Handle
-`K = 0` carefully: a non-empty subarray can only have at most zero distinct
-values if the array itself is empty, so `count_at_most_k(a, 0)` should return
-`0` for non-empty arrays and the formula still works for `K >= 1`.
+`K = 0` explicitly: every non-empty subarray has at least one distinct value,
+so `count_at_most_k(a, 0)` is `0` for every input array. The loop still works
+because `distinct > 0` shrinks `left` past `right`, adding
+`right - (right + 1) + 1 = 0` each step; guard negative `K` with the early
+return shown above. The subtraction formula then works for all `K >= 0`
+(`exactly_0` is also `0` for non-empty subarrays).
 
 Other at-most-`K` variants reuse the identical loop: at most `K` zeros in a
 binary array, at most `K` vowels in a string, or at most `K` replacements to

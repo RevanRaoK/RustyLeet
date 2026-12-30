@@ -15,7 +15,7 @@ OP_LINES: dict[str, dict[str, int]] = {
     "count": {"cpp": 19, "c": 23, "py": 12, "java": 28},
     "check": {"cpp": 22, "c": 26, "py": 14, "java": 31},
     "found": {"cpp": 23, "c": 27, "py": 15, "java": 32},
-    "done": {"cpp": 27, "c": 32, "py": 17, "java": 36},
+    "done": {"cpp": 24, "c": 29, "py": 16, "java": 33},
 }
 
 
