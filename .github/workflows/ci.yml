@@ -119,6 +119,43 @@ jobs:
           fi
           grep -q "smoke ok" smoke.log
 
+      - name: Build release app
+        run: cargo build --release -p dsa-app
+
+      - name: Install Linux packaging tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            dpkg-dev rpm fakeroot file desktop-file-utils wget
+          command -v dpkg-deb
+          command -v rpmbuild
+
+      - name: Package Linux artifacts
+        run: scripts/package_linux.sh
+
+      - name: Verify Linux artifacts
+        run: |
+          set -euo pipefail
+          ls -l dist/RustyLeet-*-x86_64.AppImage dist/RustyLeet-*-x86_64.deb dist/RustyLeet-*-x86_64.rpm
+          deb="$(ls dist/RustyLeet-*-x86_64.deb | head -n1)"
+          rpm_file="$(ls dist/RustyLeet-*-x86_64.rpm | head -n1)"
+          appimage="$(ls dist/RustyLeet-*-x86_64.AppImage | head -n1)"
+          dpkg-deb -c "$deb" | grep -q 'opt/rustyleet/RustyLeet'
+          dpkg-deb -c "$deb" | grep -q 'opt/rustyleet/content/curriculum.json'
+          rpm -qpl "$rpm_file" | grep -q '/opt/rustyleet/RustyLeet'
+          file "$appimage" | grep -q 'ELF'
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustyleet-linux-x86_64
+          path: |
+            dist/RustyLeet-*.AppImage
+            dist/RustyLeet-*.deb
+            dist/RustyLeet-*.rpm
+          if-no-files-found: error
+
   macos:
     name: macOS (${{ matrix.target }})
     runs-on: macos-latest

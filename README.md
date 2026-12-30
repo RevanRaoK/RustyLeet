@@ -48,7 +48,7 @@ RustyLeet/
 │   ├── brand/          # Hero app logo SVG (rustyleet-logo.svg) & monochrome mark
 │   └── fonts/          # Bundled offline OFL fonts (Bricolage Grotesque, IBM Plex Sans, JetBrains Mono)
 ├── mockups/            # Approved interactive HTML visual reference (Full Dota 2)
-├── scripts/            # verify_chapter.sh, verify_sheet.py, package_macos.sh
+├── scripts/            # verify_chapter.sh, verify_sheet.py, package_macos.sh, package_linux.sh
 ├── wix/                # WiX v3 template metadata for the Windows MSI (cargo-wix)
 └── docs/superpowers/   # Design specification
 ```
@@ -82,7 +82,9 @@ cargo run -p dsa-app -- --smoke
 DSA_CONTENT_DIR=/path/to/rustyleet-data cargo run -p dsa-app
 ```
 
-The app loads `content/curriculum.json`, `content/topics.json`, `sheet/problems.json`, lesson Markdown, snippets, icons, and assets from the resolved data root (repo root during development, the macOS `Contents/Resources` directory in the `.app` bundle, or beside `RustyLeet.exe` on Windows). Set `DSA_CONTENT_DIR` to override the root; if no valid root is found, bootstrap exits with an actionable path error. Bundled fonts are compiled into the binary.
+The app loads `content/curriculum.json`, `content/topics.json`, `sheet/problems.json`, lesson Markdown, snippets, icons, and assets from the resolved data root (repo root during development, the macOS `Contents/Resources` directory in the `.app` bundle, `/opt/rustyleet` in Linux packages, or beside `RustyLeet.exe` on Windows). Set `DSA_CONTENT_DIR` to override the root; if no valid root is found, bootstrap exits with an actionable path error. Bundled fonts are compiled into the binary.
+
+Set `RUSTYLEET_REDUCED_MOTION=1` (also accepts `true` or `yes`) to request reduced motion. GPUI has no CSS media query, so RustyLeet reads this environment variable; its visualizers and trace playback already update through crisp state swaps with no transform, movement, or scale jumps, so the flag is reserved while those updates stay crisp either way.
 
 ## Verification & CI
 
@@ -97,7 +99,7 @@ python3 scripts/verify_sheet.py                # schema + live URL check
 
 The GitHub Actions matrix in `.github/workflows/ci.yml` has three jobs:
 
-- **Ubuntu:** installs GCC, Clang with ASan/UBSan runtime, Python 3, JDK, Xvfb, and Mesa `lavapipe`; runs `cargo fmt --check`, Clippy, workspace tests, `scripts/verify_chapter.sh` for every chapter in `content/curriculum.json` (both GCC and Clang, including sanitizer debug passes), the online `verify_sheet.py`, and a headless `dsa-app --smoke` run under Xvfb with `VK_ICD_FILENAMES` pointing at the lavapipe ICD.
+- **Ubuntu:** installs GCC, Clang with ASan/UBSan runtime, Python 3, JDK, Xvfb, and Mesa `lavapipe`; runs `cargo fmt --check`, Clippy, workspace tests, `scripts/verify_chapter.sh` for every chapter in `content/curriculum.json` (both GCC and Clang, including sanitizer debug passes), the online `verify_sheet.py`, and a headless `dsa-app --smoke` run under Xvfb with `VK_ICD_FILENAMES` pointing at the lavapipe ICD. It then builds the release app, runs `scripts/package_linux.sh` to produce `.AppImage`, `.deb`, and `.rpm` artifacts under `dist/` (each bundling the binary beside `content/`, `snippets/`, `sheet/`, `assets/`, and `icons/`), verifies their contents, and uploads them as workflow artifacts.
 - **macOS:** builds for `aarch64-apple-darwin` and `x86_64-apple-darwin`, runs `cargo test --workspace`, and runs `scripts/package_macos.sh <target>` to assemble `dist/RustyLeet.app` (manual bundle with bundled data dirs in `Contents/Resources`, optional `AppIcon.icns` generated only when conversion tools exist) and `dist/RustyLeet.dmg` via `hdiutil`; the job mounts the DMG and verifies the bundled resources.
 - **Windows:** runs `cargo fmt --check`, Clippy, workspace tests, `python scripts/verify_sheet.py --offline`, builds the release binary, harvests the data folders with `heat.exe`, and builds a WiX v3 MSI via `cargo-wix` using `wix/main.wxs` (installs `RustyLeet.exe` plus `content`, `snippets`, `sheet`, `assets`, `icons` beside it).
 
@@ -112,7 +114,7 @@ VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json \
 
 ## Current Status
 
-v1 is implemented: the 5-crate Cargo workspace (`dsa-core`, `dsa-content`, `dsa-runner`, `dsa-storage`, `dsa-app`), the native GPUI application shell (Study Hub, Topics, Lesson split-pane IDE with all six visualizers and local runner, Sheet, Mistake Log, Quick-Ref drawer, keyboard shortcuts, SQLite persistence, dark/light Full Dota 2 theme, accessibility roles, reduced-motion handling, `--smoke` mode), the complete 59-chapter Complete Course (excluding Competitive Programming / Vol 17) with original lessons, 4-language snippets, traces, and tests under `content/` and `snippets/`, and the validated 520-problem `sheet/problems.json` with free-first external links. Cross-platform CI and packaging config live in `.github/workflows/ci.yml`, `scripts/package_macos.sh`, and `wix/main.wxs`. See [AGENTS.md](AGENTS.md) and [docs/superpowers/specs/2026-12-30-rustyleet-design.md](docs/superpowers/specs/2026-12-30-rustyleet-design.md).
+v1 is implemented: the 5-crate Cargo workspace (`dsa-core`, `dsa-content`, `dsa-runner`, `dsa-storage`, `dsa-app`), the native GPUI application shell (Study Hub, Topics, Lesson split-pane IDE with all six visualizers and local runner, Sheet, Mistake Log, Quick-Ref drawer, keyboard shortcuts, SQLite persistence, dark/light Full Dota 2 theme, accessibility roles, reduced-motion handling, `--smoke` mode), the complete 59-chapter Complete Course (excluding Competitive Programming / Vol 17) with original lessons, 4-language snippets, traces, and tests under `content/` and `snippets/`, and the validated 520-problem `sheet/problems.json` with free-first external links. Cross-platform CI and packaging config live in `.github/workflows/ci.yml`, `scripts/package_linux.sh`, `scripts/package_macos.sh`, and `wix/main.wxs`. See [AGENTS.md](AGENTS.md) and [docs/superpowers/specs/2026-12-30-rustyleet-design.md](docs/superpowers/specs/2026-12-30-rustyleet-design.md).
 
 ## Previewing Design References
 
