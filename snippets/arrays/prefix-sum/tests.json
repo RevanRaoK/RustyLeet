@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty_array",
+      "stdin": "0\n1\n0 0\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_element",
+      "stdin": "1\n5\n3\n0 1\n1 1\n0 0\n",
+      "expected_stdout": "5\n0\n0\n"
+    },
+    {
+      "name": "negative_values",
+      "stdin": "5\n-4 3 -2 8 -1\n4\n0 5\n1 3\n3 4\n0 0\n",
+      "expected_stdout": "4\n1\n8\n0\n"
+    },
+    {
+      "name": "duplicates",
+      "stdin": "6\n2 2 2 2 2 2\n4\n0 6\n1 4\n5 6\n2 2\n",
+      "expected_stdout": "12\n6\n2\n0\n"
+    },
+    {
+      "name": "large_values",
+      "stdin": "5\n1000000000 1000000000 1000000000 1000000000 1000000000\n2\n0 5\n2 4\n",
+      "expected_stdout": "5000000000\n2000000000\n"
+    },
+    {
+      "name": "mixed_queries",
+      "stdin": "8\n3 -7 0 11 -2 4 4 -9\n6\n0 1\n0 8\n2 5\n4 6\n7 8\n3 3\n",
+      "expected_stdout": "3\n4\n9\n2\n-9\n0\n"
+    },
+    {
+      "name": "alternating_signs",
+      "stdin": "9\n1 -1 2 -2 3 -3 4 -4 5\n5\n0 9\n0 8\n1 7\n2 4\n8 9\n",
+      "expected_stdout": "5\n0\n3\n0\n5\n"
+    }
+  ]
+}

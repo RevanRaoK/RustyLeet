@@ -1,0 +1,434 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 17,
+        "java": 30,
+        "py": 13
+      },
+      "markers": {
+        "l": 0,
+        "r": 0
+      },
+      "narration": "Create prefix[0..n] with the empty-prefix base value prefix[0] = 0.",
+      "step_index": 0,
+      "variables": {
+        "n": 6
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 0,
+        "k": 1
+      },
+      "narration": "prefix[1] = prefix[0] + a[0] = 0 + 2 = 2.",
+      "step_index": 1,
+      "variables": {
+        "i": 0,
+        "k": 1,
+        "prefix_value": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 1,
+        "k": 2
+      },
+      "narration": "prefix[2] = prefix[1] + a[1] = 2 + -1 = 1.",
+      "step_index": 2,
+      "variables": {
+        "i": 1,
+        "k": 2,
+        "prefix_value": 1,
+        "value": -1
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 2,
+        "k": 3
+      },
+      "narration": "prefix[3] = prefix[2] + a[2] = 1 + 3 = 4.",
+      "step_index": 3,
+      "variables": {
+        "i": 2,
+        "k": 3,
+        "prefix_value": 4,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 3,
+        "k": 4
+      },
+      "narration": "prefix[4] = prefix[3] + a[3] = 4 + 5 = 9.",
+      "step_index": 4,
+      "variables": {
+        "i": 3,
+        "k": 4,
+        "prefix_value": 9,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 4,
+        "k": 5
+      },
+      "narration": "prefix[5] = prefix[4] + a[4] = 9 + -4 = 5.",
+      "step_index": 5,
+      "variables": {
+        "i": 4,
+        "k": 5,
+        "prefix_value": 5,
+        "value": -4
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5,
+        11
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 19,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 5,
+        "k": 6
+      },
+      "narration": "prefix[6] = prefix[5] + a[5] = 5 + 6 = 11.",
+      "step_index": 6,
+      "variables": {
+        "i": 5,
+        "k": 6,
+        "prefix_value": 11,
+        "value": 6
+      }
+    },
+    {
+      "active": [
+        1,
+        2,
+        3
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5,
+        11
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 49,
+        "cpp": 29,
+        "java": 39,
+        "py": 23
+      },
+      "markers": {
+        "l": 1,
+        "r": 4
+      },
+      "narration": "Sum of the half-open range [1, 4) is prefix[4] - prefix[1] = 9 - 2 = 7.",
+      "step_index": 7,
+      "variables": {
+        "l": 1,
+        "prefix_l": 2,
+        "prefix_r": 9,
+        "r": 4,
+        "result": 7
+      }
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5,
+        11
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 49,
+        "cpp": 29,
+        "java": 39,
+        "py": 23
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Sum of the half-open range [0, 6) is prefix[6] - prefix[0] = 11 - 0 = 11.",
+      "step_index": 8,
+      "variables": {
+        "l": 0,
+        "prefix_l": 0,
+        "prefix_r": 11,
+        "r": 6,
+        "result": 11
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5,
+        11
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 49,
+        "cpp": 29,
+        "java": 39,
+        "py": 23
+      },
+      "markers": {
+        "l": 3,
+        "r": 3
+      },
+      "narration": "Sum of the half-open range [3, 3) is prefix[3] - prefix[3] = 4 - 4 = 0.",
+      "step_index": 9,
+      "variables": {
+        "l": 3,
+        "prefix_l": 4,
+        "prefix_r": 4,
+        "r": 3,
+        "result": 0
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        2,
+        -1,
+        3,
+        5,
+        -4,
+        6
+      ],
+      "aux": [
+        0,
+        2,
+        1,
+        4,
+        9,
+        5,
+        11
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 31,
+        "java": 41,
+        "py": 24
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Prefix table complete; all 3 range queries answered from it.",
+      "step_index": 10,
+      "variables": {
+        "n": 6,
+        "queries": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\na\n",
+      "expected_stdout": "a1\n"
+    },
+    {
+      "name": "all_same",
+      "stdin": "5\naaaaa\n",
+      "expected_stdout": "a5\n"
+    },
+    {
+      "name": "mixed_runs",
+      "stdin": "6\naaabbc\n",
+      "expected_stdout": "a3b2c1\n"
+    },
+    {
+      "name": "no_repeats",
+      "stdin": "5\nabcde\n",
+      "expected_stdout": "a1b1c1d1e1\n"
+    },
+    {
+      "name": "multi_digit_count",
+      "stdin": "12\nzzzzzzzzzzzz\n",
+      "expected_stdout": "z12\n"
+    },
+    {
+      "name": "mississippi",
+      "stdin": "11\nmississippi\n",
+      "expected_stdout": "m1i1s2i1s2i1p2i1\n"
+    }
+  ]
+}

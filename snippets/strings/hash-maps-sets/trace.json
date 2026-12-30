@@ -1,0 +1,584 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 21,
+        "cpp": 17,
+        "java": 26,
+        "py": 10
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Allocate 26 frequency buckets for 'a'..'z', all zero, and prepare to scan \"swiss\".",
+      "step_index": 0,
+      "variables": {
+        "buckets": 26,
+        "n": 5
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 19,
+        "java": 28,
+        "py": 12
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Scan index 0: 's' (ASCII 115) maps to bucket 18; count becomes 1.",
+      "step_index": 1,
+      "variables": {
+        "bucket": 18,
+        "char": "s",
+        "code": 115,
+        "count": 1,
+        "i": 0
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 19,
+        "java": 28,
+        "py": 12
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Scan index 1: 'w' (ASCII 119) maps to bucket 22; count becomes 1.",
+      "step_index": 2,
+      "variables": {
+        "bucket": 22,
+        "char": "w",
+        "code": 119,
+        "count": 1,
+        "i": 1
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 19,
+        "java": 28,
+        "py": 12
+      },
+      "markers": {
+        "i": 2
+      },
+      "narration": "Scan index 2: 'i' (ASCII 105) maps to bucket 8; count becomes 1.",
+      "step_index": 3,
+      "variables": {
+        "bucket": 8,
+        "char": "i",
+        "code": 105,
+        "count": 1,
+        "i": 2
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 19,
+        "java": 28,
+        "py": 12
+      },
+      "markers": {
+        "i": 3
+      },
+      "narration": "Scan index 3: 's' (ASCII 115) maps to bucket 18; count becomes 2.",
+      "step_index": 4,
+      "variables": {
+        "bucket": 18,
+        "char": "s",
+        "code": 115,
+        "count": 2,
+        "i": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 23,
+        "cpp": 19,
+        "java": 28,
+        "py": 12
+      },
+      "markers": {
+        "i": 4
+      },
+      "narration": "Scan index 4: 's' (ASCII 115) maps to bucket 18; count becomes 3.",
+      "step_index": 5,
+      "variables": {
+        "bucket": 18,
+        "char": "s",
+        "code": 115,
+        "count": 3,
+        "i": 4
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 22,
+        "java": 31,
+        "py": 14
+      },
+      "markers": {
+        "i": 0
+      },
+      "narration": "Second pass at index 0: 's' has count 3, not unique; keep scanning.",
+      "step_index": 6,
+      "variables": {
+        "bucket": 18,
+        "char": "s",
+        "count": 3,
+        "i": 0
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 26,
+        "cpp": 22,
+        "java": 31,
+        "py": 14
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Second pass at index 1: 'w' has count 1, so it is the first unique character.",
+      "step_index": 7,
+      "variables": {
+        "bucket": 22,
+        "char": "w",
+        "count": 1,
+        "i": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 27,
+        "cpp": 23,
+        "java": 32,
+        "py": 15
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Return 'w' because it is the earliest character with frequency 1.",
+      "step_index": 8,
+      "variables": {
+        "char": "w",
+        "code": 119,
+        "count": 1,
+        "i": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        115,
+        119,
+        105,
+        115,
+        115
+      ],
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 27,
+        "java": 36,
+        "py": 17
+      },
+      "markers": {
+        "i": 1
+      },
+      "narration": "Scan complete: the first non-repeating character is 'w' at index 1.",
+      "step_index": 9,
+      "variables": {
+        "answer_index": 1,
+        "char": "w"
+      }
+    }
+  ]
+}

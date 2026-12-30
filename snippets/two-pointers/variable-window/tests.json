@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n5\n",
+      "expected_stdout": "0 0\n"
+    },
+    {
+      "name": "single_fits",
+      "stdin": "1\n4\n4\n",
+      "expected_stdout": "1 0\n"
+    },
+    {
+      "name": "single_too_big",
+      "stdin": "1\n4\n3\n",
+      "expected_stdout": "0 0\n"
+    },
+    {
+      "name": "all_fit",
+      "stdin": "5\n1 2 3 4 5\n100\n",
+      "expected_stdout": "5 0\n"
+    },
+    {
+      "name": "mixed_ties",
+      "stdin": "6\n2 1 3 2 1 1\n6\n",
+      "expected_stdout": "3 0\n"
+    },
+    {
+      "name": "best_in_middle",
+      "stdin": "8\n5 4 1 3 2 1 4 5\n7\n",
+      "expected_stdout": "4 2\n"
+    },
+    {
+      "name": "large_values",
+      "stdin": "4\n1000000000 1000000000 1000000000 1000000000\n3000000000\n",
+      "expected_stdout": "3 0\n"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "-1\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\nz\n",
+      "expected_stdout": "z\n"
+    },
+    {
+      "name": "all_repeat",
+      "stdin": "4\naabb\n",
+      "expected_stdout": "-1\n"
+    },
+    {
+      "name": "swiss",
+      "stdin": "5\nswiss\n",
+      "expected_stdout": "w\n"
+    },
+    {
+      "name": "unique_later",
+      "stdin": "7\nabacaba\n",
+      "expected_stdout": "c\n"
+    },
+    {
+      "name": "repeated_pairs",
+      "stdin": "6\nabcabc\n",
+      "expected_stdout": "-1\n"
+    },
+    {
+      "name": "last_is_unique",
+      "stdin": "9\naabbccdde\n",
+      "expected_stdout": "e\n"
+    }
+  ]
+}

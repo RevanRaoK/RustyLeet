@@ -1,0 +1,405 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [
+        0,
+        6
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 21,
+        "java": 30,
+        "py": 11
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Place l at the first index 0 and r at the last index 6 of the sorted array.",
+      "step_index": 0,
+      "variables": {
+        "l": 0,
+        "n": 7,
+        "r": 6,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        0,
+        6
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        6
+      ],
+      "line_map": {
+        "c": 35,
+        "cpp": 26,
+        "java": 35,
+        "py": 16
+      },
+      "markers": {
+        "l": 0,
+        "r": 6
+      },
+      "narration": "Compare a[0] + a[6] = -8 + 15 = 7 with target 9.",
+      "step_index": 1,
+      "variables": {
+        "l": 0,
+        "left": -8,
+        "r": 6,
+        "right": 15,
+        "sum": 7,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 31,
+        "java": 40,
+        "py": 20
+      },
+      "markers": {
+        "l": 1,
+        "r": 6
+      },
+      "narration": "Sum is too small, so a[0] cannot pair with any remaining index up to 6; advance l to 1.",
+      "step_index": 2,
+      "variables": {
+        "l": 1,
+        "r": 6
+      }
+    },
+    {
+      "active": [
+        1,
+        6
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        6
+      ],
+      "line_map": {
+        "c": 35,
+        "cpp": 26,
+        "java": 35,
+        "py": 16
+      },
+      "markers": {
+        "l": 1,
+        "r": 6
+      },
+      "narration": "Compare a[1] + a[6] = -3 + 15 = 12 with target 9.",
+      "step_index": 3,
+      "variables": {
+        "l": 1,
+        "left": -3,
+        "r": 6,
+        "right": 15,
+        "sum": 12,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 33,
+        "java": 42,
+        "py": 22
+      },
+      "markers": {
+        "l": 1,
+        "r": 5
+      },
+      "narration": "Sum is too large, so a[6] cannot pair with any remaining index from 1; shrink r to 5.",
+      "step_index": 4,
+      "variables": {
+        "l": 1,
+        "r": 5
+      }
+    },
+    {
+      "active": [
+        1,
+        5
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        5
+      ],
+      "line_map": {
+        "c": 35,
+        "cpp": 26,
+        "java": 35,
+        "py": 16
+      },
+      "markers": {
+        "l": 1,
+        "r": 5
+      },
+      "narration": "Compare a[1] + a[5] = -3 + 11 = 8 with target 9.",
+      "step_index": 5,
+      "variables": {
+        "l": 1,
+        "left": -3,
+        "r": 5,
+        "right": 11,
+        "sum": 8,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 31,
+        "java": 40,
+        "py": 20
+      },
+      "markers": {
+        "l": 2,
+        "r": 5
+      },
+      "narration": "Sum is too small, so a[1] cannot pair with any remaining index up to 5; advance l to 2.",
+      "step_index": 6,
+      "variables": {
+        "l": 2,
+        "r": 5
+      }
+    },
+    {
+      "active": [
+        2,
+        5
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 35,
+        "cpp": 26,
+        "java": 35,
+        "py": 16
+      },
+      "markers": {
+        "l": 2,
+        "r": 5
+      },
+      "narration": "Compare a[2] + a[5] = 2 + 11 = 13 with target 9.",
+      "step_index": 7,
+      "variables": {
+        "l": 2,
+        "left": 2,
+        "r": 5,
+        "right": 11,
+        "sum": 13,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 43,
+        "cpp": 33,
+        "java": 42,
+        "py": 22
+      },
+      "markers": {
+        "l": 2,
+        "r": 4
+      },
+      "narration": "Sum is too large, so a[5] cannot pair with any remaining index from 2; shrink r to 4.",
+      "step_index": 8,
+      "variables": {
+        "l": 2,
+        "r": 4
+      }
+    },
+    {
+      "active": [
+        2,
+        4
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        4
+      ],
+      "line_map": {
+        "c": 35,
+        "cpp": 26,
+        "java": 35,
+        "py": 16
+      },
+      "markers": {
+        "l": 2,
+        "r": 4
+      },
+      "narration": "Compare a[2] + a[4] = 2 + 7 = 9 with target 9.",
+      "step_index": 9,
+      "variables": {
+        "l": 2,
+        "left": 2,
+        "r": 4,
+        "right": 7,
+        "sum": 9,
+        "target": 9
+      }
+    },
+    {
+      "active": [
+        2,
+        4
+      ],
+      "array": [
+        -8,
+        -3,
+        2,
+        4,
+        7,
+        11,
+        15
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        4
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 27,
+        "java": 36,
+        "py": 17
+      },
+      "markers": {
+        "l": 2,
+        "r": 4
+      },
+      "narration": "The sum equals 9; return the pair of indices (2, 4).",
+      "step_index": 10,
+      "variables": {
+        "l": 2,
+        "r": 4,
+        "sum": 9
+      }
+    }
+  ]
+}

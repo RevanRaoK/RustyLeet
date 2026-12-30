@@ -1,0 +1,366 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        4,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 21,
+        "java": 30,
+        "py": 11
+      },
+      "markers": {
+        "i": 0,
+        "w": 0
+      },
+      "narration": "Start scanning the array with read index 0 and write index 0.",
+      "step_index": 0,
+      "variables": {
+        "n": 6,
+        "target": 4,
+        "write": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        4,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 0,
+        "w": 0
+      },
+      "narration": "Inspect index 0: value 4 equals the target 4, so skip it.",
+      "step_index": 1,
+      "variables": {
+        "i": 0,
+        "matching": true,
+        "target": 4,
+        "value": 4,
+        "write": 0
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        4,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 1,
+        "w": 0
+      },
+      "narration": "Inspect index 1: value 1 differs from the target 4, so keep it.",
+      "step_index": 2,
+      "variables": {
+        "i": 1,
+        "matching": false,
+        "target": 4,
+        "value": 1,
+        "write": 0
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 24,
+        "java": 33,
+        "py": 14
+      },
+      "markers": {
+        "i": 1,
+        "w": 0
+      },
+      "narration": "Copy 1 into slot 0; slot 0 now belongs to the compacted prefix.",
+      "step_index": 3,
+      "variables": {
+        "i": 1,
+        "value": 1,
+        "write": 0
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 2,
+        "w": 1
+      },
+      "narration": "Inspect index 2: value 4 equals the target 4, so skip it.",
+      "step_index": 4,
+      "variables": {
+        "i": 2,
+        "matching": true,
+        "target": 4,
+        "value": 4,
+        "write": 1
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        1,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 3,
+        "w": 1
+      },
+      "narration": "Inspect index 3: value 2 differs from the target 4, so keep it.",
+      "step_index": 5,
+      "variables": {
+        "i": 3,
+        "matching": false,
+        "target": 4,
+        "value": 2,
+        "write": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 24,
+        "java": 33,
+        "py": 14
+      },
+      "markers": {
+        "i": 3,
+        "w": 1
+      },
+      "narration": "Copy 2 into slot 1; slot 1 now belongs to the compacted prefix.",
+      "step_index": 6,
+      "variables": {
+        "i": 3,
+        "value": 2,
+        "write": 1
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 4,
+        "w": 2
+      },
+      "narration": "Inspect index 4: value 4 equals the target 4, so skip it.",
+      "step_index": 7,
+      "variables": {
+        "i": 4,
+        "matching": true,
+        "target": 4,
+        "value": 4,
+        "write": 2
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        2,
+        4,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 32,
+        "py": 13
+      },
+      "markers": {
+        "i": 5,
+        "w": 2
+      },
+      "narration": "Inspect index 5: value 3 differs from the target 4, so keep it.",
+      "step_index": 8,
+      "variables": {
+        "i": 5,
+        "matching": false,
+        "target": 4,
+        "value": 3,
+        "write": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 33,
+        "cpp": 24,
+        "java": 33,
+        "py": 14
+      },
+      "markers": {
+        "i": 5,
+        "w": 2
+      },
+      "narration": "Copy 3 into slot 2; slot 2 now belongs to the compacted prefix.",
+      "step_index": 9,
+      "variables": {
+        "i": 5,
+        "value": 3,
+        "write": 2
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        2,
+        3,
+        2,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 37,
+        "cpp": 28,
+        "java": 38,
+        "py": 16
+      },
+      "markers": {
+        "i": 6,
+        "sorted": 3,
+        "w": 3
+      },
+      "narration": "Scan complete: 3 value(s) kept and 3 removed; the first 3 slots hold the answer.",
+      "step_index": 10,
+      "variables": {
+        "n": 6,
+        "skipped": 3,
+        "write": 3
+      }
+    }
+  ]
+}
