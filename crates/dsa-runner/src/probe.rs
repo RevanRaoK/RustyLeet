@@ -88,12 +88,25 @@ fn probe_tool(program: &str, version_arg: &str, dirs: &[PathBuf]) -> Option<Tool
 /// timeout, or empty output yields `Ok(None)` so the caller can still report
 /// the discovered path with an "unknown" version.
 fn run_version(path: &Path, arg: &str) -> std::io::Result<Option<String>> {
-    let mut child = Command::new(path)
-        .arg(arg)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
+    // Concurrent fork/exec in other threads can briefly hold a just-written
+    // script open for writing, surfacing Linux ETXTBSY; retry that transient.
+    let mut retries = 0;
+    let mut child = loop {
+        match Command::new(path)
+            .arg(arg)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+        {
+            Ok(child) => break child,
+            Err(err) if err.kind() == std::io::ErrorKind::ExecutableFileBusy && retries < 5 => {
+                retries += 1;
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Err(err) => return Err(err),
+        }
+    };
 
     let (stdout_tx, stdout_rx) = std::sync::mpsc::channel();
     if let Some(mut pipe) = child.stdout.take() {
