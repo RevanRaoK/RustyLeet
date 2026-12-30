@@ -9,10 +9,12 @@ use dsa_core::sheet::SheetProblem;
 use dsa_runner::Language;
 use dsa_storage::date::CivilDate;
 use dsa_storage::repo::Storage;
+use gpui_kit::component::input::InputState;
+use gpui_kit::component::theme::{Theme as ComponentTheme, ThemeMode as ComponentThemeMode};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, AssetSource, ClickEvent, Context, ElementId, FocusHandle, FontWeight, Result,
-    SharedString, Subscription, Text, Window, div, px, rgb,
+    AnyElement, App, AssetSource, ClickEvent, Context, ElementId, Entity, FocusHandle, FontWeight,
+    Result, Rgba, SharedString, Subscription, Text, Window, div, px, rgb,
 };
 
 use crate::keymap::{
@@ -174,7 +176,7 @@ pub struct RustyLeetApp {
     pub(crate) lesson: Option<LessonDoc>,
     pub(crate) sheet_filter: SheetFilter,
     pub(crate) topics_filter: TopicFilterState,
-    pub(crate) topics_search_handle: FocusHandle,
+    pub(crate) topics_search: Option<Entity<InputState>>,
     pub(crate) mistakes_query: String,
     pub(crate) toasts: Vec<String>,
     pub(crate) errors: Vec<String>,
@@ -182,7 +184,57 @@ pub struct RustyLeetApp {
     pub(crate) window_width: f32,
     pub(crate) heatmap_focus: HeatmapFocus,
     pub(crate) heatmap_focus_handle: FocusHandle,
-    _subscriptions: Vec<Subscription>,
+    pub(crate) _subscriptions: Vec<Subscription>,
+}
+
+/// Dota 2 tokens mapped onto the gpui-component widget theme (search field).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct ComponentPalette {
+    pub background: Rgba,
+    pub foreground: Rgba,
+    pub muted_foreground: Rgba,
+    pub border: Rgba,
+    pub input: Rgba,
+    pub ring: Rgba,
+    pub caret: Rgba,
+    pub selection: Rgba,
+}
+
+pub(crate) fn component_palette(tokens: &ThemeTokens) -> ComponentPalette {
+    ComponentPalette {
+        background: rgb(tokens.surface),
+        foreground: rgb(tokens.ink),
+        muted_foreground: rgb(tokens.ink_muted),
+        border: rgb(tokens.line),
+        input: rgb(tokens.control_border),
+        ring: rgb(tokens.accent_text),
+        caret: rgb(tokens.accent_text),
+        selection: rgb(tokens.accent).opacity(0.35),
+    }
+}
+
+fn sync_component_theme(mode: ThemeMode, cx: &mut App) {
+    let palette = component_palette(&mode.tokens());
+    let component_mode = match mode {
+        ThemeMode::Dark => ComponentThemeMode::Dark,
+        ThemeMode::Light => ComponentThemeMode::Light,
+    };
+    ComponentTheme::change(component_mode, None, cx);
+    ComponentTheme::update(cx, |theme| {
+        theme.background = palette.background.into();
+        theme.foreground = palette.foreground.into();
+        theme.muted_foreground = palette.muted_foreground.into();
+        theme.border = palette.border.into();
+        theme.input = palette.input.into();
+        theme.ring = palette.ring.into();
+        theme.caret = palette.caret.into();
+        theme.selection = palette.selection.into();
+        theme.radius = px(8.);
+        theme.font_family = FONT_SANS.into();
+        std::sync::Arc::make_mut(&mut theme.highlight_theme)
+            .style
+            .editor_background = Some(palette.background.into());
+    });
 }
 
 impl RustyLeetApp {
@@ -192,6 +244,7 @@ impl RustyLeetApp {
             expanded_volumes.insert(first.slug.clone());
         }
         let today = CivilDate::today_utc();
+        sync_component_theme(data.prefs.theme, cx);
         Self {
             paths: data.paths,
             curriculum: data.curriculum,
@@ -209,7 +262,7 @@ impl RustyLeetApp {
             lesson: None,
             sheet_filter: SheetFilter::default(),
             topics_filter: TopicFilterState::default(),
-            topics_search_handle: cx.focus_handle(),
+            topics_search: None,
             mistakes_query: String::new(),
             toasts: Vec::new(),
             errors: Vec::new(),
@@ -228,6 +281,7 @@ impl RustyLeetApp {
             cx.notify();
         });
         self._subscriptions.push(subscription);
+        self.ensure_topics_input(window, cx);
     }
 
     pub(crate) fn persist_pref(&mut self, key: &str, value: &str) {
@@ -292,6 +346,7 @@ impl RustyLeetApp {
             ThemeMode::Dark => "dark",
             ThemeMode::Light => "light",
         };
+        sync_component_theme(self.theme, cx);
         self.persist_pref("theme", value);
         cx.notify();
     }
@@ -316,10 +371,15 @@ impl RustyLeetApp {
         cx.notify();
     }
 
-    fn render_current_view(&mut self, tokens: &ThemeTokens, cx: &mut Context<Self>) -> AnyElement {
+    fn render_current_view(
+        &mut self,
+        tokens: &ThemeTokens,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         match self.route {
             Route::Hub => self.render_hub(tokens, cx),
-            Route::Topics => self.render_topics(tokens, cx),
+            Route::Topics => self.render_topics(tokens, window, cx),
             Route::Sheet => placeholder_view(
                 tokens,
                 "DSA Sheet",
@@ -397,7 +457,7 @@ impl Render for RustyLeetApp {
 
         let sidebar = self.render_sidebar(&tokens, layout, cx);
         let topbar = self.render_topbar(&tokens, cx);
-        let view = self.render_current_view(&tokens, cx);
+        let view = self.render_current_view(&tokens, window, cx);
 
         let main_column = div()
             .flex()
@@ -555,6 +615,22 @@ mod tests {
         storage.set_pref("split_ratio", "not-a-number").unwrap();
         storage.set_pref("last_route", "settings").unwrap();
         assert_eq!(restore_prefs(&storage), RestoredPrefs::default());
+    }
+
+    #[test]
+    fn component_palette_maps_dota_tokens_without_default_blue() {
+        for mode in [ThemeMode::Dark, ThemeMode::Light] {
+            let tokens = mode.tokens();
+            let palette = component_palette(&tokens);
+            assert_eq!(palette.background, rgb(tokens.surface));
+            assert_eq!(palette.foreground, rgb(tokens.ink));
+            assert_eq!(palette.muted_foreground, rgb(tokens.ink_muted));
+            assert_eq!(palette.border, rgb(tokens.line));
+            assert_eq!(palette.input, rgb(tokens.control_border));
+            assert_eq!(palette.ring, rgb(tokens.accent_text));
+            assert_eq!(palette.caret, rgb(tokens.accent_text));
+            assert_eq!(palette.selection, rgb(tokens.accent).opacity(0.35));
+        }
     }
 
     static NEXT_ID: AtomicU64 = AtomicU64::new(0);

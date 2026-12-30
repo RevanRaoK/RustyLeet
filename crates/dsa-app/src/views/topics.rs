@@ -3,10 +3,11 @@
 use dsa_core::curriculum::{Chapter, Curriculum, TopicCard, Track, Volume};
 use dsa_storage::repo::LessonProgress;
 use gpui_kit::base::StyledExt as _;
+use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, FontWeight, KeyDownEvent, Role, div, img, px, relative,
-    rgb, svg,
+    AnyElement, ClickEvent, Context, Div, Entity, FontWeight, Role, Window, div, img, px,
+    relative, rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, text_label};
@@ -81,86 +82,59 @@ fn linked_volume<'a>(curriculum: &'a Curriculum, topic: &TopicCard) -> Option<&'
 }
 
 impl RustyLeetApp {
-    fn apply_topics_search_key(&mut self, event: &KeyDownEvent, cx: &mut Context<Self>) {
-        let keystroke = &event.keystroke;
-        if keystroke.modifiers.control || keystroke.modifiers.platform || keystroke.modifiers.alt {
-            return;
+    pub(crate) fn ensure_topics_input(
+        &mut self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Entity<InputState> {
+        if let Some(input) = &self.topics_search {
+            return input.clone();
         }
-        // shortcut: key-by-key filter field (no paste/IME/caret); swap to a themed gpui-component Input if rich editing is needed.
-        let changed = if keystroke.key == "backspace" {
-            self.topics_filter.query.pop().is_some()
-        } else if keystroke.key == "space" {
-            self.topics_filter.query.push(' ');
-            true
-        } else if let Some(text) = keystroke.key_char.as_deref() {
-            let printable = !text.is_empty() && !text.chars().any(char::is_control);
-            if printable {
-                self.topics_filter.query.push_str(text);
-            }
-            printable
-        } else {
-            false
-        };
-        if changed {
-            cx.notify();
-        }
+        let initial = self.topics_filter.query.clone();
+        let input = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("Filter topics...")
+                .default_value(initial)
+        });
+        let subscription =
+            cx.subscribe_in(&input, window, |this, input, event: &InputEvent, _window, cx| {
+                if matches!(event, InputEvent::Change) {
+                    this.topics_filter.query = input.read(cx).value().to_string();
+                    cx.notify();
+                }
+            });
+        self._subscriptions.push(subscription);
+        self.topics_search = Some(input.clone());
+        input
     }
 
     pub(crate) fn render_topics(
         &mut self,
         tokens: &ThemeTokens,
+        window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
+        let query = self.topics_filter.query.clone();
+        let input_state = self.ensure_topics_input(window, cx);
         let progress_rows = self.storage.all_progress().unwrap_or_default();
         let track = self.track;
-        let query = self.topics_filter.query.clone();
         let visible = visible_topics(&self.curriculum, track, &query);
 
-        let field_text = if query.is_empty() {
-            "Filter topics...".to_string()
-        } else {
-            query.clone()
-        };
-        let field_color = if query.is_empty() {
-            rgb(tokens.ink_muted)
-        } else {
-            rgb(tokens.ink)
-        };
-        let search = div()
-            .id("topics-search")
-            .role(Role::TextInput)
+        let search = Input::new(&input_state)
             .aria_label("Filter topics")
-            .aria_value(query.clone())
-            .track_focus(&self.topics_search_handle)
-            .tab_index(0)
-            .h_flex()
-            .items_center()
-            .gap(px(8.))
-            .w(px(300.))
-            .max_w(relative(1.0))
-            .h(px(38.))
-            .px(px(12.))
-            .rounded(px(8.))
-            .bg(rgb(tokens.surface))
-            .border_1()
-            .border_color(rgb(tokens.control_border))
-            .text_size(px(13.))
-            .text_color(field_color)
-            .cursor_pointer()
-            .on_click(cx.listener(|this, _: &ClickEvent, window, cx| {
-                window.focus(&this.topics_search_handle, cx);
-                cx.notify();
-            }))
-            .on_key_down(cx.listener(|this, event: &KeyDownEvent, _window, cx| {
-                this.apply_topics_search_key(event, cx);
-            }))
-            .child(
+            .prefix(
                 svg()
                     .path("icons/svg/search.svg")
                     .size(px(15.))
                     .text_color(rgb(tokens.ink_muted)),
             )
-            .child(text_label("topics-search-text", field_text));
+            .w(px(300.))
+            .max_w(relative(1.0))
+            .h(px(38.))
+            .rounded(px(8.))
+            .bg(rgb(tokens.surface))
+            .text_size(px(13.))
+            .text_color(rgb(tokens.ink));
 
         let header = div()
             .h_flex()
@@ -194,7 +168,7 @@ impl RustyLeetApp {
             .child(search);
 
         let content = if visible.is_empty() {
-            render_empty_state(tokens, query.trim(), cx)
+            render_empty_state(tokens, query.trim(), input_state, cx)
         } else {
             let mut grid = div().flex().flex_row().flex_wrap().gap(px(16.));
             for (index, topic) in visible.iter().enumerate() {
@@ -238,6 +212,7 @@ impl RustyLeetApp {
 fn render_empty_state(
     tokens: &ThemeTokens,
     query: &str,
+    input: Entity<InputState>,
     cx: &mut Context<RustyLeetApp>,
 ) -> Div {
     let clear_hover_bg = rgb(tokens.surface_2);
@@ -288,8 +263,9 @@ fn render_empty_state(
                 .text_color(rgb(tokens.ink_secondary))
                 .cursor_pointer()
                 .hover(move |style| style.bg(clear_hover_bg).border_color(clear_hover_border))
-                .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                     this.topics_filter.query.clear();
+                    input.update(cx, |state, cx| state.set_value("", window, cx));
                     cx.notify();
                 }))
                 .child(text_label("topics-clear-label", "Clear filter")),
