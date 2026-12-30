@@ -1,6 +1,11 @@
 //! Pure UI state helpers: routes, split ratio, sheet filters, heatmap navigation.
 
+use std::collections::BTreeMap;
+
+use dsa_content::{LessonDoc, TestCase};
 use dsa_core::sheet::{Difficulty, SheetProblem};
+use dsa_core::trace::Trace;
+use dsa_runner::Language;
 use dsa_storage::date::CivilDate;
 use serde::{Deserialize, Serialize};
 
@@ -75,6 +80,44 @@ impl Default for SplitRatio {
     fn default() -> Self {
         Self(SPLIT_DEFAULT)
     }
+}
+
+pub const SPEEDS: [f32; 4] = [0.5, 1.0, 1.5, 2.0];
+
+#[derive(Debug, Clone)]
+pub struct LoadedLesson {
+    pub chapter_slug: String,
+    pub doc: LessonDoc,
+    pub trace: Trace,
+    pub sources: BTreeMap<Language, String>,
+    pub first_case: Option<TestCase>,
+}
+
+#[derive(Debug, Clone)]
+pub struct LessonSession {
+    pub loaded: LoadedLesson,
+    pub language: Language,
+    pub step: usize,
+    pub playing: bool,
+    pub speed_idx: usize,
+    pub run_state: RunState,
+    pub toc_section: Option<String>,
+    pub progress_pct: f32,
+}
+
+#[derive(Debug, Clone)]
+pub enum RunState {
+    Idle,
+    Running,
+    Done {
+        language: Language,
+        passed: Option<bool>,
+        stdout: String,
+        stderr: String,
+        compiler: String,
+        duration_ms: u128,
+    },
+    Failed(String),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

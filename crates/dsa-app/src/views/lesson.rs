@@ -1,0 +1,2510 @@
+//! Split-pane Lesson IDE: prose pane, trace player, code pane, local runner.
+
+use std::collections::BTreeMap;
+use std::time::Duration;
+
+use dsa_content::{Block, ContentPaths, LessonDoc};
+use dsa_core::curriculum::Track;
+use dsa_core::trace::LineMap;
+use dsa_runner::{
+    CompilerChoice, ExecLimits, Language, RunRequest, RunResult, RunnerError, probe_toolchains,
+    run_snippet,
+};
+use dsa_storage::date::CivilDate;
+use gpui_kit::base::StyledExt as _;
+use gpui_kit::prelude::*;
+use gpui_kit::{
+    AnyElement, ClickEvent, Context, Div, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent,
+    MouseMoveEvent, MouseUpEvent, Orientation, Role, ScrollEvent, StyledText, TextRun, Window,
+    canvas, div, img, px, relative, rgb, svg,
+};
+
+use crate::keymap::{
+    CONTEXT_LESSON, CONTEXT_SPLIT_HANDLE, SplitEnd, SplitHome, SplitLeft, SplitLeftLarge,
+    SplitRight, SplitRightLarge, StepBackward, StepForward, TogglePlay,
+};
+use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
+use crate::state::{SplitKey, SplitRatio, apply_split_key};
+pub use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens};
+use crate::viz;
+
+// ~68ch at the 15px body size.
+const PROSE_MEASURE_PX: f32 = 68.0 * 8.25;
+const SIDEBAR_DOCKED_WIDTH: f32 = 244.0;
+const SPLIT_HANDLE_WIDTH: f32 = 6.0;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ProseBlock {
+    Heading { level: u8, text: String },
+    Paragraph(String),
+    Bullet(Vec<String>),
+    Code(String),
+    Image { alt: String, src: String },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum InlineSpan {
+    Text(String),
+    Code(String),
+    Bold(String),
+}
+
+pub fn load_lesson_session(
+    paths: &ContentPaths,
+    chapter_slug: &str,
+) -> anyhow::Result<LessonSession> {
+    use anyhow::Context as _;
+
+    let doc = dsa_content::load_lesson(paths, chapter_slug)?;
+    let trace = dsa_content::load_trace(paths, chapter_slug)?;
+    let dir = paths.snippet_dir(chapter_slug);
+    let mut sources = BTreeMap::new();
+    for language in Language::ALL {
+        let path = dir.join(language.source_filename());
+        let source = std::fs::read_to_string(&path)
+            .with_context(|| format!("failed to read snippet {}", path.display()))?;
+        sources.insert(language, source);
+    }
+    let tests_path = dir.join("tests.json");
+    let first_case = match std::fs::read_to_string(&tests_path) {
+        Ok(source) => {
+            let tests: dsa_content::TestFile = serde_json::from_str(&source)
+                .with_context(|| format!("failed to parse {}", tests_path.display()))?;
+            tests.cases.into_iter().next()
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => None,
+        Err(err) => {
+            return Err(anyhow::anyhow!(
+                "failed to read {}: {err}",
+                tests_path.display()
+            ));
+        }
+    };
+    let toc_section = doc.sections.first().map(|section| section.id.clone());
+
+    Ok(LessonSession {
+        loaded: LoadedLesson {
+            chapter_slug: chapter_slug.to_string(),
+            doc,
+            trace,
+            sources,
+            first_case,
+        },
+        language: Language::Cpp20,
+        step: 0,
+        playing: false,
+        speed_idx: 1,
+        run_state: RunState::Idle,
+        toc_section,
+        progress_pct: 0.0,
+    })
+}
+
+pub fn line_for_language(line_map: &LineMap, language: Language) -> usize {
+    match language {
+        Language::Cpp20 => line_map.cpp,
+        Language::C17 => line_map.c,
+        Language::Python3 => line_map.py,
+        Language::Java => line_map.java,
+    }
+}
+
+pub fn apply_trace_step(session: &mut LessonSession, delta: i32) {
+    let count = session.loaded.trace.step_count();
+    if count == 0 {
+        session.step = 0;
+        session.playing = false;
+        return;
+    }
+    let last = count - 1;
+    let next = (session.step as i64 + i64::from(delta)).clamp(0, last as i64) as usize;
+    session.step = next;
+    if next == last && delta > 0 {
+        session.playing = false;
+    }
+}
+
+pub fn advance_run_state(
+    session: &mut LessonSession,
+    result: Result<RunResult, RunnerError>,
+    expected: Option<&str>,
+) {
+    session.run_state = match result {
+        Ok(result) => {
+            let passed = expected.map(|expected| {
+                result.exit_code == 0 && result.stdout.trim_end() == expected.trim_end()
+            });
+            RunState::Done {
+                language: result.language,
+                passed,
+                stdout: result.stdout,
+                stderr: result.stderr,
+                compiler: result.compiler,
+                duration_ms: result.duration_ms,
+            }
+        }
+        Err(err) => RunState::Failed(err.to_string()),
+    };
+}
+
+pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
+    fn flush_paragraph(paragraph: &mut Vec<String>, blocks: &mut Vec<ProseBlock>) {
+        if !paragraph.is_empty() {
+            blocks.push(ProseBlock::Paragraph(paragraph.join(" ")));
+            paragraph.clear();
+        }
+    }
+
+    fn flush_bullets(bullets: &mut Vec<String>, blocks: &mut Vec<ProseBlock>) {
+        if !bullets.is_empty() {
+            blocks.push(ProseBlock::Bullet(std::mem::take(bullets)));
+        }
+    }
+
+    fn heading(line: &str) -> Option<(u8, String)> {
+        let trimmed = line.trim_start();
+        let level = trimmed.chars().take_while(|&ch| ch == '#').count();
+        if !(1..=6).contains(&level) {
+            return None;
+        }
+        let rest = trimmed[level..].strip_prefix(' ')?;
+        let title = rest.trim();
+        if title.is_empty() {
+            None
+        } else {
+            Some((level as u8, title.to_string()))
+        }
+    }
+
+    fn image(line: &str) -> Option<(String, String)> {
+        let trimmed = line.trim();
+        let inner = trimmed.strip_prefix("![")?.strip_suffix(')')?;
+        let (alt, src) = inner.split_once("](")?;
+        let src = src.trim();
+        if src.is_empty() {
+            return None;
+        }
+        Some((alt.trim().to_string(), src.to_string()))
+    }
+
+    fn fence_marker(line: &str) -> Option<(char, usize)> {
+        let trimmed = line.trim_start();
+        let marker = trimmed.chars().next()?;
+        if marker != '`' && marker != '~' {
+            return None;
+        }
+        let count = trimmed.chars().take_while(|&ch| ch == marker).count();
+        if count >= 3 { Some((marker, count)) } else { None }
+    }
+
+    let lines: Vec<&str> = text
+        .lines()
+        .map(|line| line.strip_suffix('\r').unwrap_or(line))
+        .collect();
+    let mut blocks = Vec::new();
+    let mut paragraph: Vec<String> = Vec::new();
+    let mut bullets: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < lines.len() {
+        let line = lines[i];
+        if let Some((marker, fence_len)) = fence_marker(line) {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            i += 1;
+            let mut code_lines = Vec::new();
+            while i < lines.len() {
+                let candidate = lines[i].trim_start();
+                let count = candidate.chars().take_while(|&ch| ch == marker).count();
+                if count >= fence_len && candidate[count..].trim().is_empty() {
+                    i += 1;
+                    break;
+                }
+                code_lines.push(lines[i]);
+                i += 1;
+            }
+            blocks.push(ProseBlock::Code(code_lines.join("\n")));
+            continue;
+        }
+        if line.trim().is_empty() {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            i += 1;
+            continue;
+        }
+        if let Some((level, title)) = heading(line) {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            blocks.push(ProseBlock::Heading { level, text: title });
+            i += 1;
+            continue;
+        }
+        if let Some((alt, src)) = image(line) {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            blocks.push(ProseBlock::Image { alt, src });
+            i += 1;
+            continue;
+        }
+        let trimmed = line.trim_start();
+        if let Some(item) = trimmed
+            .strip_prefix("- ")
+            .or_else(|| trimmed.strip_prefix("* "))
+        {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            bullets.push(item.trim().to_string());
+            i += 1;
+            continue;
+        }
+        flush_bullets(&mut bullets, &mut blocks);
+        paragraph.push(line.trim().to_string());
+        i += 1;
+    }
+    flush_paragraph(&mut paragraph, &mut blocks);
+    flush_bullets(&mut bullets, &mut blocks);
+    blocks
+}
+
+pub fn parse_inline(text: &str) -> Vec<InlineSpan> {
+    let mut spans = Vec::new();
+    let mut buffer = String::new();
+    let mut rest = text;
+    while !rest.is_empty() {
+        if let Some(after) = rest.strip_prefix('`')
+            && let Some(end) = after.find('`')
+            && end > 0
+        {
+            if !buffer.is_empty() {
+                spans.push(InlineSpan::Text(std::mem::take(&mut buffer)));
+            }
+            spans.push(InlineSpan::Code(after[..end].to_string()));
+            rest = &after[end + 1..];
+            continue;
+        }
+        if let Some(after) = rest.strip_prefix("**")
+            && let Some(end) = after.find("**")
+            && end > 0
+        {
+            if !buffer.is_empty() {
+                spans.push(InlineSpan::Text(std::mem::take(&mut buffer)));
+            }
+            spans.push(InlineSpan::Bold(after[..end].to_string()));
+            rest = &after[end + 2..];
+            continue;
+        }
+        let Some(ch) = rest.chars().next() else {
+            break;
+        };
+        buffer.push(ch);
+        rest = &rest[ch.len_utf8()..];
+    }
+    if !buffer.is_empty() {
+        spans.push(InlineSpan::Text(buffer));
+    }
+    spans
+}
+
+pub fn resolve_toc_section(
+    doc: &LessonDoc,
+    track: Track,
+    selected: Option<&str>,
+) -> Option<String> {
+    let visible = doc.visible_sections(track);
+    if let Some(selected) = selected
+        && visible.iter().any(|section| section.id == selected)
+    {
+        return Some(selected.to_string());
+    }
+    visible.first().map(|section| section.id.clone())
+}
+
+pub fn playback_interval_ms(speed: f32) -> u64 {
+    let speed = if speed.is_finite() && speed > 0.0 {
+        speed
+    } else {
+        1.0
+    };
+    (400.0 / speed) as u64
+}
+
+pub fn cycle_speed_index(index: usize) -> usize {
+    (index + 1) % SPEEDS.len()
+}
+
+pub fn lesson_progress_pct(offset_y: f32, max_y: f32) -> f32 {
+    if !offset_y.is_finite() || !max_y.is_finite() {
+        return 0.0;
+    }
+    if max_y <= 0.0 {
+        return 100.0;
+    }
+    ((-offset_y) / max_y).clamp(0.0, 1.0) * 100.0
+}
+
+pub fn run_request_for(
+    paths: &ContentPaths,
+    chapter_slug: &str,
+    language: Language,
+    stdin: Option<&str>,
+) -> RunRequest {
+    RunRequest {
+        language,
+        source: paths
+            .snippet_dir(chapter_slug)
+            .join(language.source_filename()),
+        stdin: stdin.unwrap_or_default().to_string(),
+        sanitize: false,
+        compiler: CompilerChoice::Auto,
+    }
+}
+
+fn unix_now() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_secs() as i64)
+        .unwrap_or(0)
+}
+
+fn format_speed(speed: f32) -> String {
+    if (speed.fract()).abs() < 1e-6 {
+        format!("{speed:.0}×")
+    } else {
+        format!("{speed}×")
+    }
+}
+
+fn render_inline_text(
+    id: String,
+    text: &str,
+    tokens: &ThemeTokens,
+    color: u32,
+) -> gpui_kit::Stateful<Div> {
+    let spans = parse_inline(text);
+    let plain: String = spans
+        .iter()
+        .map(|span| match span {
+            InlineSpan::Text(value) | InlineSpan::Code(value) | InlineSpan::Bold(value) => {
+                value.as_str()
+            }
+        })
+        .collect();
+    let mut container = div().id(id).aria_label(plain.clone());
+    if plain.is_empty() {
+        return container;
+    }
+    let mut runs = Vec::new();
+    for span in spans {
+        let (content, family, weight, background) = match span {
+            InlineSpan::Text(value) => (value, FONT_SANS, FontWeight::NORMAL, None),
+            InlineSpan::Code(value) => (value, FONT_MONO, FontWeight::NORMAL, Some(tokens.surface_2)),
+            InlineSpan::Bold(value) => (value, FONT_SANS, FontWeight::BOLD, None),
+        };
+        if content.is_empty() {
+            continue;
+        }
+        runs.push(TextRun {
+            len: content.len(),
+            font: Font {
+                family: family.into(),
+                features: Default::default(),
+                fallbacks: None,
+                weight,
+                style: FontStyle::default(),
+            },
+            color: rgb(color).into(),
+            background_color: background.map(|hex| rgb(hex).into()),
+            underline: None,
+            strikethrough: None,
+        });
+    }
+    container = container.child(StyledText::new(plain).with_runs(runs));
+    container
+}
+
+fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> AnyElement {
+    match block {
+        ProseBlock::Heading { level, text } => {
+            let size = match level {
+                1 => 24.0,
+                2 => 20.0,
+                3 => 16.0,
+                _ => 14.0,
+            };
+            div()
+                .id(id.clone())
+                .role(Role::Heading)
+                .aria_level(*level as usize)
+                .font_family(FONT_DISPLAY)
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(size))
+                .text_color(rgb(tokens.ink))
+                .child(text_label(format!("{id}-text"), text.clone()))
+                .into_any_element()
+        }
+        ProseBlock::Paragraph(text) => render_inline_text(
+            id,
+            text,
+            tokens,
+            tokens.ink_secondary,
+        )
+        .text_size(px(15.))
+        .into_any_element(),
+        ProseBlock::Bullet(items) => {
+            let mut list = div().id(id.clone()).flex().flex_col().gap(px(4.));
+            for (index, item) in items.iter().enumerate() {
+                list = list.child(
+                    div()
+                        .h_flex()
+                        .items_start()
+                        .gap(px(8.))
+                        .child(
+                            div()
+                                .text_size(px(15.))
+                                .text_color(rgb(tokens.ink_muted))
+                                .child(text_label(format!("{id}-bullet-{index}"), "•")),
+                        )
+                        .child(
+                            render_inline_text(
+                                format!("{id}-item-{index}"),
+                                item,
+                                tokens,
+                                tokens.ink_secondary,
+                            )
+                            .text_size(px(15.))
+                            .flex_1(),
+                        ),
+                );
+            }
+            list.into_any_element()
+        }
+        ProseBlock::Code(code) => div()
+            .id(id.clone())
+            .w_full()
+            .overflow_x_scroll()
+            .rounded(px(8.))
+            .border_1()
+            .border_color(rgb(tokens.line))
+            .bg(rgb(tokens.surface_code))
+            .p(px(10.))
+            .font_family(FONT_MONO)
+            .text_size(px(12.))
+            .text_color(rgb(tokens.ink))
+            .child(text_label(format!("{id}-code"), code.clone()))
+            .into_any_element(),
+        ProseBlock::Image { alt, src } => {
+            let path = format!("content/{}", src.trim_start_matches('/'));
+            div()
+                .id(id)
+                .role(Role::Image)
+                .aria_label(alt.clone())
+                .w_full()
+                .flex()
+                .justify_center()
+                .rounded(px(8.))
+                .border_1()
+                .border_color(rgb(tokens.line))
+                .bg(rgb(tokens.surface_code))
+                .p(px(8.))
+                .child(
+                    img(path)
+                        .w_full()
+                        .h(px(220.))
+                        .object_fit(gpui_kit::ObjectFit::Contain),
+                )
+                .into_any_element()
+        }
+    }
+}
+
+fn render_prose_markdown(
+    tokens: &ThemeTokens,
+    text: &str,
+    prefix: &str,
+    container: gpui_kit::Stateful<Div>,
+) -> gpui_kit::Stateful<Div> {
+    let mut out = container;
+    for (index, block) in build_markdown_blocks(text).into_iter().enumerate() {
+        out = out.child(render_prose_block(
+            tokens,
+            &block,
+            format!("{prefix}-{index}"),
+        ));
+    }
+    out
+}
+
+fn render_run_output(tokens: &ThemeTokens, id: &str, label: &str, text: &str) -> Div {
+    let body = if text.is_empty() {
+        "(empty)".to_string()
+    } else {
+        text.to_string()
+    };
+    div()
+        .flex()
+        .flex_col()
+        .gap(px(2.))
+        .child(
+            div()
+                .font_family(FONT_MONO)
+                .text_size(px(12.))
+                .text_color(rgb(tokens.ink_muted))
+                .child(text_label(format!("{id}-label"), label.to_string())),
+        )
+        .child(
+            div()
+                .id(format!("{id}-scroll"))
+                .overflow_x_scroll()
+                .font_family(FONT_MONO)
+                .text_size(px(12.))
+                .text_color(rgb(tokens.ink))
+                .child(text_label(format!("{id}-text"), body)),
+        )
+}
+
+fn render_run_drawer(
+    tokens: &ThemeTokens,
+    run_state: &RunState,
+    language: Language,
+    cx: &mut Context<RustyLeetApp>,
+) -> gpui_kit::Stateful<Div> {
+    let close_hover_bg = rgb(tokens.surface);
+    let header = div()
+        .h_flex()
+        .justify_between()
+        .gap(px(8.))
+        .child(
+            div()
+                .h_flex()
+                .gap(px(8.))
+                .font_family(FONT_MONO)
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_size(px(12.))
+                .text_color(rgb(tokens.ink))
+                .child(text_label("lesson-run-heading", "Local run"))
+                .child(
+                    div()
+                        .text_color(rgb(tokens.ink_muted))
+                        .font_weight(FontWeight::NORMAL)
+                        .child(text_label(
+                            "lesson-run-lang",
+                            format!("{} · {}", language.label(), language.source_filename()),
+                        )),
+                ),
+        )
+        .child(
+            div()
+                .id("lesson-run-close")
+                .role(Role::Button)
+                .aria_label("Close local run panel")
+                .h_flex()
+                .justify_center()
+                .h(px(24.))
+                .px(px(8.))
+                .rounded(px(5.))
+                .border_1()
+                .border_color(rgb(tokens.control_border))
+                .text_size(px(12.))
+                .text_color(rgb(tokens.ink_secondary))
+                .cursor_pointer()
+                .hover(move |style| style.bg(close_hover_bg))
+                .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                    this.lesson_run_open = false;
+                    cx.notify();
+                }))
+                .child(text_label("lesson-run-close-label", "Close")),
+        );
+
+    let mut drawer = div()
+        .id("lesson-run-drawer")
+        .role(Role::Status)
+        .aria_label("Local run output")
+        .flex_shrink_0()
+        .max_h(px(220.))
+        .overflow_y_scroll()
+        .border_t_1()
+        .border_color(rgb(tokens.line))
+        .bg(rgb(tokens.surface_2))
+        .px(px(14.))
+        .py(px(10.))
+        .flex()
+        .flex_col()
+        .gap(px(6.))
+        .child(header);
+
+    match run_state {
+        RunState::Idle => {
+            drawer = drawer.child(
+                div()
+                    .text_size(px(12.))
+                    .text_color(rgb(tokens.ink_muted))
+                    .child(text_label(
+                        "lesson-run-idle",
+                        "Press Run locally to execute the current snippet with the first test case.",
+                    )),
+            );
+        }
+        RunState::Running => {
+            drawer = drawer.child(
+                div()
+                    .id("lesson-run-status")
+                    .role(Role::Status)
+                    .text_size(px(12.))
+                    .font_family(FONT_MONO)
+                    .text_color(rgb(tokens.ink_secondary))
+                    .child(text_label(
+                        "lesson-run-status-text",
+                        "Running locally (not sandboxed)...",
+                    )),
+            );
+        }
+        RunState::Done {
+            language: ran_language,
+            passed,
+            stdout,
+            stderr,
+            compiler,
+            duration_ms,
+        } => {
+            let (label, color) = match passed {
+                Some(true) => ("PASS", tokens.success),
+                Some(false) => ("FAIL", tokens.danger),
+                None => ("RAN (no expected output)", tokens.ink_secondary),
+            };
+            let summary = format!(
+                "{label} · {} · {} ms",
+                ran_language.label(),
+                duration_ms
+            );
+            drawer = drawer
+                .child(
+                    div()
+                        .id("lesson-run-status")
+                        .role(Role::Status)
+                        .aria_label(summary.clone())
+                        .h_flex()
+                        .flex_wrap()
+                        .gap(px(8.))
+                        .font_family(FONT_MONO)
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_size(px(12.))
+                        .text_color(rgb(color))
+                        .child(text_label("lesson-run-status-text", summary))
+                        .child(
+                            div()
+                                .font_weight(FontWeight::NORMAL)
+                                .text_color(rgb(tokens.ink_muted))
+                                .child(text_label(
+                                    "lesson-run-compiler",
+                                    format!("compiler: {compiler}"),
+                                )),
+                        ),
+                )
+                .child(render_run_output(
+                    tokens,
+                    "lesson-run-stdout",
+                    "stdout",
+                    stdout,
+                ));
+            if !stderr.is_empty() {
+                drawer = drawer.child(render_run_output(
+                    tokens,
+                    "lesson-run-stderr",
+                    "stderr",
+                    stderr,
+                ));
+            }
+        }
+        RunState::Failed(message) => {
+            drawer = drawer.child(
+                div()
+                    .id("lesson-run-status")
+                    .role(Role::Alert)
+                    .flex()
+                    .flex_col()
+                    .gap(px(4.))
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_size(px(12.))
+                            .text_color(rgb(tokens.danger))
+                            .child(text_label("lesson-run-failed-title", "Run failed")),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .text_size(px(12.))
+                            .text_color(rgb(tokens.ink_secondary))
+                            .child(text_label("lesson-run-failed-text", message.clone())),
+                    ),
+            );
+        }
+    }
+    drawer
+}
+
+impl RustyLeetApp {
+    pub(crate) fn load_active_lesson(&mut self, cx: &mut Context<Self>) {
+        let Some(slug) = self.active_chapter.clone() else {
+            return;
+        };
+        self.playback_token = self.playback_token.wrapping_add(1);
+        self.run_token = self.run_token.wrapping_add(1);
+        self.lesson_run_open = false;
+        self.split_dragging = false;
+        self.lesson_scroll_scheduled = false;
+        self.lesson_error = None;
+        match load_lesson_session(&self.paths, &slug) {
+            Ok(mut session) => {
+                let mut saved_pct = 0.0_f32;
+                let mut completed = false;
+                let mut toc = resolve_toc_section(&session.loaded.doc, self.track, None);
+                match self.storage.progress(&slug) {
+                    Ok(Some(row)) => {
+                        saved_pct = row.scroll_pct.clamp(0.0, 100.0);
+                        session.progress_pct = saved_pct;
+                        completed = row.completed_at.is_some();
+                        toc = resolve_toc_section(
+                            &session.loaded.doc,
+                            self.track,
+                            row.last_section_id.as_deref(),
+                        );
+                    }
+                    Ok(None) => {}
+                    Err(err) => self
+                        .errors
+                        .push(format!("failed to read progress for {slug}: {err:#}")),
+                }
+                session.toc_section = toc.clone();
+                self.lesson_saved_pct = saved_pct;
+                self.lesson_saved_section = toc.clone();
+                self.lesson_completed_recorded = completed;
+                if let Some(index) = session
+                    .loaded
+                    .doc
+                    .visible_sections(self.track)
+                    .iter()
+                    .position(|section| Some(section.id.as_str()) == toc.as_deref())
+                {
+                    self.lesson_scroll.scroll_to_item(index);
+                }
+                self.lesson_session = Some(session);
+                self.lesson_focus_pending = true;
+            }
+            Err(err) => {
+                self.lesson_session = None;
+                self.lesson_error = Some(format!("{err:#}"));
+            }
+        }
+        cx.notify();
+    }
+
+    fn lesson_workspace_width(&self, window_width: f32) -> f32 {
+        let layout = SidebarLayout::for_width(
+            window_width,
+            self.sidebar_collapsed,
+            self.overlay_sidebar_open,
+        );
+        match layout {
+            SidebarLayout::Docked => (window_width - SIDEBAR_DOCKED_WIDTH).max(1.0),
+            SidebarLayout::Hidden | SidebarLayout::Overlay => window_width.max(1.0),
+        }
+    }
+
+    fn finish_split_drag(&mut self) {
+        if self.split_dragging {
+            self.split_dragging = false;
+            let value = format!("{:.4}", self.split_ratio.as_f32());
+            self.persist_pref("split_ratio", &value);
+        }
+    }
+
+    fn apply_split_key_action(&mut self, key: SplitKey, shift: bool, cx: &mut Context<Self>) {
+        self.split_ratio = apply_split_key(key, shift, self.split_ratio);
+        let value = format!("{:.4}", self.split_ratio.as_f32());
+        self.persist_pref("split_ratio", &value);
+        cx.notify();
+    }
+
+    fn step_lesson(&mut self, delta: i32, cx: &mut Context<Self>) {
+        if let Some(session) = &mut self.lesson_session {
+            apply_trace_step(session, delta);
+            if !session.playing {
+                self.playback_token = self.playback_token.wrapping_add(1);
+            }
+        }
+        cx.notify();
+    }
+
+    fn toggle_lesson_play(&mut self, cx: &mut Context<Self>) {
+        let Some(session) = self.lesson_session.as_mut() else {
+            return;
+        };
+        let count = session.loaded.trace.step_count();
+        if count == 0 {
+            session.playing = false;
+            cx.notify();
+            return;
+        }
+        if session.playing {
+            session.playing = false;
+            self.playback_token = self.playback_token.wrapping_add(1);
+            cx.notify();
+            return;
+        }
+        if session.step >= count - 1 {
+            session.step = 0;
+        }
+        session.playing = true;
+        self.playback_token = self.playback_token.wrapping_add(1);
+        let token = self.playback_token;
+        cx.spawn(async move |this, cx| {
+            loop {
+                let state = this.update(cx, |app, _cx| {
+                    let Some(session) = &app.lesson_session else {
+                        return (false, 1.0_f32);
+                    };
+                    (
+                        app.playback_token == token && session.playing,
+                        SPEEDS[session.speed_idx % SPEEDS.len()],
+                    )
+                });
+                let Ok((active, speed)) = state else {
+                    break;
+                };
+                if !active {
+                    break;
+                }
+                let delay = Duration::from_millis(playback_interval_ms(speed));
+                cx.background_executor().timer(delay).await;
+                let continue_playing = this
+                    .update(cx, |app, cx| {
+                        if app.playback_token != token {
+                            return false;
+                        }
+                        let Some(session) = app.lesson_session.as_mut() else {
+                            return false;
+                        };
+                        if !session.playing {
+                            return false;
+                        }
+                        apply_trace_step(session, 1);
+                        cx.notify();
+                        session.playing
+                    })
+                    .unwrap_or(false);
+                if !continue_playing {
+                    break;
+                }
+            }
+        })
+        .detach();
+        cx.notify();
+    }
+
+    fn run_lesson_locally(&mut self, cx: &mut Context<Self>) {
+        self.lesson_run_open = true;
+        let Some(session) = self.lesson_session.as_mut() else {
+            cx.notify();
+            return;
+        };
+        let language = session.language;
+        let slug = session.loaded.chapter_slug.clone();
+        let stdin = session
+            .loaded
+            .first_case
+            .as_ref()
+            .map(|case| case.stdin.clone());
+        let expected = session
+            .loaded
+            .first_case
+            .as_ref()
+            .map(|case| case.expected_stdout.clone());
+        session.run_state = RunState::Running;
+        let request = run_request_for(&self.paths, &slug, language, stdin.as_deref());
+        self.run_token = self.run_token.wrapping_add(1);
+        let token = self.run_token;
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move {
+                    let toolchain = probe_toolchains();
+                    let limits = ExecLimits::default();
+                    smol::block_on(run_snippet(&request, &toolchain, &limits))
+                })
+                .await;
+            let _ = this.update(cx, |app, cx| {
+                if app.run_token != token {
+                    return;
+                }
+                if let Some(session) = app.lesson_session.as_mut() {
+                    advance_run_state(session, result, expected.as_deref());
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+        cx.notify();
+    }
+
+    fn select_lesson_section(
+        &mut self,
+        slug: &str,
+        section_id: &str,
+        index: usize,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(session) = self.lesson_session.as_mut() else {
+            return;
+        };
+        session.toc_section = Some(section_id.to_string());
+        let pct = session.progress_pct;
+        if let Err(err) = self
+            .storage
+            .save_progress(slug, pct, Some(section_id))
+        {
+            self.errors
+                .push(format!("failed to save progress for {slug}: {err:#}"));
+        }
+        self.lesson_saved_pct = pct;
+        self.lesson_saved_section = Some(section_id.to_string());
+        self.lesson_scroll.scroll_to_item(index);
+        cx.on_next_frame(window, |this, _window, cx| {
+            this.update_lesson_scroll_progress(cx);
+        });
+        cx.notify();
+    }
+
+    fn update_lesson_scroll_progress(&mut self, cx: &mut Context<Self>) {
+        let offset_y = f32::from(self.lesson_scroll.offset().y);
+        let max_y = f32::from(self.lesson_scroll.max_offset().y);
+        let pct = lesson_progress_pct(offset_y, max_y);
+        let (slug, section) = {
+            let Some(session) = self.lesson_session.as_mut() else {
+                return;
+            };
+            session.progress_pct = pct;
+            (
+                session.loaded.chapter_slug.clone(),
+                session.toc_section.clone(),
+            )
+        };
+        let save_needed = (pct - self.lesson_saved_pct).abs() >= 1.0
+            || section != self.lesson_saved_section;
+        if save_needed {
+            self.lesson_saved_pct = pct;
+            self.lesson_saved_section = section.clone();
+            if let Err(err) = self
+                .storage
+                .save_progress(slug.as_str(), pct, section.as_deref())
+            {
+                self.errors
+                    .push(format!("failed to save progress for {}: {err:#}", slug.as_str()));
+            }
+        }
+        if pct >= 95.0 && !self.lesson_completed_recorded {
+            self.lesson_completed_recorded = true;
+            let now = unix_now();
+            if let Err(err) = self.storage.complete_chapter(slug.as_str(), now) {
+                self.errors
+                    .push(format!("failed to complete {}: {err:#}", slug.as_str()));
+            }
+            if let Err(err) = self.storage.record_activity(CivilDate::today_utc()) {
+                self.errors
+                    .push(format!("failed to record activity: {err:#}"));
+            }
+        }
+        cx.notify();
+    }
+
+    pub(crate) fn render_lesson(
+        &mut self,
+        tokens: &ThemeTokens,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let track = self.track;
+        if let Some(session) = self.lesson_session.as_mut() {
+            let resolved = crate::views::lesson::resolve_toc_section(
+                &session.loaded.doc,
+                track,
+                session.toc_section.as_deref(),
+            );
+            session.toc_section = resolved;
+        }
+        let Some(session) = self.lesson_session.as_ref() else {
+            return div().size_full().into_any_element();
+        };
+        let chapter_slug = session.loaded.chapter_slug.clone();
+        let doc = &session.loaded.doc;
+        let frontmatter = &doc.frontmatter;
+        let trace = &session.loaded.trace;
+        let step_count = trace.step_count();
+        let step = session.step.min(step_count.saturating_sub(1));
+        let meta = trace.step_meta(step);
+        let language = session.language;
+        let visible_sections = doc.visible_sections(track);
+        let active_toc = session.toc_section.clone();
+        let split_ratio = self.split_ratio.as_f32();
+        let progress_pct = session.progress_pct.clamp(0.0, 100.0);
+        let show_adv = frontmatter.advanced
+            || (track == Track::Complete && doc.sections.iter().any(|section| section.advanced));
+
+        let title = frontmatter.title.clone();
+        let summary = frontmatter.summary.clone();
+        let est_label = format!("{} min read", frontmatter.est_minutes);
+        let header = div()
+            .flex()
+            .flex_shrink_0()
+            .flex_col()
+            .gap(px(6.))
+            .px(px(22.))
+            .pt(px(16.))
+            .pb(px(10.))
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .gap(px(8.))
+                    .child(
+                        div()
+                            .font_family(FONT_DISPLAY)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(24.))
+                            .text_color(rgb(tokens.ink))
+                            .child(text_label("lesson-title", title)),
+                    )
+                    .when(show_adv, |el| {
+                        el.child(
+                            div()
+                                .font_family(FONT_MONO)
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_size(px(12.))
+                                .px(px(6.))
+                                .py(px(2.))
+                                .rounded(px(4.))
+                                .bg(rgb(tokens.warn).opacity(0.16))
+                                .text_color(rgb(tokens.warn))
+                                .child(text_label("lesson-adv-badge", "ADV")),
+                        )
+                    }),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .gap(px(6.))
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .text_size(px(12.))
+                            .px(px(6.))
+                            .py(px(2.))
+                            .rounded(px(4.))
+                            .border_1()
+                            .border_color(rgb(tokens.control_border))
+                            .text_color(rgb(tokens.ink_secondary))
+                            .child(text_label("lesson-est", est_label)),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .text_size(px(12.))
+                            .px(px(6.))
+                            .py(px(2.))
+                            .rounded(px(4.))
+                            .border_1()
+                            .border_color(rgb(tokens.control_border))
+                            .text_color(rgb(tokens.ink_secondary))
+                            .child(text_label(
+                                "lesson-progress-chip",
+                                format!("{:.0}% read", progress_pct.round()),
+                            )),
+                    ),
+            )
+            .child(
+                div()
+                    .text_size(px(13.))
+                    .text_color(rgb(tokens.ink_secondary))
+                    .child(text_label("lesson-summary", summary)),
+            );
+
+        let mut toc_row = div()
+            .id("lesson-toc")
+            .role(Role::TabList)
+            .aria_label("Lesson sections")
+            .flex()
+            .flex_row()
+            .gap(px(6.))
+            .px(px(22.))
+            .py(px(8.));
+        for (index, section) in visible_sections.iter().enumerate() {
+            let active = active_toc.as_deref() == Some(section.id.as_str());
+            let id = format!("lesson-toc-{}", section.id);
+            let slug = chapter_slug.clone();
+            let section_id = section.id.clone();
+            let label = section.title.clone();
+            let bg = if active {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.surface)
+            };
+            let fg = if active {
+                rgb(0xFFFFFF)
+            } else {
+                rgb(tokens.ink_secondary)
+            };
+            let hover = if active {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.surface_2)
+            };
+            let border = if active {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.control_border)
+            };
+            let weight = if active {
+                FontWeight::SEMIBOLD
+            } else {
+                FontWeight::NORMAL
+            };
+            toc_row = toc_row.child(
+                div()
+                    .id(id.clone())
+                    .role(Role::Tab)
+                    .aria_label(format!("Jump to {label}"))
+                    .aria_selected(active)
+                    .h_flex()
+                    .justify_center()
+                    .h(px(28.))
+                    .px(px(10.))
+                    .whitespace_nowrap()
+                    .rounded(px(6.))
+                    .border_1()
+                    .border_color(border)
+                    .bg(bg)
+                    .text_size(px(12.))
+                    .font_weight(weight)
+                    .text_color(fg)
+                    .cursor_pointer()
+                    .hover(move |style| style.bg(hover))
+                    .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                        this.select_lesson_section(&slug, &section_id, index, window, cx);
+                    }))
+                    .child(text_label(format!("{id}-label"), label)),
+            );
+        }
+        let toc_wrap = div()
+            .id("lesson-toc-scroll")
+            .w_full()
+            .flex_shrink_0()
+            .overflow_x_scroll()
+            .border_b_1()
+            .border_color(rgb(tokens.line))
+            .child(toc_row);
+
+        let mut prose_scroll = div()
+            .id("lesson-prose-scroll")
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_h(px(0.))
+            .overflow_y_scroll()
+            .track_scroll(&self.lesson_scroll)
+            .px(px(22.))
+            .py(px(18.))
+            .gap(px(22.))
+            .on_scroll(cx.listener(|this, _event: &ScrollEvent, window, cx| {
+                if !this.lesson_scroll_scheduled {
+                    this.lesson_scroll_scheduled = true;
+                    cx.on_next_frame(window, |this, _window, cx| {
+                        this.lesson_scroll_scheduled = false;
+                        this.update_lesson_scroll_progress(cx);
+                    });
+                }
+            }));
+        if visible_sections.is_empty() {
+            prose_scroll = prose_scroll.child(
+                div()
+                    .text_size(px(13.))
+                    .text_color(rgb(tokens.ink_muted))
+                    .child(text_label(
+                        "lesson-prose-empty",
+                        "No sections are visible for the active track.",
+                    )),
+            );
+        }
+        for section in &visible_sections {
+            let mut section_el = div()
+                .id(format!("lesson-section-{}", section.id))
+                .w_full()
+                .max_w(px(PROSE_MEASURE_PX))
+                .flex()
+                .flex_col()
+                .gap(px(10.));
+            if section.title != frontmatter.title {
+                section_el = section_el.child(
+                    div()
+                        .id(format!("lesson-section-head-{}", section.id))
+                        .role(Role::Heading)
+                        .aria_level(2)
+                        .h_flex()
+                        .flex_wrap()
+                        .gap(px(8.))
+                        .child(
+                            div()
+                                .font_family(FONT_DISPLAY)
+                                .font_weight(FontWeight::BOLD)
+                                .text_size(px(20.))
+                                .text_color(rgb(tokens.ink))
+                                .child(text_label(
+                                    format!("lesson-section-title-{}", section.id),
+                                    section.title.clone(),
+                                )),
+                        )
+                        .when(section.advanced, |el| {
+                            el.child(
+                                div()
+                                    .font_family(FONT_MONO)
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_size(px(12.))
+                                    .px(px(6.))
+                                    .py(px(2.))
+                                    .rounded(px(4.))
+                                    .bg(rgb(tokens.warn).opacity(0.16))
+                                    .text_color(rgb(tokens.warn))
+                                    .child(text_label(
+                                        format!("lesson-section-adv-{}", section.id),
+                                        "ADV",
+                                    )),
+                            )
+                        }),
+                );
+            }
+            let mut block_index = 0usize;
+            for block in &section.blocks {
+                match block {
+                    Block::Markdown(text) => {
+                        for prose in build_markdown_blocks(text.as_str()) {
+                            section_el = section_el.child(render_prose_block(
+                                tokens,
+                                &prose,
+                                format!("prose-{}-{block_index}", section.id),
+                            ));
+                            block_index += 1;
+                        }
+                    }
+                    Block::Visualizer(vis) => {
+                        let viz_title = vis
+                            .title
+                            .clone()
+                            .unwrap_or_else(|| "Visualizer".to_string());
+                        let id = format!("viz-card-{}-{block_index}", section.id);
+                        section_el = section_el.child(
+                            div()
+                                .id(id.clone())
+                                .role(Role::Note)
+                                .w_full()
+                                .flex()
+                                .flex_col()
+                                .gap(px(4.))
+                                .rounded(px(8.))
+                                .border_1()
+                                .border_color(rgb(tokens.accent))
+                                .bg(rgb(tokens.surface))
+                                .p(px(12.))
+                                .child(
+                                    div()
+                                        .h_flex()
+                                        .flex_wrap()
+                                        .gap(px(8.))
+                                        .child(
+                                            svg()
+                                                .path("icons/svg/lesson.svg")
+                                                .size(px(16.))
+                                                .text_color(rgb(tokens.accent_text)),
+                                        )
+                                        .child(
+                                            div()
+                                                .font_family(FONT_SANS)
+                                                .font_weight(FontWeight::SEMIBOLD)
+                                                .text_size(px(13.))
+                                                .text_color(rgb(tokens.ink))
+                                                .child(text_label(format!("{id}-title"), viz_title)),
+                                        )
+                                        .child(
+                                            div()
+                                                .font_family(FONT_MONO)
+                                                .text_size(px(12.))
+                                                .px(px(6.))
+                                                .py(px(2.))
+                                                .rounded(px(4.))
+                                                .border_1()
+                                                .border_color(rgb(tokens.control_border))
+                                                .text_color(rgb(tokens.ink_secondary))
+                                                .child(text_label(
+                                                    format!("{id}-kind"),
+                                                    vis.kind.as_str(),
+                                                )),
+                                        ),
+                                )
+                                .child(
+                                    div()
+                                        .text_size(px(12.))
+                                        .text_color(rgb(tokens.ink_muted))
+                                        .child(text_label(
+                                            format!("{id}-hint"),
+                                            "Step in lab",
+                                        )),
+                                ),
+                        );
+                        block_index += 1;
+                    }
+                    Block::Callout(callout) => {
+                        let id = format!("callout-{}-{block_index}", section.id);
+                        let mut card = div()
+                            .id(id.clone())
+                            .role(Role::Note)
+                            .w_full()
+                            .flex()
+                            .flex_col()
+                            .gap(px(6.))
+                            .rounded(px(8.))
+                            .border_1()
+                            .border_color(rgb(tokens.control_border))
+                            .bg(rgb(tokens.surface))
+                            .p(px(12.))
+                            .child(
+                                div()
+                                    .h_flex()
+                                    .gap(px(8.))
+                                    .child(
+                                        svg()
+                                            .path("icons/svg/warning-pitfall.svg")
+                                            .size(px(16.))
+                                            .text_color(rgb(tokens.warn)),
+                                    )
+                                    .child(
+                                        div()
+                                            .font_family(FONT_SANS)
+                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .text_size(px(13.))
+                                            .text_color(rgb(tokens.ink))
+                                            .child(text_label(
+                                                format!("{id}-title"),
+                                                callout.title.clone(),
+                                            )),
+                                    ),
+                            );
+                        card = render_prose_markdown(tokens, &callout.body, &id, card);
+                        section_el = section_el.child(card);
+                        block_index += 1;
+                    }
+                    Block::Proof(proof) => {
+                        let id = format!("proof-{}-{block_index}", section.id);
+                        let mut card = div()
+                            .id(id.clone())
+                            .role(Role::Note)
+                            .w_full()
+                            .flex()
+                            .flex_col()
+                            .gap(px(6.))
+                            .rounded(px(8.))
+                            .border_l_3()
+                            .border_color(rgb(tokens.accent))
+                            .bg(rgb(tokens.surface))
+                            .p(px(12.))
+                            .child(
+                                div()
+                                    .font_family(FONT_SANS)
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_size(px(13.))
+                                    .text_color(rgb(tokens.ink))
+                                    .child(text_label(
+                                        format!("{id}-title"),
+                                        proof.title.clone(),
+                                    )),
+                            );
+                        card = render_prose_markdown(tokens, &proof.body, &id, card);
+                        section_el = section_el.child(card);
+                        block_index += 1;
+                    }
+                }
+            }
+            prose_scroll = prose_scroll.child(section_el);
+        }
+
+        let left_pane = div()
+            .id("lesson-prose-pane")
+            .w(relative(split_ratio))
+            .h_full()
+            .min_w(px(0.))
+            .flex()
+            .flex_col()
+            .overflow_hidden()
+            .bg(rgb(tokens.bg))
+            .child(header)
+            .child(toc_wrap)
+            .child(prose_scroll);
+
+        let sep_hover = rgb(tokens.accent_text);
+        let separator = div()
+            .id("lesson-split-handle")
+            .role(Role::Splitter)
+            .aria_label("Resize lesson panes")
+            .aria_orientation(Orientation::Vertical)
+            .aria_min_numeric_value(36.0)
+            .aria_max_numeric_value(62.0)
+            .aria_numeric_value(f64::from(split_ratio * 100.0))
+            .key_context(CONTEXT_SPLIT_HANDLE)
+            .track_focus(&self.split_focus_handle)
+            .tab_index(0)
+            .w(px(SPLIT_HANDLE_WIDTH))
+            .h_full()
+            .flex_shrink_0()
+            .flex()
+            .justify_center()
+            .cursor_col_resize()
+            .bg(rgb(tokens.line))
+            .hover(move |style| style.bg(sep_hover))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, event: &MouseDownEvent, window, cx| {
+                    this.split_dragging = true;
+                    this.split_drag_start_x = f32::from(event.position.x);
+                    this.split_drag_start_ratio = this.split_ratio;
+                    this.split_drag_width =
+                        this.lesson_workspace_width(f32::from(window.viewport_size().width));
+                    window.focus(&this.split_focus_handle, cx);
+                    cx.notify();
+                }),
+            )
+            .on_action(cx.listener(|this, _: &SplitLeft, _window, cx| {
+                this.apply_split_key_action(SplitKey::Left, false, cx)
+            }))
+            .on_action(cx.listener(|this, _: &SplitRight, _window, cx| {
+                this.apply_split_key_action(SplitKey::Right, false, cx)
+            }))
+            .on_action(cx.listener(|this, _: &SplitLeftLarge, _window, cx| {
+                this.apply_split_key_action(SplitKey::Left, true, cx)
+            }))
+            .on_action(cx.listener(|this, _: &SplitRightLarge, _window, cx| {
+                this.apply_split_key_action(SplitKey::Right, true, cx)
+            }))
+            .on_action(cx.listener(|this, _: &SplitHome, _window, cx| {
+                this.apply_split_key_action(SplitKey::Home, false, cx)
+            }))
+            .on_action(cx.listener(|this, _: &SplitEnd, _window, cx| {
+                this.apply_split_key_action(SplitKey::End, false, cx)
+            }))
+            .child(
+                div()
+                    .w(px(2.))
+                    .h(px(36.))
+                    .rounded(px(1.))
+                    .bg(rgb(tokens.control_border)),
+            );
+
+        let mut lang_tabs = div()
+            .id("lesson-lang-tabs")
+            .role(Role::TabList)
+            .aria_label("Source language")
+            .h_flex()
+            .gap(px(4.));
+        for lang in Language::ALL {
+            let selected = language == lang;
+            let bg = if selected {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.surface)
+            };
+            let fg = if selected {
+                rgb(0xFFFFFF)
+            } else {
+                rgb(tokens.ink_secondary)
+            };
+            let hover = if selected {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.surface_2)
+            };
+            let border = if selected {
+                rgb(tokens.accent)
+            } else {
+                rgb(tokens.control_border)
+            };
+            let weight = if selected {
+                FontWeight::SEMIBOLD
+            } else {
+                FontWeight::NORMAL
+            };
+            let id = format!("lesson-lang-{}", lang.source_filename());
+            lang_tabs = lang_tabs.child(
+                div()
+                    .id(id.clone())
+                    .role(Role::Tab)
+                    .aria_label(lang.label())
+                    .aria_selected(selected)
+                    .h_flex()
+                    .justify_center()
+                    .h(px(30.))
+                    .px(px(10.))
+                    .rounded(px(6.))
+                    .border_1()
+                    .border_color(border)
+                    .bg(bg)
+                    .text_size(px(12.))
+                    .font_family(FONT_MONO)
+                    .font_weight(weight)
+                    .text_color(fg)
+                    .cursor_pointer()
+                    .hover(move |style| style.bg(hover))
+                    .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
+                        if let Some(session) = &mut this.lesson_session {
+                            session.language = lang;
+                        }
+                        cx.notify();
+                    }))
+                    .child(text_label(format!("{id}-label"), lang.label())),
+            );
+        }
+        let step_label = if step_count == 0 {
+            "Step 0 / 0".to_string()
+        } else {
+            format!("Step {} / {}", step + 1, step_count)
+        };
+        let lab_header = div()
+            .flex_shrink_0()
+            .h_flex()
+            .justify_between()
+            .gap(px(8.))
+            .px(px(14.))
+            .py(px(10.))
+            .border_b_1()
+            .border_color(rgb(tokens.line))
+            .child(lang_tabs)
+            .child(
+                div()
+                    .id("lesson-step-badge")
+                    .font_family(FONT_MONO)
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_size(px(12.))
+                    .px(px(8.))
+                    .py(px(3.))
+                    .rounded(px(6.))
+                    .border_1()
+                    .border_color(rgb(tokens.control_border))
+                    .text_color(rgb(tokens.ink_secondary))
+                    .child(text_label("lesson-step-badge-text", step_label)),
+            );
+
+        let narration = meta
+            .map(|meta| meta.narration.clone())
+            .unwrap_or_else(|| {
+                if step_count == 0 {
+                    "No trace steps for this chapter.".to_string()
+                } else {
+                    String::new()
+                }
+            });
+
+        let stage = div()
+            .id("lesson-viz-stage")
+            .flex_shrink_0()
+            .max_h(px(340.))
+            .overflow_y_scroll()
+            .px(px(14.))
+            .pt(px(12.))
+            .child(viz::render_trace(trace, step, tokens));
+
+        let mut legend = div()
+            .id("lesson-legend")
+            .role(Role::Group)
+            .aria_label("Visualizer legend: compare, set, ok, active")
+            .h_flex()
+            .flex_wrap()
+            .gap(px(10.))
+            .px(px(14.))
+            .py(px(6.));
+        for (index, (label, color)) in [
+            ("i·cmp", tokens.warn),
+            ("j·cmp", tokens.warn),
+            ("set", tokens.accent_text),
+            ("ok", tokens.success),
+            ("active", tokens.accent),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            legend = legend.child(
+                div()
+                    .h_flex()
+                    .gap(px(4.))
+                    .child(
+                        div()
+                            .size(px(9.))
+                            .flex_shrink_0()
+                            .rounded(px(2.))
+                            .bg(rgb(color))
+                            .border_1()
+                            .border_color(rgb(tokens.control_border)),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .text_size(px(12.))
+                            .text_color(rgb(tokens.ink_secondary))
+                            .child(text_label(format!("lesson-legend-{index}"), label)),
+                    ),
+            );
+        }
+
+        let narration_row = div()
+            .id("lesson-narration")
+            .role(Role::Status)
+            .aria_label(narration.clone())
+            .px(px(14.))
+            .pb(px(4.))
+            .child(
+                div()
+                    .font_family(FONT_SANS)
+                    .text_size(px(13.))
+                    .text_color(rgb(tokens.ink))
+                    .child(text_label("lesson-narration-text", narration)),
+            );
+
+        let vars_row = div()
+            .id("lesson-vars")
+            .px(px(14.))
+            .pb(px(8.))
+            .child(
+                meta.map(|meta| viz::var_chips(&meta.variables))
+                    .unwrap_or_else(div),
+            );
+
+        let source = session
+            .loaded
+            .sources
+            .get(&language)
+            .map(String::as_str)
+            .unwrap_or("");
+        let lines: Vec<&str> = source.lines().collect();
+        let active_line = meta
+            .map(|meta| line_for_language(&meta.line_map, language))
+            .filter(|line| *line >= 1 && *line <= lines.len());
+        let mut code_rows = div().flex().flex_col();
+        for (index, line) in lines.iter().enumerate() {
+            let line_no = index + 1;
+            let active = active_line == Some(line_no);
+            let mut row = div()
+                .id(format!("lesson-code-line-{line_no}"))
+                .h_flex()
+                .items_start()
+                .gap(px(10.))
+                .px(px(12.))
+                .py(px(2.))
+                .font_family(FONT_MONO)
+                .text_size(px(12.));
+            if active {
+                row = row
+                    .bg(rgb(tokens.accent).opacity(0.18))
+                    .border_l_2()
+                    .border_color(rgb(tokens.accent));
+            }
+            row = row
+                .child(
+                    div()
+                        .w(px(30.))
+                        .flex_shrink_0()
+                        .text_right()
+                        .font_weight(if active {
+                            FontWeight::SEMIBOLD
+                        } else {
+                            FontWeight::NORMAL
+                        })
+                        .text_color(if active {
+                            rgb(tokens.accent_text)
+                        } else {
+                            rgb(tokens.ink_muted)
+                        })
+                        .child(text_label(
+                            format!("lesson-lineno-{line_no}"),
+                            format!("{line_no}"),
+                        )),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w(px(0.))
+                        .whitespace_nowrap()
+                        .text_color(rgb(tokens.ink))
+                        .child(text_label(
+                            format!("lesson-code-text-{line_no}"),
+                            line.to_string(),
+                        )),
+                );
+            code_rows = code_rows.child(row);
+        }
+        if lines.is_empty() {
+            code_rows = code_rows.child(
+                div()
+                    .px(px(12.))
+                    .py(px(8.))
+                    .font_family(FONT_MONO)
+                    .text_size(px(12.))
+                    .text_color(rgb(tokens.ink_muted))
+                    .child(text_label("lesson-code-empty", "Source unavailable")),
+            );
+        }
+        let code_pane = div()
+            .id("lesson-code-pane")
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_h(px(0.))
+            .overflow_y_scroll()
+            .bg(rgb(tokens.surface_code))
+            .border_t_1()
+            .border_color(rgb(tokens.line))
+            .child(code_rows);
+
+        let control_bg = rgb(tokens.surface);
+        let control_hover = rgb(tokens.surface_2);
+        let reset_button = div()
+            .id("lesson-reset")
+            .role(Role::Button)
+            .aria_label("Reset trace to first step")
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .px(px(10.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.control_border))
+            .bg(control_bg)
+            .text_size(px(12.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(rgb(tokens.ink_secondary))
+            .cursor_pointer()
+            .hover(move |style| style.bg(control_hover))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                if let Some(session) = &mut this.lesson_session {
+                    session.step = 0;
+                    session.playing = false;
+                }
+                this.playback_token = this.playback_token.wrapping_add(1);
+                cx.notify();
+            }))
+            .child(text_label("lesson-reset-label", "Reset"));
+
+        let prev_button = div()
+            .id("lesson-prev")
+            .role(Role::Button)
+            .aria_label("Previous trace step")
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .px(px(10.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.control_border))
+            .bg(control_bg)
+            .text_size(px(12.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(rgb(tokens.ink_secondary))
+            .cursor_pointer()
+            .hover(move |style| style.bg(control_hover))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                this.step_lesson(-1, cx);
+            }))
+            .child(text_label("lesson-prev-label", "Prev"));
+
+        let play_label = if session.playing { "Pause" } else { "Play" };
+        let play_button = div()
+            .id("lesson-play")
+            .role(Role::Button)
+            .aria_label(if session.playing {
+                "Pause trace playback"
+            } else {
+                "Play trace"
+            })
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .min_w(px(78.))
+            .px(px(12.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.accent))
+            .bg(rgb(tokens.accent))
+            .text_size(px(12.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(rgb(0xFFFFFF))
+            .cursor_pointer()
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                this.toggle_lesson_play(cx);
+            }))
+            .child(text_label("lesson-play-label", play_label));
+
+        let next_button = div()
+            .id("lesson-next")
+            .role(Role::Button)
+            .aria_label("Next trace step")
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .px(px(10.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.control_border))
+            .bg(control_bg)
+            .text_size(px(12.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(rgb(tokens.ink_secondary))
+            .cursor_pointer()
+            .hover(move |style| style.bg(control_hover))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                this.step_lesson(1, cx);
+            }))
+            .child(text_label("lesson-next-label", "Next"));
+
+        let last_step = step_count.saturating_sub(1);
+        let scrub_fraction = if step_count <= 1 {
+            1.0_f32
+        } else {
+            (step as f32 / last_step as f32).clamp(0.0, 1.0)
+        };
+        let scrub_bounds = self.scrub_bounds.clone();
+        let scrubber = div()
+            .id("lesson-scrubber")
+            .role(Role::Slider)
+            .aria_label("Trace step")
+            .aria_min_numeric_value(0.0)
+            .aria_max_numeric_value(last_step as f64)
+            .aria_numeric_value(step as f64)
+            .aria_value(format!("Step {} of {}", step + 1, step_count))
+            .relative()
+            .flex_1()
+            .min_w(px(80.))
+            .h(px(18.))
+            .flex()
+            .items_center()
+            .cursor_pointer()
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, event: &MouseDownEvent, _window, cx| {
+                    let Some(bounds) = this.scrub_bounds.get() else {
+                        return;
+                    };
+                    let width = f32::from(bounds.size.width);
+                    if width <= 0.0 {
+                        return;
+                    }
+                    let fraction =
+                        ((f32::from(event.position.x) - f32::from(bounds.origin.x)) / width)
+                            .clamp(0.0, 1.0);
+                    let Some(session) = &mut this.lesson_session else {
+                        return;
+                    };
+                    let count = session.loaded.trace.step_count();
+                    if count == 0 {
+                        return;
+                    }
+                    session.step =
+                        ((fraction * (count - 1) as f32).round() as usize).min(count - 1);
+                    if session.step == count - 1 {
+                        session.playing = false;
+                    }
+                    cx.notify();
+                }),
+            )
+            .child(
+                div()
+                    .w_full()
+                    .h(px(4.))
+                    .rounded(px(2.))
+                    .bg(rgb(tokens.surface_2))
+                    .child(
+                        div()
+                            .h_full()
+                            .rounded(px(2.))
+                            .w(relative(scrub_fraction))
+                            .bg(rgb(tokens.accent)),
+                    ),
+            )
+            .child(
+                canvas(
+                    move |bounds, _window, _cx| {
+                        scrub_bounds.set(Some(bounds));
+                    },
+                    |_bounds, (), _window, _cx| {},
+                )
+                .absolute()
+                .top(px(0.))
+                .left(px(0.))
+                .w_full()
+                .h_full(),
+            );
+
+        let speed_idx = session.speed_idx % SPEEDS.len();
+        let speed_value = SPEEDS[speed_idx];
+        let speed_button = div()
+            .id("lesson-speed")
+            .role(Role::Button)
+            .aria_label(format!("Playback speed {speed_value}x"))
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .px(px(10.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.control_border))
+            .bg(control_bg)
+            .font_family(FONT_MONO)
+            .text_size(px(12.))
+            .text_color(rgb(tokens.ink_secondary))
+            .cursor_pointer()
+            .hover(move |style| style.bg(control_hover))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                if let Some(session) = &mut this.lesson_session {
+                    session.speed_idx = cycle_speed_index(session.speed_idx);
+                }
+                cx.notify();
+            }))
+            .child(text_label(
+                "lesson-speed-label",
+                format!("Speed {}", format_speed(speed_value)),
+            ));
+
+        let run_button = div()
+            .id("lesson-run")
+            .role(Role::Button)
+            .aria_label(format!("Run {} snippet locally", language.label()))
+            .h_flex()
+            .justify_center()
+            .h(px(28.))
+            .px(px(12.))
+            .rounded(px(6.))
+            .border_1()
+            .border_color(rgb(tokens.accent))
+            .bg(rgb(tokens.accent))
+            .text_size(px(12.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(rgb(0xFFFFFF))
+            .cursor_pointer()
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                this.run_lesson_locally(cx);
+            }))
+            .child(text_label("lesson-run-label", "Run locally"));
+
+        let transport = div()
+            .flex()
+            .flex_col()
+            .flex_shrink_0()
+            .gap(px(8.))
+            .px(px(14.))
+            .py(px(8.))
+            .border_t_1()
+            .border_color(rgb(tokens.line))
+            .bg(rgb(tokens.surface))
+            .child(
+                div()
+                    .h_flex()
+                    .gap(px(8.))
+                    .child(reset_button)
+                    .child(prev_button)
+                    .child(play_button)
+                    .child(next_button)
+                    .child(scrubber),
+            )
+            .child(
+                div()
+                    .h_flex()
+                    .justify_between()
+                    .gap(px(8.))
+                    .child(speed_button)
+                    .child(run_button),
+            );
+
+        let drawer = if self.lesson_run_open {
+            Some(render_run_drawer(
+                tokens,
+                &session.run_state,
+                language,
+                cx,
+            ))
+        } else {
+            None
+        };
+
+        let mut right_pane = div()
+            .id("lesson-lab")
+            .flex()
+            .flex_col()
+            .flex_1()
+            .min_w(px(0.))
+            .h_full()
+            .overflow_hidden()
+            .bg(rgb(tokens.surface))
+            .child(lab_header)
+            .child(stage)
+            .child(legend)
+            .child(narration_row)
+            .child(vars_row)
+            .child(code_pane)
+            .child(transport);
+        if let Some(drawer) = drawer {
+            right_pane = right_pane.child(drawer);
+        }
+
+        div()
+            .id("lesson-view")
+            .relative()
+            .flex()
+            .flex_row()
+            .size_full()
+            .overflow_hidden()
+            .key_context(CONTEXT_LESSON)
+            .track_focus(&self.lesson_focus_handle)
+            .on_action(cx.listener(|this, _: &StepBackward, _window, cx| {
+                this.step_lesson(-1, cx)
+            }))
+            .on_action(cx.listener(|this, _: &StepForward, _window, cx| {
+                this.step_lesson(1, cx)
+            }))
+            .on_action(cx.listener(|this, _: &TogglePlay, _window, cx| {
+                this.toggle_lesson_play(cx)
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, _event: &MouseDownEvent, window, cx| {
+                    if this.split_dragging {
+                        return;
+                    }
+                    window.focus(&this.lesson_focus_handle, cx);
+                }),
+            )
+            .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _window, cx| {
+                if !this.split_dragging {
+                    return;
+                }
+                let dx = f32::from(event.position.x) - this.split_drag_start_x;
+                let width = this.split_drag_width.max(1.0);
+                this.split_ratio = SplitRatio::new(
+                    this.split_drag_start_ratio.as_f32() + dx / width,
+                );
+                cx.notify();
+            }))
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(|this, _event: &MouseUpEvent, _window, cx| {
+                    this.finish_split_drag();
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up_out(
+                MouseButton::Left,
+                cx.listener(|this, _event: &MouseUpEvent, _window, cx| {
+                    this.finish_split_drag();
+                    cx.notify();
+                }),
+            )
+            .child(left_pane)
+            .child(separator)
+            .child(right_pane)
+            .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeMap;
+    use std::path::PathBuf;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    use dsa_content::parse_lesson;
+    use dsa_core::trace::{
+        Array1DStep, Array1DTrace, LineMap, StepMeta, Trace,
+    };
+
+    use crate::state::{LessonSession, LoadedLesson, RunState, SplitKey, SplitRatio, SPEEDS};
+
+    const LESSON: &str = "---\ntitle: Merge Sort\nvolume: sorting\nslug: sorting/merge-sort\nsummary: Split and merge.\nest_minutes: 30\nadvanced: false\n---\n## Why\n\nSorting matters.\n\n:::visualizer kind=array_1d title=\"Merge steps\"\n:::\n\n## Brute Force\n\nNaive.\n\n:::advanced\n## Deep Dive\n\nBonus.\n:::\n";
+
+    fn meta(step_index: usize) -> StepMeta {
+        StepMeta {
+            step_index,
+            narration: format!("step {step_index}"),
+            variables: BTreeMap::new(),
+            line_map: LineMap {
+                cpp: 10,
+                c: 11,
+                py: 12,
+                java: 13,
+            },
+        }
+    }
+
+    fn sample_trace(steps: usize) -> Trace {
+        Trace::Array1D(Array1DTrace {
+            steps: (0..steps)
+                .map(|i| Array1DStep {
+                    meta: meta(i),
+                    array: vec![1],
+                    active: vec![],
+                    compare: None,
+                    markers: BTreeMap::new(),
+                    aux: None,
+                })
+                .collect(),
+        })
+    }
+
+    fn sample_session(steps: usize) -> LessonSession {
+        let doc = parse_lesson(LESSON).unwrap();
+        LessonSession {
+            loaded: LoadedLesson {
+                chapter_slug: "sorting/merge-sort".to_string(),
+                doc,
+                trace: sample_trace(steps),
+                sources: BTreeMap::new(),
+                first_case: None,
+            },
+            language: Language::Cpp20,
+            step: 0,
+            playing: false,
+            speed_idx: 1,
+            run_state: RunState::Idle,
+            toc_section: Some("why".to_string()),
+            progress_pct: 0.0,
+        }
+    }
+
+    #[test]
+    fn line_for_language_maps_all_four() {
+        let map = LineMap {
+            cpp: 10,
+            c: 11,
+            py: 12,
+            java: 13,
+        };
+        assert_eq!(line_for_language(&map, Language::Cpp20), 10);
+        assert_eq!(line_for_language(&map, Language::C17), 11);
+        assert_eq!(line_for_language(&map, Language::Python3), 12);
+        assert_eq!(line_for_language(&map, Language::Java), 13);
+    }
+
+    #[test]
+    fn trace_step_clamps_at_ends() {
+        let mut session = sample_session(3);
+        apply_trace_step(&mut session, 1);
+        assert_eq!(session.step, 1);
+        apply_trace_step(&mut session, 10);
+        assert_eq!(session.step, 2);
+        assert!(!session.playing);
+        apply_trace_step(&mut session, -10);
+        assert_eq!(session.step, 0);
+
+        let mut empty = sample_session(0);
+        apply_trace_step(&mut empty, 1);
+        assert_eq!(empty.step, 0);
+
+        let mut playing = sample_session(3);
+        playing.playing = true;
+        apply_trace_step(&mut playing, 5);
+        assert_eq!(playing.step, 2);
+        assert!(!playing.playing);
+    }
+
+    #[test]
+    fn apply_split_key_all_bindings() {
+        let base = SplitRatio::new(0.5);
+        let cases = [
+            (SplitKey::Left, false, 0.48),
+            (SplitKey::Left, true, 0.45),
+            (SplitKey::Right, false, 0.52),
+            (SplitKey::Right, true, 0.55),
+            (SplitKey::Home, false, 0.36),
+            (SplitKey::End, false, 0.62),
+        ];
+        for (key, shift, expected) in cases {
+            let actual = crate::state::apply_split_key(key, shift, base).as_f32();
+            assert!((actual - expected).abs() < 1e-6, "{key:?} -> {actual}");
+        }
+    }
+
+    #[test]
+    fn sprint_hides_advanced_lesson_sections() {
+        let doc = parse_lesson(LESSON).unwrap();
+        let complete: Vec<&str> = doc
+            .visible_sections(Track::Complete)
+            .iter()
+            .map(|s| s.title.as_str())
+            .collect();
+        let sprint: Vec<&str> = doc
+            .visible_sections(Track::Sprint)
+            .iter()
+            .map(|s| s.title.as_str())
+            .collect();
+        assert_eq!(complete, vec!["Why", "Brute Force", "Deep Dive"]);
+        assert_eq!(sprint, vec!["Why", "Brute Force"]);
+        assert_eq!(
+            resolve_toc_section(&doc, Track::Complete, Some("deep-dive")).as_deref(),
+            Some("deep-dive")
+        );
+        assert_eq!(
+            resolve_toc_section(&doc, Track::Sprint, Some("deep-dive")).as_deref(),
+            Some("why")
+        );
+        assert_eq!(
+            resolve_toc_section(&doc, Track::Sprint, None).as_deref(),
+            Some("why")
+        );
+    }
+
+    #[test]
+    fn run_state_pass_fail_compares_expected() {
+        let mut session = sample_session(1);
+        let result = |stdout: &str, exit_code: i32| RunResult {
+            language: Language::Cpp20,
+            compiler: "g++ 14.2".to_string(),
+            stdout: stdout.to_string(),
+            stderr: String::new(),
+            exit_code,
+            duration_ms: 12,
+        };
+
+        advance_run_state(&mut session, Ok(result("1 2 3\n", 0)), Some("1 2 3\n"));
+        match &session.run_state {
+            RunState::Done {
+                language,
+                passed,
+                stdout,
+                compiler,
+                duration_ms,
+                ..
+            } => {
+                assert_eq!(*language, Language::Cpp20);
+                assert_eq!(*passed, Some(true));
+                assert_eq!(stdout, "1 2 3\n");
+                assert_eq!(compiler, "g++ 14.2");
+                assert_eq!(*duration_ms, 12);
+            }
+            other => panic!("expected Done, got {other:?}"),
+        }
+
+        advance_run_state(&mut session, Ok(result("1 2 4", 0)), Some("1 2 3"));
+        assert!(matches!(
+            session.run_state,
+            RunState::Done {
+                passed: Some(false),
+                ..
+            }
+        ));
+
+        advance_run_state(&mut session, Ok(result("1 2 3", 1)), Some("1 2 3"));
+        assert!(matches!(
+            session.run_state,
+            RunState::Done {
+                passed: Some(false),
+                ..
+            }
+        ));
+
+        advance_run_state(&mut session, Ok(result("anything", 0)), None);
+        assert!(matches!(
+            session.run_state,
+            RunState::Done { passed: None, .. }
+        ));
+
+        let err = RunnerError::MissingTool {
+            language: Language::Cpp20,
+            tool: "g++",
+            hint: "Install g++".to_string(),
+        };
+        advance_run_state(&mut session, Err(err), Some("1 2 3"));
+        match &session.run_state {
+            RunState::Failed(message) => assert!(message.contains("g++"), "{message}"),
+            other => panic!("expected Failed, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn markdown_blocks_parse_paragraph_list_code_and_image() {
+        let input = "## Subheading\n\nUse `left` and **right** pointers.\n\n- one\n- two\n\n```rust\nlet x = 1;\n## not a heading\n```\n\n![Merge diagram](figures/merge.svg)\n";
+        let blocks = build_markdown_blocks(input);
+        assert_eq!(
+            blocks,
+            vec![
+                ProseBlock::Heading {
+                    level: 2,
+                    text: "Subheading".to_string(),
+                },
+                ProseBlock::Paragraph(
+                    "Use `left` and **right** pointers.".to_string()
+                ),
+                ProseBlock::Bullet(vec!["one".to_string(), "two".to_string()]),
+                ProseBlock::Code("let x = 1;\n## not a heading".to_string()),
+                ProseBlock::Image {
+                    alt: "Merge diagram".to_string(),
+                    src: "figures/merge.svg".to_string(),
+                },
+            ]
+        );
+        assert!(build_markdown_blocks("   \n\n").is_empty());
+    }
+
+    #[test]
+    fn inline_spans_parse_code_and_bold() {
+        assert_eq!(
+            parse_inline("Use `left` and **right** pointers."),
+            vec![
+                InlineSpan::Text("Use ".to_string()),
+                InlineSpan::Code("left".to_string()),
+                InlineSpan::Text(" and ".to_string()),
+                InlineSpan::Bold("right".to_string()),
+                InlineSpan::Text(" pointers.".to_string()),
+            ]
+        );
+        assert_eq!(
+            parse_inline("plain **unclosed"),
+            vec![InlineSpan::Text("plain **unclosed".to_string())]
+        );
+    }
+
+    #[test]
+    fn playback_speed_constant() {
+        assert_eq!(SPEEDS, [0.5, 1.0, 1.5, 2.0]);
+        assert_eq!(SPEEDS[1], 1.0);
+        assert_eq!(playback_interval_ms(0.5), 800);
+        assert_eq!(playback_interval_ms(1.0), 400);
+        assert_eq!(playback_interval_ms(1.5), 266);
+        assert_eq!(playback_interval_ms(2.0), 200);
+        assert_eq!(cycle_speed_index(0), 1);
+        assert_eq!(cycle_speed_index(3), 0);
+    }
+
+    #[test]
+    fn lesson_progress_pct_formula() {
+        assert_eq!(lesson_progress_pct(0.0, 400.0), 0.0);
+        assert_eq!(lesson_progress_pct(-200.0, 400.0), 50.0);
+        assert_eq!(lesson_progress_pct(-400.0, 400.0), 100.0);
+        assert_eq!(lesson_progress_pct(-500.0, 400.0), 100.0);
+        assert_eq!(lesson_progress_pct(100.0, 400.0), 0.0);
+        assert_eq!(lesson_progress_pct(0.0, 0.0), 100.0);
+        assert_eq!(lesson_progress_pct(f32::NAN, 400.0), 0.0);
+    }
+
+    static NEXT_ID: AtomicU64 = AtomicU64::new(0);
+
+    struct TempRoot {
+        path: PathBuf,
+    }
+
+    impl TempRoot {
+        fn new(tag: &str) -> Self {
+            let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
+            let path = std::env::temp_dir().join(format!(
+                "rustyleet-lesson-{tag}-{}-{id}",
+                std::process::id()
+            ));
+            let _ = std::fs::remove_dir_all(&path);
+            std::fs::create_dir_all(&path).unwrap();
+            Self { path }
+        }
+    }
+
+    impl Drop for TempRoot {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.path);
+        }
+    }
+
+    #[test]
+    fn load_lesson_session_reads_doc_trace_sources_and_first_case() {
+        let root = TempRoot::new("fixture");
+        let paths = ContentPaths::new(root.path.clone());
+        let content = paths.content_dir().join("sorting");
+        std::fs::create_dir_all(&content).unwrap();
+        std::fs::write(paths.lesson_path("sorting/merge-sort"), LESSON).unwrap();
+        let dir = paths.snippet_dir("sorting/merge-sort");
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("trace.json"),
+            r#"{"kind":"array_1d","steps":[{"step_index":0,"narration":"start","variables":{},"line_map":{"cpp":10,"c":11,"py":12,"java":13},"array":[2,1],"active":[],"compare":null,"markers":{},"aux":null}]}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("tests.json"),
+            r#"{"cases":[{"name":"basic","stdin":"2\n1\n","expected_stdout":"1 2\n"}]}"#,
+        )
+        .unwrap();
+        std::fs::write(dir.join("solution.cpp"), "// cpp").unwrap();
+        std::fs::write(dir.join("solution.c"), "// c").unwrap();
+        std::fs::write(dir.join("solution.py"), "# py").unwrap();
+        std::fs::write(dir.join("Solution.java"), "// java").unwrap();
+
+        let session = load_lesson_session(&paths, "sorting/merge-sort").unwrap();
+        assert_eq!(session.loaded.chapter_slug, "sorting/merge-sort");
+        assert_eq!(session.loaded.doc.frontmatter.title, "Merge Sort");
+        assert_eq!(session.loaded.trace.step_count(), 1);
+        assert_eq!(session.loaded.sources.len(), 4);
+        assert_eq!(
+            session.loaded.sources.get(&Language::Cpp20).map(String::as_str),
+            Some("// cpp")
+        );
+        assert_eq!(
+            session.loaded.sources.get(&Language::Java).map(String::as_str),
+            Some("// java")
+        );
+        assert_eq!(
+            session.loaded.first_case,
+            Some(dsa_content::TestCase {
+                name: "basic".to_string(),
+                stdin: "2\n1\n".to_string(),
+                expected_stdout: "1 2\n".to_string(),
+            })
+        );
+        assert_eq!(session.language, Language::Cpp20);
+        assert_eq!(session.step, 0);
+        assert!(!session.playing);
+        assert_eq!(session.speed_idx, 1);
+        assert!(matches!(session.run_state, RunState::Idle));
+        assert_eq!(session.toc_section.as_deref(), Some("why"));
+        assert_eq!(session.progress_pct, 0.0);
+
+        std::fs::remove_file(dir.join("solution.py")).unwrap();
+        let err = load_lesson_session(&paths, "sorting/merge-sort")
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("solution.py"), "{err}");
+    }
+
+    #[test]
+    fn run_request_uses_snippet_dir_and_first_case_stdin() {
+        let request = run_request_for(
+            &ContentPaths::new(PathBuf::from("/tmp/rustyleet-data")),
+            "sorting/merge-sort",
+            Language::Cpp20,
+            Some("2\n1\n"),
+        );
+        assert_eq!(
+            request.source,
+            PathBuf::from("/tmp/rustyleet-data/snippets/sorting/merge-sort/solution.cpp")
+        );
+        assert_eq!(request.stdin, "2\n1\n");
+        assert!(!request.sanitize);
+        assert_eq!(request.compiler, CompilerChoice::Auto);
+        let no_case = run_request_for(
+            &ContentPaths::new(PathBuf::from("/tmp/rustyleet-data")),
+            "sorting/merge-sort",
+            Language::Java,
+            None,
+        );
+        assert_eq!(no_case.stdin, "");
+        assert_eq!(no_case.source.file_name().unwrap(), "Solution.java");
+    }
+}

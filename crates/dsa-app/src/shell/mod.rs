@@ -1,9 +1,11 @@
 //! Application shell: bootstrap assets, root view, sidebar, top bar.
 
 use std::borrow::Cow;
+use std::cell::Cell;
 use std::collections::HashSet;
+use std::rc::Rc;
 
-use dsa_content::{ContentPaths, LessonDoc};
+use dsa_content::ContentPaths;
 use dsa_core::curriculum::{Curriculum, Track};
 use dsa_core::sheet::SheetProblem;
 use dsa_runner::Language;
@@ -11,18 +13,20 @@ use dsa_storage::date::CivilDate;
 use dsa_storage::repo::Storage;
 use gpui_kit::component::input::InputState;
 use gpui_kit::component::theme::{Theme as ComponentTheme, ThemeMode as ComponentThemeMode};
+use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, App, AssetSource, ClickEvent, Context, ElementId, Entity, FocusHandle, FontWeight,
-    Result, Rgba, SharedString, Subscription, Text, Window, div, px, rgb,
+    AnyElement, App, AssetSource, Bounds, ClickEvent, Context, ElementId, Entity, FocusHandle,
+    FontWeight, Result, Rgba, ScrollHandle, SharedString, Subscription, Text, Window, div, px, rgb,
 };
 
 use crate::keymap::{
     CloseOverlay, GoHub, GoLesson, GoMistakes, GoSheet, GoTopics, ToggleQuickRef, ToggleSidebar,
 };
-use crate::state::{Route, SheetFilter, SplitRatio};
+use crate::state::{LessonSession, Route, SheetFilter, SplitRatio};
 use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
 use crate::views::hub::HeatmapFocus;
+use crate::views::lesson::resolve_toc_section;
 use crate::views::topics::TopicFilterState;
 
 pub mod quick_ref;
@@ -173,7 +177,24 @@ pub struct RustyLeetApp {
     pub(crate) quick_ref_open: bool,
     pub(crate) quick_ref_lang: Language,
     pub(crate) split_ratio: SplitRatio,
-    pub(crate) lesson: Option<LessonDoc>,
+    pub(crate) lesson_session: Option<LessonSession>,
+    pub(crate) lesson_error: Option<String>,
+    pub(crate) lesson_focus_pending: bool,
+    pub(crate) lesson_focus_handle: FocusHandle,
+    pub(crate) split_focus_handle: FocusHandle,
+    pub(crate) lesson_scroll: ScrollHandle,
+    pub(crate) lesson_scroll_scheduled: bool,
+    pub(crate) lesson_saved_pct: f32,
+    pub(crate) lesson_saved_section: Option<String>,
+    pub(crate) lesson_completed_recorded: bool,
+    pub(crate) playback_token: u64,
+    pub(crate) run_token: u64,
+    pub(crate) lesson_run_open: bool,
+    pub(crate) split_dragging: bool,
+    pub(crate) split_drag_start_x: f32,
+    pub(crate) split_drag_start_ratio: SplitRatio,
+    pub(crate) split_drag_width: f32,
+    pub(crate) scrub_bounds: Rc<Cell<Option<Bounds<gpui_kit::Pixels>>>>,
     pub(crate) sheet_filter: SheetFilter,
     pub(crate) topics_filter: TopicFilterState,
     pub(crate) topics_search: Option<Entity<InputState>>,
@@ -259,7 +280,24 @@ impl RustyLeetApp {
             quick_ref_open: false,
             quick_ref_lang: Language::Cpp20,
             split_ratio: data.prefs.split_ratio,
-            lesson: None,
+            lesson_session: None,
+            lesson_error: None,
+            lesson_focus_pending: false,
+            lesson_focus_handle: cx.focus_handle(),
+            split_focus_handle: cx.focus_handle(),
+            lesson_scroll: ScrollHandle::new(),
+            lesson_scroll_scheduled: false,
+            lesson_saved_pct: 0.0,
+            lesson_saved_section: None,
+            lesson_completed_recorded: false,
+            playback_token: 0,
+            run_token: 0,
+            lesson_run_open: false,
+            split_dragging: false,
+            split_drag_start_x: 0.0,
+            split_drag_start_ratio: data.prefs.split_ratio,
+            split_drag_width: 1.0,
+            scrub_bounds: Rc::new(Cell::new(None)),
             sheet_filter: SheetFilter::default(),
             topics_filter: TopicFilterState::default(),
             topics_search: None,
@@ -322,6 +360,14 @@ impl RustyLeetApp {
 
     pub(crate) fn navigate(&mut self, route: Route, cx: &mut Context<Self>) {
         self.route = route;
+        if route == Route::Lesson {
+            self.lesson_focus_pending = true;
+        } else {
+            self.playback_token = self.playback_token.wrapping_add(1);
+            if let Some(session) = &mut self.lesson_session {
+                session.playing = false;
+            }
+        }
         self.persist_pref("last_route", route.as_str());
         self.overlay_sidebar_open = false;
         cx.notify();
@@ -334,6 +380,24 @@ impl RustyLeetApp {
             Track::Sprint => "sprint",
         };
         self.persist_pref("track", value);
+        if let Some(session) = &mut self.lesson_session {
+            let resolved = resolve_toc_section(
+                &session.loaded.doc,
+                track,
+                session.toc_section.as_deref(),
+            );
+            session.toc_section = resolved.clone();
+            self.lesson_saved_section = resolved;
+            if let Some(index) = session
+                .loaded
+                .doc
+                .visible_sections(track)
+                .iter()
+                .position(|section| Some(section.id.as_str()) == session.toc_section.as_deref())
+            {
+                self.lesson_scroll.scroll_to_item(index);
+            }
+        }
         cx.notify();
     }
 
@@ -368,7 +432,7 @@ impl RustyLeetApp {
         self.route = Route::Lesson;
         self.persist_pref("last_route", Route::Lesson.as_str());
         self.overlay_sidebar_open = false;
-        cx.notify();
+        self.load_active_lesson(cx);
     }
 
     fn render_current_view(
@@ -391,18 +455,80 @@ impl RustyLeetApp {
                 "Log and review mistakes to turn them into lasting recall.",
             ),
             Route::Lesson => {
-                let chapter_title = self
-                    .active_chapter
-                    .as_deref()
-                    .and_then(|slug| self.curriculum.find_chapter(slug))
-                    .map(|(_, chapter)| chapter.title.clone())
-                    .unwrap_or_else(|| "Select a lesson".to_string());
-                let subtitle = if self.active_chapter.is_some() {
-                    "The split-pane lesson IDE will appear here."
+                if self.active_chapter.is_some()
+                    && self.lesson_session.is_none()
+                    && self.lesson_error.is_none()
+                {
+                    self.load_active_lesson(cx);
+                }
+                if self.lesson_session.is_some() {
+                    if self.lesson_focus_pending {
+                        self.lesson_focus_pending = false;
+                        window.focus(&self.lesson_focus_handle, cx);
+                    }
+                    self.render_lesson(tokens, cx)
+                } else if let Some(error) = self.lesson_error.clone() {
+                    let retry_hover_bg = rgb(tokens.surface_2);
+                    div()
+                        .id("lesson-load-error")
+                        .size_full()
+                        .flex()
+                        .flex_col()
+                        .items_center()
+                        .justify_center()
+                        .gap(px(12.))
+                        .p(px(28.))
+                        .child(
+                            div()
+                                .font_family(FONT_DISPLAY)
+                                .font_weight(FontWeight::BOLD)
+                                .text_size(px(20.))
+                                .text_color(rgb(tokens.ink))
+                                .child(text_label(
+                                    "lesson-load-error-title",
+                                    "Could not load this lesson",
+                                )),
+                        )
+                        .child(
+                            div()
+                                .max_w(px(560.))
+                                .font_family(crate::theme::FONT_MONO)
+                                .text_size(px(12.))
+                                .text_color(rgb(tokens.ink_secondary))
+                                .child(text_label("lesson-load-error-text", error)),
+                        )
+                        .child(
+                            div()
+                                .id("lesson-load-retry")
+                                .role(gpui_kit::Role::Button)
+                                .aria_label("Retry loading lesson")
+                                .h_flex()
+                                .justify_center()
+                                .h(px(34.))
+                                .px(px(14.))
+                                .rounded(px(8.))
+                                .border_1()
+                                .border_color(rgb(tokens.control_border))
+                                .bg(rgb(tokens.surface))
+                                .text_size(px(13.))
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_color(rgb(tokens.ink_secondary))
+                                .cursor_pointer()
+                                .hover(move |style| style.bg(retry_hover_bg))
+                                .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
+                                    this.lesson_error = None;
+                                    this.load_active_lesson(cx);
+                                }))
+                                .child(text_label("lesson-load-retry-label", "Retry")),
+                        )
+                        .into_any_element()
                 } else {
-                    "Choose a chapter from the sidebar course tree."
-                };
-                placeholder_view(tokens, &chapter_title, subtitle)
+                    placeholder_view(
+                        tokens,
+                        "Select a lesson",
+                        "Choose a chapter from the sidebar course tree.",
+                    )
+                }
             }
         }
     }
