@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "levels=0\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\n42\n",
+      "expected_stdout": "levels=1\nlevel 0: 42\n"
+    },
+    {
+      "name": "balanced",
+      "stdin": "7\n4 2 6 1 3 5 7\n",
+      "expected_stdout": "levels=3\nlevel 0: 4\nlevel 1: 2 6\nlevel 2: 1 3 5 7\n"
+    },
+    {
+      "name": "skewed_left",
+      "stdin": "7\n9 8 null 7 null null null\n",
+      "expected_stdout": "levels=3\nlevel 0: 9\nlevel 1: 8\nlevel 2: 7\n"
+    },
+    {
+      "name": "sparse_null_slots",
+      "stdin": "8\n5 3 8 null 4 null 9 null\n",
+      "expected_stdout": "levels=3\nlevel 0: 5\nlevel 1: 3 8\nlevel 2: 4 9\n"
+    },
+    {
+      "name": "negatives_duplicates",
+      "stdin": "7\n-1 0 -1 -2 0 null 5\n",
+      "expected_stdout": "levels=3\nlevel 0: -1\nlevel 1: 0 -1\nlevel 2: -2 0 5\n"
+    },
+    {
+      "name": "wide_uneven",
+      "stdin": "15\n10 5 20 2 null 15 30 1 3 null null 12 18 25 40\n",
+      "expected_stdout": "levels=4\nlevel 0: 10\nlevel 1: 5 20\nlevel 2: 2 15 30\nlevel 3: 1 3 12 18 25 40\n"
+    }
+  ]
+}

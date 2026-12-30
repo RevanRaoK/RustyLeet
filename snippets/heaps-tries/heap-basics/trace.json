@@ -1,0 +1,1192 @@
+{
+  "kind": "tree_heap_trie",
+  "steps": [
+    {
+      "active": null,
+      "compare": [],
+      "highlighted": [],
+      "line_map": {
+        "c": 110,
+        "cpp": 80,
+        "java": 90,
+        "py": 45
+      },
+      "narration": "A binary min-heap stores its complete tree in array order; the smallest key is at index 0.",
+      "nodes": [],
+      "root": null,
+      "step_index": 0,
+      "variables": {
+        "size": 0
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 5 at index 0 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h0",
+          "label": "5",
+          "parent": null,
+          "value": 5
+        }
+      ],
+      "root": 0,
+      "step_index": 1,
+      "variables": {
+        "index": 0,
+        "value": 5
+      }
+    },
+    {
+      "active": 1,
+      "compare": [
+        0,
+        1
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 3 at index 1 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [
+            1
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h0",
+          "label": "5",
+          "parent": null,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        }
+      ],
+      "root": 0,
+      "step_index": 2,
+      "variables": {
+        "index": 1,
+        "value": 3
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0,
+        1
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Child 3 is smaller than parent 5; swap them to restore the min-heap.",
+      "nodes": [
+        {
+          "children": [
+            1
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h0",
+          "label": "5",
+          "parent": null,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        }
+      ],
+      "root": 0,
+      "step_index": 3,
+      "variables": {
+        "child": 1,
+        "parent": 0
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "After the swap, 3 sits at index 0 and may still need to rise.",
+      "nodes": [
+        {
+          "children": [
+            1
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h1",
+          "label": "5",
+          "parent": 0,
+          "value": 5
+        }
+      ],
+      "root": 0,
+      "step_index": 4,
+      "variables": {
+        "index": 0,
+        "value": 3
+      }
+    },
+    {
+      "active": 2,
+      "compare": [
+        0,
+        2
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 8 at index 2 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h1",
+          "label": "5",
+          "parent": 0,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        }
+      ],
+      "root": 0,
+      "step_index": 5,
+      "variables": {
+        "index": 2,
+        "value": 8
+      }
+    },
+    {
+      "active": 3,
+      "compare": [
+        1,
+        3
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 1 at index 3 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [
+            3
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h1",
+          "label": "5",
+          "parent": 0,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        }
+      ],
+      "root": 0,
+      "step_index": 6,
+      "variables": {
+        "index": 3,
+        "value": 1
+      }
+    },
+    {
+      "active": 1,
+      "compare": [
+        1,
+        3
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Child 1 is smaller than parent 5; swap them to restore the min-heap.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [
+            3
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h1",
+          "label": "5",
+          "parent": 0,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        }
+      ],
+      "root": 0,
+      "step_index": 7,
+      "variables": {
+        "child": 3,
+        "parent": 1
+      }
+    },
+    {
+      "active": 1,
+      "compare": [
+        0,
+        1
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "After the swap, 1 sits at index 1 and may still need to rise.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [
+            3
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h1",
+          "label": "1",
+          "parent": 0,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        }
+      ],
+      "root": 0,
+      "step_index": 8,
+      "variables": {
+        "index": 1,
+        "value": 1
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0,
+        1
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Child 1 is smaller than parent 3; swap them to restore the min-heap.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "3",
+          "parent": null,
+          "value": 3
+        },
+        {
+          "children": [
+            3
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h1",
+          "label": "1",
+          "parent": 0,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        }
+      ],
+      "root": 0,
+      "step_index": 9,
+      "variables": {
+        "child": 1,
+        "parent": 0
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "After the swap, 1 sits at index 0 and may still need to rise.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "1",
+          "parent": null,
+          "value": 1
+        },
+        {
+          "children": [
+            3
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        }
+      ],
+      "root": 0,
+      "step_index": 10,
+      "variables": {
+        "index": 0,
+        "value": 1
+      }
+    },
+    {
+      "active": 4,
+      "compare": [
+        1,
+        4
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 9 at index 4 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "1",
+          "parent": null,
+          "value": 1
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        }
+      ],
+      "root": 0,
+      "step_index": 11,
+      "variables": {
+        "index": 4,
+        "value": 9
+      }
+    },
+    {
+      "active": 5,
+      "compare": [
+        2,
+        5
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Append 2 at index 5 of the complete tree shape.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "1",
+          "parent": null,
+          "value": 1
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h5",
+          "label": "2",
+          "parent": 2,
+          "value": 2
+        }
+      ],
+      "root": 0,
+      "step_index": 12,
+      "variables": {
+        "index": 5,
+        "value": 2
+      }
+    },
+    {
+      "active": 2,
+      "compare": [
+        2,
+        5
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "Child 2 is smaller than parent 8; swap them to restore the min-heap.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "1",
+          "parent": null,
+          "value": 1
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h5",
+          "label": "2",
+          "parent": 2,
+          "value": 2
+        }
+      ],
+      "root": 0,
+      "step_index": 13,
+      "variables": {
+        "child": 5,
+        "parent": 2
+      }
+    },
+    {
+      "active": 2,
+      "compare": [
+        0,
+        2
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 41,
+        "cpp": 10,
+        "java": 21,
+        "py": 8
+      },
+      "narration": "After the swap, 2 sits at index 2 and may still need to rise.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "1",
+          "parent": null,
+          "value": 1
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "L"
+          ],
+          "id": "h2",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h5",
+          "label": "8",
+          "parent": 2,
+          "value": 8
+        }
+      ],
+      "root": 0,
+      "step_index": 14,
+      "variables": {
+        "index": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0,
+        1,
+        2
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 59,
+        "cpp": 23,
+        "java": 37,
+        "py": 18
+      },
+      "narration": "Remove minimum 1; move last value 8 to the root, then sift down.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "8",
+          "parent": null,
+          "value": 8
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        }
+      ],
+      "root": 0,
+      "step_index": 15,
+      "variables": {
+        "popped": 1,
+        "root": 8
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0,
+        2
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 59,
+        "cpp": 23,
+        "java": 37,
+        "py": 18
+      },
+      "narration": "Swap 8 with smaller child 2 at index 2.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "8",
+          "parent": null,
+          "value": 8
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        }
+      ],
+      "root": 0,
+      "step_index": 16,
+      "variables": {
+        "child": 2,
+        "index": 0
+      }
+    },
+    {
+      "active": 2,
+      "compare": [
+        2
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 59,
+        "cpp": 23,
+        "java": 37,
+        "py": 18
+      },
+      "narration": "Continue sifting down from index 2.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "2",
+          "parent": null,
+          "value": 2
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        }
+      ],
+      "root": 0,
+      "step_index": 17,
+      "variables": {
+        "index": 2
+      }
+    },
+    {
+      "active": 0,
+      "compare": [
+        0
+      ],
+      "highlighted": [],
+      "line_map": {
+        "c": 120,
+        "cpp": 80,
+        "java": 95,
+        "py": 48
+      },
+      "narration": "Every parent is no larger than its children; the array still satisfies the heap property.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h0",
+          "label": "2",
+          "parent": null,
+          "value": 2
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "h1",
+          "label": "3",
+          "parent": 0,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h2",
+          "label": "8",
+          "parent": 0,
+          "value": 8
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h3",
+          "label": "5",
+          "parent": 1,
+          "value": 5
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "h4",
+          "label": "9",
+          "parent": 1,
+          "value": 9
+        }
+      ],
+      "root": 0,
+      "step_index": 18,
+      "variables": {
+        "array": "2 3 8 5 9",
+        "size": 5
+      }
+    }
+  ]
+}

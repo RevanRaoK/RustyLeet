@@ -1,0 +1,1248 @@
+{
+  "kind": "tree_heap_trie",
+  "steps": [
+    {
+      "active": null,
+      "compare": [],
+      "highlighted": [],
+      "line_map": {
+        "c": 133,
+        "cpp": 99,
+        "java": 104,
+        "py": 62
+      },
+      "narration": "Start preorder traversal from the root of the example tree.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 0,
+      "variables": {
+        "nodes": 6
+      }
+    },
+    {
+      "active": 0,
+      "compare": [],
+      "highlighted": [
+        0
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 4 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 1,
+      "variables": {
+        "node": "4",
+        "visited": 1
+      }
+    },
+    {
+      "active": 1,
+      "compare": [],
+      "highlighted": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 2 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 2,
+      "variables": {
+        "node": "2",
+        "visited": 2
+      }
+    },
+    {
+      "active": 3,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 1 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 3,
+      "variables": {
+        "node": "1",
+        "visited": 3
+      }
+    },
+    {
+      "active": 3,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 1; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 4,
+      "variables": {
+        "node": "1",
+        "visited": 3
+      }
+    },
+    {
+      "active": 4,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 3 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 5,
+      "variables": {
+        "node": "3",
+        "visited": 4
+      }
+    },
+    {
+      "active": 4,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 3; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 6,
+      "variables": {
+        "node": "3",
+        "visited": 4
+      }
+    },
+    {
+      "active": 1,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 2; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 7,
+      "variables": {
+        "node": "2",
+        "visited": 4
+      }
+    },
+    {
+      "active": 2,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 6 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 8,
+      "variables": {
+        "node": "6",
+        "visited": 5
+      }
+    },
+    {
+      "active": 5,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 56,
+        "java": 28,
+        "py": 7
+      },
+      "narration": "Preorder visits 7 before descending into its children.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 9,
+      "variables": {
+        "node": "7",
+        "visited": 6
+      }
+    },
+    {
+      "active": 5,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 7; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 10,
+      "variables": {
+        "node": "7",
+        "visited": 6
+      }
+    },
+    {
+      "active": 2,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 6; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 11,
+      "variables": {
+        "node": "6",
+        "visited": 6
+      }
+    },
+    {
+      "active": 0,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 66,
+        "cpp": 58,
+        "java": 30,
+        "py": 9
+      },
+      "narration": "Finished both subtrees of 4; return to the caller.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 12,
+      "variables": {
+        "node": "4",
+        "visited": 6
+      }
+    },
+    {
+      "active": null,
+      "compare": [],
+      "highlighted": [
+        0,
+        1,
+        3,
+        4,
+        2,
+        5
+      ],
+      "line_map": {
+        "c": 166,
+        "cpp": 119,
+        "java": 122,
+        "py": 81
+      },
+      "narration": "Preorder is complete: root, left subtree, then right subtree.",
+      "nodes": [
+        {
+          "children": [
+            1,
+            2
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n0",
+          "label": "4",
+          "parent": null,
+          "value": 4
+        },
+        {
+          "children": [
+            3,
+            4
+          ],
+          "edge_labels": [
+            "L",
+            "R"
+          ],
+          "id": "n1",
+          "label": "2",
+          "parent": 0,
+          "value": 2
+        },
+        {
+          "children": [
+            5
+          ],
+          "edge_labels": [
+            "R"
+          ],
+          "id": "n2",
+          "label": "6",
+          "parent": 0,
+          "value": 6
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n3",
+          "label": "1",
+          "parent": 1,
+          "value": 1
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n4",
+          "label": "3",
+          "parent": 1,
+          "value": 3
+        },
+        {
+          "children": [],
+          "edge_labels": [],
+          "id": "n6",
+          "label": "7",
+          "parent": 2,
+          "value": 7
+        }
+      ],
+      "root": 0,
+      "step_index": 13,
+      "variables": {
+        "preorder": "4 2 1 3 6 7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"name": "empty", "stdin": "0\n", "expected_stdout": "max_depth=0 nodes=0 sum=0 diameter=0\n"},
+    {"name": "single", "stdin": "1\n42\n", "expected_stdout": "max_depth=1 nodes=1 sum=42 diameter=0\n"},
+    {"name": "balanced", "stdin": "7\n5 3 8 1 4 7 9\n", "expected_stdout": "max_depth=3 nodes=7 sum=37 diameter=4\n"},
+    {"name": "skewed_chain", "stdin": "8\n10 9 null 8 null null null 7\n", "expected_stdout": "max_depth=4 nodes=4 sum=34 diameter=3\n"},
+    {"name": "sparse_single_child_chain", "stdin": "7\n1 2 null 3 null null null\n", "expected_stdout": "max_depth=3 nodes=3 sum=6 diameter=2\n"},
+    {"name": "negatives_duplicates", "stdin": "7\n-5 0 -5 -3 0 null -5\n", "expected_stdout": "max_depth=3 nodes=6 sum=-18 diameter=4\n"},
+    {"name": "wide_star", "stdin": "9\n0 -2 3 4 -1 5 6 null null\n", "expected_stdout": "max_depth=3 nodes=7 sum=15 diameter=4\n"}
+  ]
+}

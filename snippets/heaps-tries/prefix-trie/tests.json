@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty_trie",
+      "stdin": "4\nQ cat\nC ca\nC z\nQ a\n",
+      "expected_stdout": "no\n0\n0\nno\n"
+    },
+    {
+      "name": "exact_lookup",
+      "stdin": "9\nI cat\nI car\nI dog\nQ cat\nQ ca\nQ dog\nQ birds\nC c\nC ca\n",
+      "expected_stdout": "yes\nno\nyes\nno\n2\n2\n"
+    },
+    {
+      "name": "shared_prefix_counts",
+      "stdin": "17\nI cat\nI car\nI card\nI care\nI dog\nI do\nC ca\nC car\nC care\nC d\nC do\nC z\nQ do\nQ care\nQ ca\nC cat\nC cards\n",
+      "expected_stdout": "4\n3\n1\n2\n2\n0\nyes\nyes\nno\n1\n0\n"
+    },
+    {
+      "name": "duplicate_words",
+      "stdin": "11\nI app\nI app\nI apple\nC app\nI apple\nI apply\nC app\nQ app\nQ appl\nC apple\nQ apply\n",
+      "expected_stdout": "2\n3\nyes\nno\n1\nyes\n"
+    },
+    {
+      "name": "word_and_longer_prefix",
+      "stdin": "9\nI app\nI apple\nI apply\nQ app\nQ appl\nC app\nC apple\nC ap\nQ applex\n",
+      "expected_stdout": "yes\nno\n3\n1\n3\nno\n"
+    },
+    {
+      "name": "single_char",
+      "stdin": "5\nI a\nQ a\nQ b\nC a\nC ab\n",
+      "expected_stdout": "yes\nno\n1\n0\n"
+    },
+    {
+      "name": "unsorted_inserts",
+      "stdin": "11\nI zebra\nI apple\nI apply\nI ape\nI bat\nC ap\nC a\nC b\nC z\nQ bat\nQ ba\n",
+      "expected_stdout": "3\n3\n1\n1\nyes\nno\n"
+    }
+  ]
+}

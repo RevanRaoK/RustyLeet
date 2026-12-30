@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty_tree_ops",
+      "stdin": "4\nP\nS 5\nD 5\nP\n",
+      "expected_stdout": "empty\nno\nempty\n"
+    },
+    {
+      "name": "duplicates_ignored",
+      "stdin": "8\nI 5\nI 3\nI 5\nI 7\nI 3\nP\nS 3\nS 4\n",
+      "expected_stdout": "3 5 7\nyes\nno\n"
+    },
+    {
+      "name": "delete_leaf_and_one_child",
+      "stdin": "11\nI 10\nI 5\nI 15\nI 3\nI 7\nD 3\nP\nD 5\nP\nS 5\nS 7\n",
+      "expected_stdout": "5 7 10 15\n7 10 15\nno\nyes\n"
+    },
+    {
+      "name": "delete_two_children_root",
+      "stdin": "13\nI 50\nI 30\nI 70\nI 20\nI 40\nI 60\nI 80\nD 50\nP\nD 30\nP\nD 999\nS 60\n",
+      "expected_stdout": "20 30 40 60 70 80\n20 40 60 70 80\nyes\n"
+    },
+    {
+      "name": "skewed_insert_delete",
+      "stdin": "10\nI 1\nI 2\nI 3\nI 4\nI 5\nI 6\nP\nD 1\nD 6\nP\n",
+      "expected_stdout": "1 2 3 4 5 6\n2 3 4 5\n"
+    },
+    {
+      "name": "negatives_duplicates",
+      "stdin": "10\nI -10\nI 0\nI -20\nI -10\nI 5\nP\nD -10\nP\nS -10\nS -20\n",
+      "expected_stdout": "-20 -10 0 5\n-20 0 5\nno\nyes\n"
+    },
+    {
+      "name": "delete_only_node",
+      "stdin": "4\nI 42\nS 42\nD 42\nP\n",
+      "expected_stdout": "yes\nempty\n"
+    }
+  ]
+}
