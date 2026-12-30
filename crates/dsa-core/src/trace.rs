@@ -502,13 +502,7 @@ mod tests {
         let value = serde_json::to_value(trace).expect("serialize");
         assert_eq!(value["kind"], kind);
         let step = &value["steps"][0];
-        for key in [
-            "step_index",
-            "narration",
-            "variables",
-            "line_map",
-            "meta",
-        ] {
+        for key in ["step_index", "narration", "variables", "line_map", "meta"] {
             if key == "meta" {
                 assert!(step.get(key).is_none(), "meta should be flattened");
             } else {
@@ -520,7 +514,10 @@ mod tests {
         assert_eq!(&back, trace);
         assert_eq!(back.kind().as_str(), kind);
         assert_eq!(back.step_count(), 1);
-        assert_eq!(back.step_meta(0), Some(&trace.step_meta(0).unwrap().clone()));
+        assert_eq!(
+            back.step_meta(0),
+            Some(&trace.step_meta(0).unwrap().clone())
+        );
         assert_eq!(back.line_maps().len(), 1);
     }
 
@@ -532,8 +529,14 @@ mod tests {
 
     #[test]
     fn frame_state_is_snake_case() {
-        assert_eq!(serde_json::to_string(&FrameState::Pending).unwrap(), "\"pending\"");
-        assert_eq!(serde_json::to_string(&FrameState::Active).unwrap(), "\"active\"");
+        assert_eq!(
+            serde_json::to_string(&FrameState::Pending).unwrap(),
+            "\"pending\""
+        );
+        assert_eq!(
+            serde_json::to_string(&FrameState::Active).unwrap(),
+            "\"active\""
+        );
         assert_eq!(
             serde_json::to_string(&FrameState::Returned).unwrap(),
             "\"returned\""

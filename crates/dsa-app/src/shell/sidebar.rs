@@ -7,8 +7,8 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation,
-    div, img, px, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, FontWeight, Radians, Role, Transformation, div, img, px,
+    rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
@@ -76,9 +76,9 @@ impl RustyLeetApp {
                 .cursor_pointer()
                 .hover(move |style| style.bg(hover))
                 .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-                .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
-                    this.set_track(track, cx)
-                }))
+                .on_click(
+                    cx.listener(move |this, _: &ClickEvent, _window, cx| this.set_track(track, cx)),
+                )
                 .child(text_label(format!("{id}-label"), label));
             switch = switch.child(button);
         }
@@ -125,18 +125,14 @@ impl RustyLeetApp {
             .border_b_1()
             .border_color(rgb(tokens.line))
             .child(
-                div()
-                    .h_flex()
-                    .gap(px(9.))
-                    .child(logo)
-                    .child(
-                        div()
-                            .font_family(FONT_DISPLAY)
-                            .font_weight(FontWeight::BOLD)
-                            .text_size(px(17.))
-                            .text_color(rgb(tokens.ink))
-                            .child(text!("RustyLeet")),
-                    ),
+                div().h_flex().gap(px(9.)).child(logo).child(
+                    div()
+                        .font_family(FONT_DISPLAY)
+                        .font_weight(FontWeight::BOLD)
+                        .text_size(px(17.))
+                        .text_color(rgb(tokens.ink))
+                        .child(text!("RustyLeet")),
+                ),
             )
             .child(
                 div()
@@ -151,9 +147,9 @@ impl RustyLeetApp {
                     .cursor_pointer()
                     .hover(move |style| style.bg(collapse_hover_bg))
                     .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-                    .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
-                        this.collapse_sidebar(cx)
-                    }))
+                    .on_click(
+                        cx.listener(|this, _: &ClickEvent, _window, cx| this.collapse_sidebar(cx)),
+                    )
                     .child(
                         svg()
                             .path("icons/svg/sidebar-toggle.svg")
@@ -241,9 +237,15 @@ impl RustyLeetApp {
                     this.toggle_volume(&volume_slug, cx)
                 }))
                 .child(
-                    div().h_flex().gap(px(7.)).min_w(px(0.)).child(chevron).child(
-                        text_label(format!("volume-label-{}", volume.slug), volume_title),
-                    ),
+                    div()
+                        .h_flex()
+                        .gap(px(7.))
+                        .min_w(px(0.))
+                        .child(chevron)
+                        .child(text_label(
+                            format!("volume-label-{}", volume.slug),
+                            volume_title,
+                        )),
                 );
 
             let mut volume_column = div().flex().flex_col().gap(px(3.)).child(volume_header);
@@ -326,9 +328,7 @@ impl RustyLeetApp {
                                         .overflow_hidden()
                                         .whitespace_nowrap()
                                         .text_ellipsis()
-                                        .when(is_active, |el| {
-                                            el.font_weight(FontWeight::SEMIBOLD)
-                                        })
+                                        .when(is_active, |el| el.font_weight(FontWeight::SEMIBOLD))
                                         .child(text_label(
                                             format!("chapter-label-{}", chapter.slug),
                                             chapter.title.clone(),
@@ -391,11 +391,7 @@ impl RustyLeetApp {
             .child(footer);
 
         if layout == SidebarLayout::Overlay {
-            sidebar = sidebar
-                .absolute()
-                .top(px(0.))
-                .left(px(0.))
-                .bottom(px(0.));
+            sidebar = sidebar.absolute().top(px(0.)).left(px(0.)).bottom(px(0.));
         }
         sidebar.into_any_element()
     }

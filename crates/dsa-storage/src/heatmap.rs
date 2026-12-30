@@ -226,7 +226,12 @@ mod tests {
     #[test]
     fn streak_ends_at_dec_31_and_does_not_spill_years() {
         let mut activity = BTreeMap::new();
-        for date in [d(2025, 12, 31), d(2026, 12, 29), d(2026, 12, 30), d(2026, 12, 31)] {
+        for date in [
+            d(2025, 12, 31),
+            d(2026, 12, 29),
+            d(2026, 12, 30),
+            d(2026, 12, 31),
+        ] {
             activity.insert(date, 2);
         }
         let hm = build_heatmap(2026, &activity, d(2026, 12, 31));

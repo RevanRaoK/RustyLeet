@@ -209,14 +209,8 @@ fn paint_tree_edges(
         let base = (edge.to.0 - ux * size, edge.to.1 - uy * size);
         let mut head = PathBuilder::fill();
         head.move_to(origin + point(px(edge.to.0), px(edge.to.1)));
-        head.line_to(origin + point(
-            px(base.0 - uy * half),
-            px(base.1 + ux * half),
-        ));
-        head.line_to(origin + point(
-            px(base.0 + uy * half),
-            px(base.1 - ux * half),
-        ));
+        head.line_to(origin + point(px(base.0 - uy * half), px(base.1 + ux * half)));
+        head.line_to(origin + point(px(base.0 + uy * half), px(base.1 - ux * half)));
         head.close();
         if let Ok(path) = head.build() {
             window.paint_path(path, rgb(edge.color));
@@ -253,10 +247,7 @@ fn collect_edges(step: &TreeHeapTrieStep) -> Vec<(usize, usize, String)> {
     edges
 }
 
-fn node_tag(
-    step: &TreeHeapTrieStep,
-    index: usize,
-) -> (&'static str, u32, bool) {
+fn node_tag(step: &TreeHeapTrieStep, index: usize) -> (&'static str, u32, bool) {
     if step.active == Some(index) {
         ("active", 0, false)
     } else if step.compare.contains(&index) && step.highlighted.contains(&index) {
@@ -303,9 +294,16 @@ pub fn render(step: &TreeHeapTrieStep, tokens: &ThemeTokens) -> AnyElement {
     let rects = tree_layout(&step.nodes, step.root, width, height);
     let canvas_h = height + TOP_PAD + 20.0;
 
-    let mut header = div().flex().flex_row().flex_wrap().gap(px(6.)).items_center();
+    let mut header = div()
+        .flex()
+        .flex_row()
+        .flex_wrap()
+        .gap(px(6.))
+        .items_center();
     let mut has_badges = false;
-    if let Some(active) = step.active && active < n {
+    if let Some(active) = step.active
+        && active < n
+    {
         header = header.child(state_badge(&format!("active {active}")));
         has_badges = true;
     }
@@ -319,12 +317,7 @@ pub fn render(step: &TreeHeapTrieStep, tokens: &ThemeTokens) -> AnyElement {
         header = header.child(state_badge(&format!("set {}", highlighted.len())));
         has_badges = true;
     }
-    let compare: Vec<usize> = step
-        .compare
-        .iter()
-        .copied()
-        .filter(|i| *i < n)
-        .collect();
+    let compare: Vec<usize> = step.compare.iter().copied().filter(|i| *i < n).collect();
     if !compare.is_empty() {
         let list = compare
             .iter()
@@ -356,15 +349,15 @@ pub fn render(step: &TreeHeapTrieStep, tokens: &ThemeTokens) -> AnyElement {
         tree_edges.push(TreeEdge { from, to, color });
     }
 
-    let mut plot = div()
-        .relative()
-        .w(px(width))
-        .h(px(canvas_h));
+    let mut plot = div().relative().w(px(width)).h(px(canvas_h));
     let plot_w = width;
     plot = plot.child(
-        canvas(move |_, _, _| {}, move |bounds, _, window, _| {
-            paint_tree_edges(window, bounds.origin, &tree_edges);
-        })
+        canvas(
+            move |_, _, _| {},
+            move |bounds, _, window, _| {
+                paint_tree_edges(window, bounds.origin, &tree_edges);
+            },
+        )
         .absolute()
         .left(px(0.))
         .top(px(0.))
@@ -557,7 +550,11 @@ mod tests {
                 if (rects[i].y - rects[j].y).abs() < 0.01 {
                     let overlap = rects[i].x < rects[j].x + rects[j].w
                         && rects[j].x < rects[i].x + rects[i].w;
-                    assert!(!overlap, "rects {i} and {j} overlap: {:?} {:?}", rects[i], rects[j]);
+                    assert!(
+                        !overlap,
+                        "rects {i} and {j} overlap: {:?} {:?}",
+                        rects[i], rects[j]
+                    );
                 }
             }
         }

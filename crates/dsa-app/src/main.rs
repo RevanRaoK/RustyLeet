@@ -16,17 +16,14 @@ use dsa_content::{load_curriculum, load_sheet_validated, paths};
 use dsa_storage::migrations::default_db_path;
 use dsa_storage::repo::Storage;
 use gpui_kit::prelude::*;
-use gpui_kit::{
-    TitlebarOptions, WindowBounds, WindowOptions, px, size,
-};
+use gpui_kit::{TitlebarOptions, WindowBounds, WindowOptions, px, size};
 
 const FONT_BRICOLAGE: &[u8] =
     include_bytes!("../../../assets/fonts/BricolageGrotesque-Variable.ttf");
 const FONT_PLEX: &[u8] = include_bytes!("../../../assets/fonts/IBMPlexSans-Variable.ttf");
 const FONT_PLEX_ITALIC: &[u8] =
     include_bytes!("../../../assets/fonts/IBMPlexSans-Italic-Variable.ttf");
-const FONT_JETBRAINS: &[u8] =
-    include_bytes!("../../../assets/fonts/JetBrainsMono-Variable.ttf");
+const FONT_JETBRAINS: &[u8] = include_bytes!("../../../assets/fonts/JetBrainsMono-Variable.ttf");
 const FONT_JETBRAINS_ITALIC: &[u8] =
     include_bytes!("../../../assets/fonts/JetBrainsMono-Italic-Variable.ttf");
 

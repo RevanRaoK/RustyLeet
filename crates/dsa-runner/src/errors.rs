@@ -97,9 +97,7 @@ fn needs_install_advice(tool: &str, hint: &str) -> bool {
         return true;
     }
     match tool {
-        "g++" | "gcc" | "clang++" | "clang" => {
-            !(lower.contains("gcc") && lower.contains("clang"))
-        }
+        "g++" | "gcc" | "clang++" | "clang" => !(lower.contains("gcc") && lower.contains("clang")),
         _ => false,
     }
 }
@@ -175,10 +173,7 @@ impl fmt::Display for RunnerError {
                 }
                 Ok(())
             }
-            RunnerError::OutputLimitExceeded {
-                phase,
-                limit_bytes,
-            } => write!(
+            RunnerError::OutputLimitExceeded { phase, limit_bytes } => write!(
                 f,
                 "{} output exceeded the {} KB limit ({} bytes).",
                 phase_name(*phase),

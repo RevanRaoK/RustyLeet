@@ -5,10 +5,10 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use smol::Timer;
 use smol::future;
 use smol::io::{AsyncReadExt, AsyncWriteExt};
 use smol::process::{Child, ChildStderr, ChildStdin, ChildStdout, Command, Stdio};
-use smol::Timer;
 
 use crate::errors::{Phase, RunnerError};
 
@@ -45,10 +45,7 @@ impl TempDir {
         let base = std::env::temp_dir();
         loop {
             let id = NEXT_TEMP_ID.fetch_add(1, Ordering::Relaxed);
-            let path = base.join(format!(
-                "rustyleet-{prefix}-{}-{id}",
-                std::process::id()
-            ));
+            let path = base.join(format!("rustyleet-{prefix}-{}-{id}", std::process::id()));
             match fs::create_dir(&path) {
                 Ok(()) => return Ok(Self { path }),
                 Err(err) if err.kind() == io::ErrorKind::AlreadyExists => continue,
@@ -218,13 +215,10 @@ pub async fn run_process(req: ProcessRequest) -> Result<ProcessOutput, RunnerErr
     }
 
     let operation = run_inner(shared.clone(), stdin, stdin_pipe, stdout_pipe, stderr_pipe);
-    let outcome = future::or(
-        async { Outcome::Done(operation.await) },
-        async {
-            Timer::after(timeout).await;
-            Outcome::TimedOut
-        },
-    )
+    let outcome = future::or(async { Outcome::Done(operation.await) }, async {
+        Timer::after(timeout).await;
+        Outcome::TimedOut
+    })
     .await;
 
     match outcome {

@@ -220,14 +220,12 @@ impl Storage {
                 let solved: i64 = r.get(1)?;
                 let attempts: i64 = r.get(3)?;
                 Ok(SheetStatus {
-                    problem_id: u32::try_from(problem_id).map_err(|_| {
-                        rusqlite::Error::IntegralValueOutOfRange(0, problem_id)
-                    })?,
+                    problem_id: u32::try_from(problem_id)
+                        .map_err(|_| rusqlite::Error::IntegralValueOutOfRange(0, problem_id))?,
                     solved: solved != 0,
                     solved_at: r.get(2)?,
-                    attempts: u32::try_from(attempts).map_err(|_| {
-                        rusqlite::Error::IntegralValueOutOfRange(3, attempts)
-                    })?,
+                    attempts: u32::try_from(attempts)
+                        .map_err(|_| rusqlite::Error::IntegralValueOutOfRange(3, attempts))?,
                 })
             })
             .context("querying sheet_statuses")?;
@@ -337,9 +335,7 @@ impl Storage {
                 .with_context(|| format!("completing solve-twice item {id}"))?;
             }
             other => {
-                return Err(anyhow!(
-                    "invalid solve-twice interval {other} on item {id}"
-                ));
+                return Err(anyhow!("invalid solve-twice interval {other} on item {id}"));
             }
         }
         tx.commit().context("committing complete_solve_twice")?;
@@ -559,7 +555,10 @@ mod tests {
 
         s.save_progress("arrays/two-sum", 150.0, Some("optimal"))
             .unwrap();
-        assert_eq!(s.progress("arrays/two-sum").unwrap().unwrap().scroll_pct, 100.0);
+        assert_eq!(
+            s.progress("arrays/two-sum").unwrap().unwrap().scroll_pct,
+            100.0
+        );
         s.save_progress("arrays/two-sum", -10.0, None).unwrap();
         let p = s.progress("arrays/two-sum").unwrap().unwrap();
         assert_eq!(p.scroll_pct, 0.0);
@@ -652,10 +651,7 @@ mod tests {
         assert_eq!(s.active_solve_twice().unwrap().len(), 1);
 
         assert!(s.due_solve_twice(1_000 + 3 * day - 1).unwrap().is_empty());
-        assert_eq!(
-            s.due_solve_twice(1_000 + 3 * day).unwrap()[0].id,
-            id3
-        );
+        assert_eq!(s.due_solve_twice(1_000 + 3 * day).unwrap()[0].id, id3);
 
         // Completing the 3-day item closes it and schedules a 14-day item.
         s.complete_solve_twice(id3, 5_000).unwrap();
@@ -675,10 +671,7 @@ mod tests {
         assert_eq!(active[0].id, id14);
 
         assert!(s.due_solve_twice(5_000 + 14 * day - 1).unwrap().is_empty());
-        assert_eq!(
-            s.due_solve_twice(5_000 + 14 * day).unwrap()[0].id,
-            id14
-        );
+        assert_eq!(s.due_solve_twice(5_000 + 14 * day).unwrap()[0].id, id14);
 
         // Completing the 14-day item closes it permanently.
         s.complete_solve_twice(id14, 9_000).unwrap();
@@ -731,7 +724,13 @@ mod tests {
 
         let s = Storage::open_in_memory().unwrap();
         let id1 = s
-            .add_mistake(Some("ch/one"), Some("p1"), MistakeTag::OffByOne, "edge", 100)
+            .add_mistake(
+                Some("ch/one"),
+                Some("p1"),
+                MistakeTag::OffByOne,
+                "edge",
+                100,
+            )
             .unwrap();
         let id2 = s
             .add_mistake(None, None, MistakeTag::BaseCase, "empty", 100)

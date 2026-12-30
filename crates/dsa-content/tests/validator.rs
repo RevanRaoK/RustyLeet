@@ -3,10 +3,10 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use dsa_content::sheet_loader::load_and_validate_sheet;
 use dsa_content::{
     ContentPaths, load_curriculum, load_sheet, load_sheet_validated, validate_chapter,
 };
-use dsa_content::sheet_loader::load_and_validate_sheet;
 
 static NEXT_ID: AtomicU64 = AtomicU64::new(0);
 
@@ -19,8 +19,10 @@ struct TempRoot {
 impl TempRoot {
     fn new(tag: &str) -> Self {
         let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-        let path = std::env::temp_dir()
-            .join(format!("rustyleet-validator-{tag}-{}-{id}", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "rustyleet-validator-{tag}-{}-{id}",
+            std::process::id()
+        ));
         let _ = fs::remove_dir_all(&path);
         fs::create_dir_all(&path).unwrap();
         Self { path }
@@ -96,7 +98,6 @@ impl Fixture {
     fn write_lesson(&self, body: &str) {
         fs::write(self.paths.lesson_path(SLUG), body).unwrap();
     }
-
 }
 
 fn lesson() -> String {
@@ -138,13 +139,17 @@ fn valid_minimal_chapter_passes() {
 fn zero_and_too_large_line_map_fail_naming_field_and_step() {
     let fixture = Fixture::new("line-map-zero");
     fixture.write_trace(&trace_with_step(0, 0, 2, 2, 2));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("step 0"), "{err}");
     assert!(err.contains("cpp"), "{err}");
 
     let fixture = Fixture::new("line-map-large");
     fixture.write_trace(&trace_with_step(0, 2, 2, 4, 2));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("step 0"), "{err}");
     assert!(err.contains("py"), "{err}");
     assert!(err.contains("solution.py"), "{err}");
@@ -154,7 +159,9 @@ fn zero_and_too_large_line_map_fail_naming_field_and_step() {
 fn non_sequential_step_index_fails() {
     let fixture = Fixture::new("step-index");
     fixture.write_trace(&trace_with_step(1, 2, 2, 2, 2));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("step_index"), "{err}");
     assert!(err.contains("step 0"), "{err}");
 }
@@ -163,7 +170,9 @@ fn non_sequential_step_index_fails() {
 fn mismatched_visualizer_kind_fails() {
     let fixture = Fixture::new("visualizer");
     fixture.write_lesson(&lesson().replace("kind=array_1d", "kind=grid_2d"));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("visualizer"), "{err}");
     assert!(err.contains("array_1d"), "{err}");
     assert!(err.contains("grid_2d"), "{err}");
@@ -173,7 +182,9 @@ fn mismatched_visualizer_kind_fails() {
 fn missing_solution_java_fails() {
     let fixture = Fixture::new("missing-java");
     fs::remove_file(fixture.file("Solution.java")).unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("Solution.java"), "{err}");
 }
 
@@ -184,7 +195,9 @@ fn missing_proof_and_callout_fail_together() {
         .replace(":::proof\nBecause it works.\n:::\n", "")
         .replace(":::callout\nWatch bounds.\n:::\n", "");
     fixture.write_lesson(&stripped);
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("proof"), "{err}");
     assert!(err.contains("callout"), "{err}");
 }
@@ -193,7 +206,9 @@ fn missing_proof_and_callout_fail_together() {
 fn missing_practice_section_fails() {
     let fixture = Fixture::new("missing-practice");
     fixture.write_lesson(&lesson().replace("## Practice", "## Exercises"));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("Practice"), "{err}");
 }
 
@@ -205,7 +220,9 @@ fn banned_cpp_patterns_fail() {
         "#include <bits/stdc++.h>\n#include <vector>\nint solve(int x) { return x + 1; }\n",
     )
     .unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("bits/stdc++.h"), "{err}");
 
     let fixture = Fixture::new("banned-std");
@@ -214,7 +231,9 @@ fn banned_cpp_patterns_fail() {
         "#include <algorithm>\nusing namespace std;\nint solve(int x) { return x + 1; }\n",
     )
     .unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("using namespace std"), "{err}");
 }
 
@@ -222,12 +241,16 @@ fn banned_cpp_patterns_fail() {
 fn bad_frontmatter_and_missing_lesson_fail() {
     let fixture = Fixture::new("frontmatter");
     fixture.write_lesson(&lesson().replace("volume: sorting", "volume: wrong"));
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("volume"), "{err}");
 
     let fixture = Fixture::new("missing-lesson");
     fs::remove_file(fixture.paths.lesson_path(SLUG)).unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("lesson"), "{err}");
 }
 
@@ -235,12 +258,16 @@ fn bad_frontmatter_and_missing_lesson_fail() {
 fn bad_tests_and_empty_source_fail() {
     let fixture = Fixture::new("tests");
     fs::write(fixture.file("tests.json"), r#"{"cases":[]}"#).unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("tests.json"), "{err}");
 
     let fixture = Fixture::new("empty-source");
     fs::write(fixture.file("solution.py"), "\n").unwrap();
-    let err = validate_chapter(&fixture.paths, SLUG).unwrap_err().to_string();
+    let err = validate_chapter(&fixture.paths, SLUG)
+        .unwrap_err()
+        .to_string();
     assert!(err.contains("solution.py"), "{err}");
 }
 
@@ -253,7 +280,11 @@ fn cli_chapter_prints_pass_and_exits_one_on_failure() {
         .arg(fixture.paths.data_root())
         .output()
         .unwrap();
-    assert!(ok.status.success(), "{}", String::from_utf8_lossy(&ok.stderr));
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
     assert!(
         String::from_utf8_lossy(&ok.stdout).starts_with("PASS chapter sorting/merge-sort"),
         "{}",

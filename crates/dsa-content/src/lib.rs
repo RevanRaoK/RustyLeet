@@ -78,8 +78,7 @@ pub fn load_lesson(paths: &ContentPaths, chapter_slug: &str) -> Result<LessonDoc
     let path = paths.lesson_path(chapter_slug);
     let source = std::fs::read_to_string(&path)
         .with_context(|| format!("failed to read lesson {}", path.display()))?;
-    let doc = parse_lesson(&source)
-        .map_err(|err| anyhow::anyhow!("{}: {err}", path.display()))?;
+    let doc = parse_lesson(&source).map_err(|err| anyhow::anyhow!("{}: {err}", path.display()))?;
     if doc.frontmatter.slug != chapter_slug {
         bail!(
             "lesson {} has frontmatter slug '{}' but expected '{chapter_slug}'",
@@ -115,8 +114,10 @@ mod tests {
     impl TempRoot {
         fn new(tag: &str) -> Self {
             let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir()
-                .join(format!("rustyleet-content-{tag}-{}-{id}", std::process::id()));
+            let path = std::env::temp_dir().join(format!(
+                "rustyleet-content-{tag}-{}-{id}",
+                std::process::id()
+            ));
             let _ = fs::remove_dir_all(&path);
             fs::create_dir_all(&path).unwrap();
             Self { path }
@@ -156,7 +157,9 @@ mod tests {
             .to_string();
         assert!(err.contains("wrong/slug"), "{err}");
 
-        let missing = load_lesson(&paths, "sorting/missing").unwrap_err().to_string();
+        let missing = load_lesson(&paths, "sorting/missing")
+            .unwrap_err()
+            .to_string();
         assert!(missing.contains("failed to read lesson"), "{missing}");
     }
 
@@ -166,11 +169,7 @@ mod tests {
         let paths = ContentPaths::new(root.path().to_path_buf());
         let dir = paths.snippet_dir("sorting/merge-sort");
         fs::create_dir_all(&dir).unwrap();
-        fs::write(
-            dir.join("trace.json"),
-            r#"{"kind":"array_1d","steps":[]}"#,
-        )
-        .unwrap();
+        fs::write(dir.join("trace.json"), r#"{"kind":"array_1d","steps":[]}"#).unwrap();
         let trace = load_trace(&paths, "sorting/merge-sort").unwrap();
         assert_eq!(trace.kind().as_str(), "array_1d");
         assert_eq!(trace.step_count(), 0);
@@ -181,7 +180,9 @@ mod tests {
             .to_string();
         assert!(err.contains("failed to parse trace"), "{err}");
 
-        let missing = load_trace(&paths, "sorting/missing").unwrap_err().to_string();
+        let missing = load_trace(&paths, "sorting/missing")
+            .unwrap_err()
+            .to_string();
         assert!(missing.contains("failed to read trace"), "{missing}");
     }
 }

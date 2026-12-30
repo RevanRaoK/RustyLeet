@@ -76,11 +76,7 @@ fn graph_min(nodes: &[GraphNode]) -> (f32, f32) {
 /// Trim an edge at both node circles. Directed edges stop slightly earlier so
 /// the arrowhead lands on the target border. Returns `(start_x, start_y,
 /// end_x, end_y)`; zero-length edges return sanitized endpoints unchanged.
-pub fn edge_geometry(
-    from: (f32, f32),
-    to: (f32, f32),
-    directed: bool,
-) -> (f32, f32, f32, f32) {
+pub fn edge_geometry(from: (f32, f32), to: (f32, f32), directed: bool) -> (f32, f32, f32, f32) {
     let (fx, fy) = (finite_or_zero(from.0), finite_or_zero(from.1));
     let (tx, ty) = (finite_or_zero(to.0), finite_or_zero(to.1));
     let dx = tx - fx;
@@ -155,14 +151,8 @@ fn paint_edges(
             let base = (edge.to.0 - ux * size, edge.to.1 - uy * size);
             let mut head = PathBuilder::fill();
             head.move_to(origin + point(px(edge.to.0), px(edge.to.1)));
-            head.line_to(origin + point(
-                px(base.0 - uy * half),
-                px(base.1 + ux * half),
-            ));
-            head.line_to(origin + point(
-                px(base.0 + uy * half),
-                px(base.1 - ux * half),
-            ));
+            head.line_to(origin + point(px(base.0 - uy * half), px(base.1 + ux * half)));
+            head.line_to(origin + point(px(base.0 + uy * half), px(base.1 - ux * half)));
             head.close();
             if let Ok(path) = head.build() {
                 window.paint_path(path, rgb(edge.color));
@@ -278,10 +268,7 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
     if let Some(active) = step.active_node
         && active < n
     {
-        header = header.child(state_badge(&format!(
-            "active {}",
-            step.nodes[active].label
-        )));
+        header = header.child(state_badge(&format!("active {}", step.nodes[active].label)));
         has_badges = true;
     }
     if let Some(edge_index) = step.active_edge
@@ -324,9 +311,12 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
 
     let mut plot = div().relative().w(px(PLOT_W)).h(px(PLOT_H));
     plot = plot.child(
-        canvas(move |_, _, _| {}, move |bounds, _, window, _| {
-            paint_edges(window, bounds.origin, &paint_edges_list);
-        })
+        canvas(
+            move |_, _, _| {},
+            move |bounds, _, window, _| {
+                paint_edges(window, bounds.origin, &paint_edges_list);
+            },
+        )
         .absolute()
         .left(px(0.))
         .top(px(0.))
@@ -366,12 +356,7 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
                 palette.ink,
                 palette.success,
             ),
-            GraphNodeState::Frontier => (
-                palette.surface,
-                palette.warn,
-                palette.ink,
-                palette.warn,
-            ),
+            GraphNodeState::Frontier => (palette.surface, palette.warn, palette.ink, palette.warn),
             GraphNodeState::Normal => (
                 palette.surface_2,
                 palette.border,
@@ -443,12 +428,7 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
             .flex()
             .flex_col()
             .gap(px(10.))
-            .child(
-                div()
-                    .id("viz-graph-scroll")
-                    .overflow_x_scroll()
-                    .child(plot),
-            )
+            .child(div().id("viz-graph-scroll").overflow_x_scroll().child(plot))
             .child(legend),
     );
     if !step.meta.variables.is_empty() {
@@ -576,12 +556,19 @@ mod tests {
 
     #[test]
     fn graph_render_handles_empty_and_populated_without_panicking() {
-        for mode in [crate::theme::ThemeMode::Dark, crate::theme::ThemeMode::Light] {
+        for mode in [
+            crate::theme::ThemeMode::Dark,
+            crate::theme::ThemeMode::Light,
+        ] {
             let tokens = mode.tokens();
             let empty = step(Vec::new(), Vec::new(), Vec::new(), Vec::new(), None, None);
             let _ = render(&empty, &tokens);
             let mut populated = step(
-                vec![node("a", 0.0, 0.0), node("b", 1.0, 1.0), node("c", 0.5, 1.0)],
+                vec![
+                    node("a", 0.0, 0.0),
+                    node("b", 1.0, 1.0),
+                    node("c", 0.5, 1.0),
+                ],
                 vec![
                     GraphEdge {
                         from: 0,

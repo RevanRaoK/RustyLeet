@@ -33,7 +33,11 @@ struct SourceFile {
     content: String,
 }
 
-fn read_source(dir: &std::path::Path, file: &'static str, errors: &mut Vec<String>) -> Option<String> {
+fn read_source(
+    dir: &std::path::Path,
+    file: &'static str,
+    errors: &mut Vec<String>,
+) -> Option<String> {
     let path = dir.join(file);
     match fs::read_to_string(&path) {
         Ok(content) => Some(content),
@@ -91,7 +95,9 @@ fn validate_lesson(
                 }
             } else {
                 volume_ok = false;
-                errors.push(format!("chapter '{chapter_slug}' is not listed in curriculum"));
+                errors.push(format!(
+                    "chapter '{chapter_slug}' is not listed in curriculum"
+                ));
             }
         }
         Err(err) => {
@@ -130,17 +136,15 @@ fn validate_lesson(
     if doc.has_section("Practice") {
         checks.push(String::from("lesson has Practice section"));
     } else {
-        errors.push(String::from("lesson is missing a section matching 'Practice'"));
+        errors.push(String::from(
+            "lesson is missing a section matching 'Practice'",
+        ));
     }
 
     Some(doc)
 }
 
-fn validate_tests(
-    dir: &std::path::Path,
-    errors: &mut Vec<String>,
-    checks: &mut Vec<String>,
-) {
+fn validate_tests(dir: &std::path::Path, errors: &mut Vec<String>, checks: &mut Vec<String>) {
     let path = dir.join("tests.json");
     let source = match fs::read_to_string(&path) {
         Ok(source) => source,
@@ -157,16 +161,23 @@ fn validate_tests(
         }
     };
     if tests.cases.is_empty() {
-        errors.push(String::from("tests.json must contain at least one test case"));
+        errors.push(String::from(
+            "tests.json must contain at least one test case",
+        ));
     }
     let mut names = HashSet::new();
     for case in &tests.cases {
         if case.name.trim().is_empty() {
-            errors.push(String::from("tests.json contains a test case with an empty name"));
+            errors.push(String::from(
+                "tests.json contains a test case with an empty name",
+            ));
             continue;
         }
         if !names.insert(case.name.as_str()) {
-            errors.push(format!("tests.json has duplicate test case name '{}'", case.name));
+            errors.push(format!(
+                "tests.json has duplicate test case name '{}'",
+                case.name
+            ));
         }
     }
     if !tests.cases.is_empty() {
@@ -231,10 +242,14 @@ fn validate_trace(
         }
     }
     if sequential {
-        checks.push(format!("trace has {count} step(s) with sequential step_index"));
+        checks.push(format!(
+            "trace has {count} step(s) with sequential step_index"
+        ));
     }
     if line_maps_ok {
-        checks.push(String::from("trace line_map entries are within source line bounds"));
+        checks.push(String::from(
+            "trace line_map entries are within source line bounds",
+        ));
     }
     Some(trace)
 }

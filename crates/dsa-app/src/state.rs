@@ -649,11 +649,13 @@ mod tests {
         };
         // Complete keeps the advanced chapter; Sprint redirects to the first visible.
         assert_eq!(
-            resolve_visible_chapter(&curriculum, Track::Complete, Some("sorting/advanced")).as_deref(),
+            resolve_visible_chapter(&curriculum, Track::Complete, Some("sorting/advanced"))
+                .as_deref(),
             Some("sorting/advanced")
         );
         assert_eq!(
-            resolve_visible_chapter(&curriculum, Track::Sprint, Some("sorting/advanced")).as_deref(),
+            resolve_visible_chapter(&curriculum, Track::Sprint, Some("sorting/advanced"))
+                .as_deref(),
             Some("sorting/merge-sort")
         );
         assert_eq!(

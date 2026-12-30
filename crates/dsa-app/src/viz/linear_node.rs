@@ -64,12 +64,7 @@ pub fn has_cycle(nodes: &[LinearNode]) -> bool {
     false
 }
 
-fn push_edge(
-    edges: &mut Vec<EdgePath>,
-    points: Vec<(f32, f32)>,
-    color: u32,
-    dashed: bool,
-) {
+fn push_edge(edges: &mut Vec<EdgePath>, points: Vec<(f32, f32)>, color: u32, dashed: bool) {
     edges.push(EdgePath {
         points,
         color,
@@ -148,15 +143,21 @@ pub fn render(step: &LinearNodeStep, tokens: &ThemeTokens) -> AnyElement {
     let cycle = has_cycle(&step.nodes);
     let tail_null = step.nodes.last().is_some_and(|node| node.next.is_none());
     let reserve = if tail_null { TERM_RESERVE } else { 0.0 };
-    let chain_width = MIN_WIDTH.max(
-        count as f32 * NODE_W + (count.saturating_sub(1)) as f32 * 32.0 + 32.0 + reserve,
-    );
+    let chain_width = MIN_WIDTH
+        .max(count as f32 * NODE_W + (count.saturating_sub(1)) as f32 * 32.0 + 32.0 + reserve);
     let positions = node_positions(count, chain_width - reserve);
     let term_left = (chain_width - reserve) + 16.0;
 
-    let mut header = div().flex().flex_row().flex_wrap().gap(px(6.)).items_center();
+    let mut header = div()
+        .flex()
+        .flex_row()
+        .flex_wrap()
+        .gap(px(6.))
+        .items_center();
     let mut has_badges = false;
-    if let Some(active) = step.active && active < count {
+    if let Some(active) = step.active
+        && active < count
+    {
         header = header.child(state_badge(&format!("active {active}")));
         has_badges = true;
     }
@@ -204,12 +205,7 @@ pub fn render(step: &LinearNodeStep, tokens: &ThemeTokens) -> AnyElement {
         } else {
             push_edge(
                 &mut edges,
-                vec![
-                    (xi, bottom),
-                    (xi, ROUTE_Y),
-                    (xj, ROUTE_Y),
-                    (xj, bottom),
-                ],
+                vec![(xi, bottom), (xi, ROUTE_Y), (xj, ROUTE_Y), (xj, bottom)],
                 palette.warn,
                 true,
             );
@@ -226,15 +222,15 @@ pub fn render(step: &LinearNodeStep, tokens: &ThemeTokens) -> AnyElement {
         );
     }
 
-    let mut plot = div()
-        .relative()
-        .w(px(chain_width))
-        .h(px(PLOT_H));
+    let mut plot = div().relative().w(px(chain_width)).h(px(PLOT_H));
     let canvas_width = chain_width;
     plot = plot.child(
-        canvas(move |_, _, _| {}, move |bounds, _, window, _| {
-            paint_edges(window, bounds.origin, &edges);
-        })
+        canvas(
+            move |_, _, _| {},
+            move |bounds, _, window, _| {
+                paint_edges(window, bounds.origin, &edges);
+            },
+        )
         .absolute()
         .left(px(0.))
         .top(px(0.))
@@ -483,7 +479,10 @@ mod tests {
             assert!((0.0..=500.0).contains(&x));
         }
         for pair in pos.windows(2) {
-            assert!(pair[0].0 < pair[1].0, "positions must increase left to right");
+            assert!(
+                pair[0].0 < pair[1].0,
+                "positions must increase left to right"
+            );
             assert_eq!(pair[0].1, pair[1].1);
         }
         assert_eq!(pos, node_positions(4, 500.0));
@@ -505,11 +504,7 @@ mod tests {
         let self_loop = vec![node("a", Some(0))];
         assert!(has_cycle(&self_loop));
 
-        let tail_into_cycle = vec![
-            node("a", Some(1)),
-            node("b", Some(2)),
-            node("c", Some(1)),
-        ];
+        let tail_into_cycle = vec![node("a", Some(1)), node("b", Some(2)), node("c", Some(1))];
         assert!(has_cycle(&tail_into_cycle));
 
         let out_of_range = vec![node("a", Some(9))];

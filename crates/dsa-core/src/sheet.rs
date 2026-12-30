@@ -50,8 +50,7 @@ impl PlatformLink {
             Platform::GeeksforGeeks => host_ok("geeksforgeeks.org"),
             Platform::NeetCode => host_ok("neetcode.io"),
             Platform::Code360 => {
-                (host_ok("naukri.com") || host_ok("codingninjas.com"))
-                    && code360_path(path)
+                (host_ok("naukri.com") || host_ok("codingninjas.com")) && code360_path(path)
             }
         }
     }
@@ -250,7 +249,8 @@ mod tests {
         for expected in [1, 3] {
             let errs = validate_sheet(&valid_set(), &chapters(), expected).unwrap_err();
             assert!(
-                errs.iter().any(|e| e.contains("count") || e.contains("expected")),
+                errs.iter()
+                    .any(|e| e.contains("count") || e.contains("expected")),
                 "{errs:?}"
             );
         }
@@ -262,7 +262,11 @@ mod tests {
         dup_id[1].id = 1;
         dup_id[1].slug = String::from("other-slug");
         dup_id[1].title = String::from("Other Title");
-        assert!(errors(&dup_id).iter().any(|e| e.contains("duplicate") && e.contains("id")));
+        assert!(
+            errors(&dup_id)
+                .iter()
+                .any(|e| e.contains("duplicate") && e.contains("id"))
+        );
 
         let mut zero_id = valid_set();
         zero_id[0].id = 0;
@@ -270,18 +274,30 @@ mod tests {
 
         let mut dup_slug = valid_set();
         dup_slug[1].slug = dup_slug[0].slug.clone();
-        assert!(errors(&dup_slug).iter().any(|e| e.contains("duplicate") && e.contains("slug")));
+        assert!(
+            errors(&dup_slug)
+                .iter()
+                .any(|e| e.contains("duplicate") && e.contains("slug"))
+        );
 
         let mut dup_title = valid_set();
         dup_title[1].title = dup_title[0].title.clone();
-        assert!(errors(&dup_title).iter().any(|e| e.contains("duplicate") && e.contains("title")));
+        assert!(
+            errors(&dup_title)
+                .iter()
+                .any(|e| e.contains("duplicate") && e.contains("title"))
+        );
     }
 
     #[test]
     fn duplicate_urls_fail() {
         let mut dup_primary = valid_set();
         dup_primary[1].primary_link.url = dup_primary[0].primary_link.url.clone();
-        assert!(errors(&dup_primary).iter().any(|e| e.contains("duplicate") && e.contains("url")));
+        assert!(
+            errors(&dup_primary)
+                .iter()
+                .any(|e| e.contains("duplicate") && e.contains("url"))
+        );
 
         let mut dup_alt = valid_set();
         dup_alt[0].alternate_links.push(PlatformLink {
@@ -290,8 +306,7 @@ mod tests {
             is_free: true,
         });
         dup_alt[1].primary_link.platform = Platform::GeeksforGeeks;
-        dup_alt[1].primary_link.url =
-            String::from("https://www.geeksforgeeks.org/problems/x/1");
+        dup_alt[1].primary_link.url = String::from("https://www.geeksforgeeks.org/problems/x/1");
         assert!(errors(&dup_alt).iter().any(|e| e.contains("duplicate")));
     }
 
@@ -308,7 +323,10 @@ mod tests {
         assert!(errs.iter().any(|e| e.contains("description")));
         assert!(errs.iter().any(|e| e.contains("tags")));
         assert!(errs.iter().any(|e| e.contains("slug")));
-        assert!(errs.iter().any(|e| e.contains("related_chapter") || e.contains("chapter")));
+        assert!(
+            errs.iter()
+                .any(|e| e.contains("related_chapter") || e.contains("chapter"))
+        );
     }
 
     #[test]
@@ -321,8 +339,7 @@ mod tests {
         let mut ok = valid_set();
         ok[0].is_premium_redirect = true;
         ok[0].primary_link.platform = Platform::Code360;
-        ok[0].primary_link.url =
-            String::from("https://www.naukri.com/code360/problems/x_123");
+        ok[0].primary_link.url = String::from("https://www.naukri.com/code360/problems/x_123");
         assert_eq!(validate_sheet(&ok, &chapters(), 2), Ok(()));
     }
 
@@ -330,7 +347,11 @@ mod tests {
     fn primary_must_be_free() {
         let mut p = valid_set();
         p[0].primary_link.is_free = false;
-        assert!(errors(&p).iter().any(|e| e.contains("is_free") || e.contains("free")));
+        assert!(
+            errors(&p)
+                .iter()
+                .any(|e| e.contains("is_free") || e.contains("free"))
+        );
     }
 
     #[test]
@@ -341,16 +362,29 @@ mod tests {
 
         let mut mismatch = valid_set();
         mismatch[0].primary_link.url = String::from("https://www.geeksforgeeks.org/problems/x/1");
-        assert!(errors(&mismatch).iter().any(|e| e.contains("host") || e.contains("platform")));
+        assert!(
+            errors(&mismatch)
+                .iter()
+                .any(|e| e.contains("host") || e.contains("platform"))
+        );
 
         let mut bad_c360 = valid_set();
         bad_c360[0].primary_link.platform = Platform::Code360;
         bad_c360[0].primary_link.url = String::from("https://www.naukri.com/other/x");
-        assert!(errors(&bad_c360).iter().any(|e| e.contains("host") || e.contains("platform")));
+        assert!(
+            errors(&bad_c360)
+                .iter()
+                .any(|e| e.contains("host") || e.contains("platform"))
+        );
 
         let mut evil_host = valid_set();
-        evil_host[0].primary_link.url = String::from("https://evil-leetcode.com/problems/problem-1/");
-        assert!(errors(&evil_host).iter().any(|e| e.contains("host") || e.contains("platform")));
+        evil_host[0].primary_link.url =
+            String::from("https://evil-leetcode.com/problems/problem-1/");
+        assert!(
+            errors(&evil_host)
+                .iter()
+                .any(|e| e.contains("host") || e.contains("platform"))
+        );
     }
 
     #[test]
@@ -363,26 +397,66 @@ mod tests {
             url: String::from("http://leetcode.com/problems/problem-1/"),
             is_free: false,
         });
-        assert!(errors(&p).iter().any(|e| e.contains("alternate") || e.contains("https")));
+        assert!(
+            errors(&p)
+                .iter()
+                .any(|e| e.contains("alternate") || e.contains("https"))
+        );
 
         let mut dup = valid_set();
         let primary = dup[0].primary_link.clone();
         dup[0].alternate_links.push(primary);
-        assert!(errors(&dup).iter().any(|e| e.contains("duplicate") || e.contains("alternate")));
+        assert!(
+            errors(&dup)
+                .iter()
+                .any(|e| e.contains("duplicate") || e.contains("alternate"))
+        );
     }
 
     #[test]
     fn host_matches_platform_supported_hosts() {
         let cases = [
-            (Platform::LeetCode, "https://leetcode.com/problems/two-sum/", true),
-            (Platform::LeetCode, "https://www.leetcode.com/problems/two-sum/", true),
-            (Platform::LeetCode, "https://evil-leetcode.com/problems/two-sum/", false),
-            (Platform::GeeksforGeeks, "https://www.geeksforgeeks.org/problems/x/1", true),
-            (Platform::GeeksforGeeks, "https://practice.geeksforgeeks.org/problems/x/1", true),
-            (Platform::Code360, "https://www.naukri.com/code360/problems/x_1", true),
-            (Platform::Code360, "https://www.codingninjas.com/code360/problems/x_1", true),
+            (
+                Platform::LeetCode,
+                "https://leetcode.com/problems/two-sum/",
+                true,
+            ),
+            (
+                Platform::LeetCode,
+                "https://www.leetcode.com/problems/two-sum/",
+                true,
+            ),
+            (
+                Platform::LeetCode,
+                "https://evil-leetcode.com/problems/two-sum/",
+                false,
+            ),
+            (
+                Platform::GeeksforGeeks,
+                "https://www.geeksforgeeks.org/problems/x/1",
+                true,
+            ),
+            (
+                Platform::GeeksforGeeks,
+                "https://practice.geeksforgeeks.org/problems/x/1",
+                true,
+            ),
+            (
+                Platform::Code360,
+                "https://www.naukri.com/code360/problems/x_1",
+                true,
+            ),
+            (
+                Platform::Code360,
+                "https://www.codingninjas.com/code360/problems/x_1",
+                true,
+            ),
             (Platform::Code360, "https://www.naukri.com/other/x", false),
-            (Platform::NeetCode, "https://neetcode.io/problems/two-sum", true),
+            (
+                Platform::NeetCode,
+                "https://neetcode.io/problems/two-sum",
+                true,
+            ),
         ];
         for (platform, url, expected) in cases {
             let link = PlatformLink {

@@ -174,7 +174,10 @@ pub fn render(step: &Grid2DStep, tokens: &ThemeTokens) -> AnyElement {
     }
 
     let rects = grid_cell_rect(rows, cols, LAYOUT_WIDTH, MAX_CELL, RENDER_MIN_CELL);
-    let size = rects.first().map(|rect| rect.size).unwrap_or(RENDER_MIN_CELL);
+    let size = rects
+        .first()
+        .map(|rect| rect.size)
+        .unwrap_or(RENDER_MIN_CELL);
     let grid_w = cols as f32 * size + (cols.saturating_sub(1)) as f32 * GRID_GAP;
     let grid_h = rows as f32 * size + (rows.saturating_sub(1)) as f32 * GRID_GAP;
     let mut plot = div()
@@ -276,12 +279,7 @@ pub fn render(step: &Grid2DStep, tokens: &ThemeTokens) -> AnyElement {
         .flex()
         .flex_col()
         .gap(px(10.))
-        .child(
-            div()
-                .id("viz-grid-scroll")
-                .overflow_x_scroll()
-                .child(plot),
-        )
+        .child(div().id("viz-grid-scroll").overflow_x_scroll().child(plot))
         .child(legend);
     root.child(canvas).into_any_element()
 }

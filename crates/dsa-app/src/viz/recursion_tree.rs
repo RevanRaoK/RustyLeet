@@ -210,9 +210,12 @@ pub fn render(step: &RecursionTreeStep, tokens: &ThemeTokens) -> AnyElement {
 
     let mut plot = div().relative().w(px(width)).h(px(canvas_h));
     plot = plot.child(
-        canvas(move |_, _, _| {}, move |bounds, _, window, _| {
-            paint_edges(window, bounds.origin, &edges);
-        })
+        canvas(
+            move |_, _, _| {},
+            move |bounds, _, window, _| {
+                paint_edges(window, bounds.origin, &edges);
+            },
+        )
         .absolute()
         .left(px(0.))
         .top(px(0.))
@@ -413,7 +416,11 @@ mod tests {
         ];
         let layout = frame_layout(&frames, 600.0);
         assert_eq!(layout.len(), 4);
-        assert!(layout.iter().all(|(x, y, _)| x.is_finite() && y.is_finite()));
+        assert!(
+            layout
+                .iter()
+                .all(|(x, y, _)| x.is_finite() && y.is_finite())
+        );
         assert_eq!(layout[0].2, 0.0);
         assert_eq!(layout[1].2, 1.0);
         assert_eq!(layout[2].2, 1.0);
@@ -446,10 +453,7 @@ mod tests {
         let laid = frame_layout(&cyclic, 480.0);
         assert_eq!(laid.len(), 4);
         assert!(laid.iter().all(|(x, y, d)| {
-            x.is_finite()
-                && y.is_finite()
-                && *d < cyclic.len() as f32
-                && (0.0..=480.01).contains(x)
+            x.is_finite() && y.is_finite() && *d < cyclic.len() as f32 && (0.0..=480.01).contains(x)
         }));
     }
 
@@ -487,7 +491,10 @@ mod tests {
 
     #[test]
     fn recursion_render_handles_empty_and_populated_without_panicking() {
-        for mode in [crate::theme::ThemeMode::Dark, crate::theme::ThemeMode::Light] {
+        for mode in [
+            crate::theme::ThemeMode::Dark,
+            crate::theme::ThemeMode::Light,
+        ] {
             let tokens = mode.tokens();
             let empty = step(Vec::new(), None, Vec::new());
             let _ = render(&empty, &tokens);

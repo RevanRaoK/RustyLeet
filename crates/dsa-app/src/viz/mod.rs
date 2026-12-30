@@ -100,12 +100,8 @@ pub fn dot_grid_canvas(tokens: &ThemeTokens) -> Div {
         .absolute()
         .top(px(6.))
         .left(px(6.))
-        .w(px(
-            DOT_GRID_COLS as f32 * (DOT_SIZE + DOT_GAP) - DOT_GAP,
-        ))
-        .h(px(
-            DOT_GRID_ROWS as f32 * (DOT_SIZE + DOT_GAP) - DOT_GAP,
-        ))
+        .w(px(DOT_GRID_COLS as f32 * (DOT_SIZE + DOT_GAP) - DOT_GAP))
+        .h(px(DOT_GRID_ROWS as f32 * (DOT_SIZE + DOT_GAP) - DOT_GAP))
         .flex()
         .flex_wrap()
         .gap(px(DOT_GAP));
@@ -197,8 +193,14 @@ mod tests {
     #[test]
     fn render_trace_dispatches_correct_kind() {
         let traces = [
-            (Trace::Array1D(Array1DTrace { steps: vec![] }), TraceKind::Array1D),
-            (Trace::Grid2D(Grid2DTrace { steps: vec![] }), TraceKind::Grid2D),
+            (
+                Trace::Array1D(Array1DTrace { steps: vec![] }),
+                TraceKind::Array1D,
+            ),
+            (
+                Trace::Grid2D(Grid2DTrace { steps: vec![] }),
+                TraceKind::Grid2D,
+            ),
             (
                 Trace::LinearNode(LinearNodeTrace { steps: vec![] }),
                 TraceKind::LinearNode,

@@ -8,8 +8,7 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Entity, FontWeight, Role, Window, div, px,
-    rgb, svg,
+    AnyElement, ClickEvent, Context, Entity, FontWeight, Role, Window, div, px, rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, text_label};
@@ -70,10 +69,7 @@ pub fn filter_mistakes(mistakes: &[Mistake], tag: Option<MistakeTag>) -> Vec<&Mi
 pub fn mistake_tag_counts(mistakes: &[Mistake]) -> [usize; 5] {
     let mut counts = [0usize; 5];
     for mistake in mistakes {
-        if let Some(index) = MistakeTag::ALL
-            .iter()
-            .position(|tag| *tag == mistake.tag)
-        {
+        if let Some(index) = MistakeTag::ALL.iter().position(|tag| *tag == mistake.tag) {
             counts[index] += 1;
         }
     }
@@ -105,7 +101,11 @@ impl RustyLeetApp {
         &mut self,
         window: &mut Window,
         cx: &mut Context<Self>,
-    ) -> (Entity<InputState>, Entity<InputState>, Entity<TextareaState>) {
+    ) -> (
+        Entity<InputState>,
+        Entity<InputState>,
+        Entity<TextareaState>,
+    ) {
         let topic = match &self.mistake_topic_input {
             Some(input) => input.clone(),
             None => {
@@ -595,12 +595,14 @@ impl RustyLeetApp {
         }
 
         let list_section: AnyElement = if let Some(error) = list_error {
-            card(tokens).child(
-                div()
-                    .text_size(px(13.))
-                    .text_color(rgb(tokens.danger))
-                    .child(text_label("mistake-list-error", error)),
-            ).into_any_element()
+            card(tokens)
+                .child(
+                    div()
+                        .text_size(px(13.))
+                        .text_color(rgb(tokens.danger))
+                        .child(text_label("mistake-list-error", error)),
+                )
+                .into_any_element()
         } else if visible.is_empty() {
             let (title, subtitle) = if active_filter.is_some() {
                 (
@@ -655,7 +657,9 @@ impl RustyLeetApp {
                         .text_color(rgb(tokens.ink_secondary))
                         .tab_index(0)
                         .cursor_pointer()
-                        .hover(move |style| style.bg(clear_hover_bg).border_color(clear_hover_border))
+                        .hover(move |style| {
+                            style.bg(clear_hover_bg).border_color(clear_hover_border)
+                        })
                         .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                         .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                             this.mistake_tag_filter = None;
@@ -666,11 +670,7 @@ impl RustyLeetApp {
             }
             empty.into_any_element()
         } else {
-            let mut list = div()
-                .id("mistake-list")
-                .flex()
-                .flex_col()
-                .gap(px(10.));
+            let mut list = div().id("mistake-list").flex().flex_col().gap(px(10.));
             for mistake in visible {
                 list = list.child(render_mistake_entry(tokens, mistake, cx));
             }
@@ -712,21 +712,16 @@ fn render_mistake_entry(
         .as_deref()
         .filter(|value| !value.trim().is_empty());
 
-    let mut meta = div()
-        .h_flex()
-        .items_center()
-        .flex_wrap()
-        .gap(px(8.))
-        .child(
-            div()
-                .font_weight(FontWeight::SEMIBOLD)
-                .text_size(px(14.))
-                .text_color(rgb(tokens.ink))
-                .child(text_label(
-                    format!("mistake-topic-{}", mistake.id),
-                    topic.to_string(),
-                )),
-        );
+    let mut meta = div().h_flex().items_center().flex_wrap().gap(px(8.)).child(
+        div()
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_size(px(14.))
+            .text_color(rgb(tokens.ink))
+            .child(text_label(
+                format!("mistake-topic-{}", mistake.id),
+                topic.to_string(),
+            )),
+    );
     if let Some(problem_id) = problems {
         meta = meta.child(
             div()
@@ -780,10 +775,7 @@ fn render_mistake_entry(
             div()
                 .id(format!("mistake-resolved-{}", mistake.id))
                 .role(Role::Status)
-                .aria_label(format!(
-                    "Resolved on {}",
-                    format_mistake_date(resolved_at)
-                ))
+                .aria_label(format!("Resolved on {}", format_mistake_date(resolved_at)))
                 .h_flex()
                 .items_center()
                 .gap(px(5.))
@@ -830,7 +822,11 @@ fn render_mistake_entry(
                 .text_color(rgb(tokens.ink_secondary))
                 .tab_index(0)
                 .cursor_pointer()
-                .hover(move |style| style.bg(resolve_hover_bg).border_color(resolve_hover_border))
+                .hover(move |style| {
+                    style
+                        .bg(resolve_hover_bg)
+                        .border_color(resolve_hover_border)
+                })
                 .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                     this.resolve_mistake_entry(id, cx);
@@ -866,7 +862,10 @@ fn render_mistake_entry(
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                 this.delete_mistake_entry(delete_id, cx);
             }))
-            .child(text_label(format!("mistake-delete-label-{delete_id}"), "Delete")),
+            .child(text_label(
+                format!("mistake-delete-label-{delete_id}"),
+                "Delete",
+            )),
     );
 
     card(tokens)
@@ -894,12 +893,7 @@ mod tests {
     use super::*;
     use dsa_storage::repo::Storage;
 
-    fn mistake(
-        id: i64,
-        tag: MistakeTag,
-        created_at: i64,
-        resolved_at: Option<i64>,
-    ) -> Mistake {
+    fn mistake(id: i64, tag: MistakeTag, created_at: i64, resolved_at: Option<i64>) -> Mistake {
         Mistake {
             id,
             chapter_slug: Some("sorting/merge-sort".to_string()),
@@ -914,7 +908,10 @@ mod tests {
     #[test]
     fn form_validation_requires_topic_and_note() {
         let empty = MistakeForm::default();
-        assert_eq!(validate_mistake_form(&empty), Err("Add a topic or problem."));
+        assert_eq!(
+            validate_mistake_form(&empty),
+            Err("Add a topic or problem.")
+        );
 
         let blank_topic = MistakeForm {
             topic_problem: "   ".to_string(),
@@ -954,11 +951,7 @@ mod tests {
         };
         assert_eq!(
             validate_mistake_form(&no_problem),
-            Ok((
-                "sorting/merge-sort",
-                None,
-                "missed empty-input base case"
-            ))
+            Ok(("sorting/merge-sort", None, "missed empty-input base case"))
         );
     }
 
@@ -982,9 +975,7 @@ mod tests {
             .collect();
         assert_eq!(off_by_one, vec![3, 1]);
 
-        assert!(
-            filter_mistakes(&mistakes, Some(MistakeTag::Overflow)).is_empty()
-        );
+        assert!(filter_mistakes(&mistakes, Some(MistakeTag::Overflow)).is_empty());
         assert_eq!(mistake_tag_counts(&mistakes), [2, 0, 1, 0, 0]);
     }
 

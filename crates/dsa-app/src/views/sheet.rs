@@ -52,9 +52,7 @@ pub fn toggle_solved(
     now: i64,
     today: CivilDate,
 ) -> anyhow::Result<()> {
-    let statuses = storage
-        .sheet_statuses()
-        .context("reading sheet statuses")?;
+    let statuses = storage.sheet_statuses().context("reading sheet statuses")?;
     let currently_solved = statuses
         .get(&problem.id)
         .map(|status| status.solved)
@@ -139,13 +137,16 @@ impl RustyLeetApp {
                 .placeholder("Search problems, tags, chapters...")
                 .default_value(initial)
         });
-        let subscription =
-            cx.subscribe_in(&input, window, |this, input, event: &InputEvent, _window, cx| {
+        let subscription = cx.subscribe_in(
+            &input,
+            window,
+            |this, input, event: &InputEvent, _window, cx| {
                 if matches!(event, InputEvent::Change) {
                     this.sheet_filter.query = input.read(cx).value().to_string();
                     cx.notify();
                 }
-            });
+            },
+        );
         self._subscriptions.push(subscription);
         self.sheet_search = Some(input.clone());
         input
@@ -337,25 +338,16 @@ impl RustyLeetApp {
             .child(pills)
             .child(count_label);
 
-        let mut filters = div()
-            .flex()
-            .flex_col()
-            .gap(px(8.))
-            .child(filter_top);
+        let mut filters = div().flex().flex_col().gap(px(8.)).child(filter_top);
 
         if !tags.is_empty() {
-            let mut tag_row = div()
-                .h_flex()
-                .items_center()
-                .flex_wrap()
-                .gap(px(6.))
-                .child(
-                    div()
-                        .font_family(FONT_MONO)
-                        .text_size(px(12.))
-                        .text_color(rgb(tokens.ink_muted))
-                        .child(text_label("sheet-tags-label", "Tags")),
-                );
+            let mut tag_row = div().h_flex().items_center().flex_wrap().gap(px(6.)).child(
+                div()
+                    .font_family(FONT_MONO)
+                    .text_size(px(12.))
+                    .text_color(rgb(tokens.ink_muted))
+                    .child(text_label("sheet-tags-label", "Tags")),
+            );
             for (index, tag) in tags.iter().enumerate() {
                 let active = filter
                     .tag
@@ -415,7 +407,10 @@ impl RustyLeetApp {
                             }
                             cx.notify();
                         }))
-                        .child(text_label(format!("sheet-tag-chip-label-{index}"), tag.clone())),
+                        .child(text_label(
+                            format!("sheet-tag-chip-label-{index}"),
+                            tag.clone(),
+                        )),
                 );
             }
             filters = filters.child(tag_row);
@@ -490,12 +485,8 @@ impl RustyLeetApp {
                         .child(text_label("sheet-active-tag-clear", "×")),
                 );
             }
-            active_row = active_row.child(clear_filters_button(
-                tokens,
-                input_state.clone(),
-                "bar",
-                cx,
-            ));
+            active_row =
+                active_row.child(clear_filters_button(tokens, input_state.clone(), "bar", cx));
             filters = filters.child(active_row);
         }
 
@@ -567,12 +558,7 @@ impl RustyLeetApp {
     }
 }
 
-fn column_header(
-    tokens: &ThemeTokens,
-    label: &'static str,
-    width: f32,
-    flex: bool,
-) -> Div {
+fn column_header(tokens: &ThemeTokens, label: &'static str, width: f32, flex: bool) -> Div {
     let mut cell = div()
         .font_family(FONT_MONO)
         .text_size(px(12.))
@@ -806,20 +792,16 @@ fn render_sheet_row(
             )),
     );
 
-    let mut platform_top = div()
-        .h_flex()
-        .items_center()
-        .gap(px(4.))
-        .child(
-            div()
-                .font_weight(FontWeight::SEMIBOLD)
-                .text_size(px(12.))
-                .text_color(rgb(tokens.ink_secondary))
-                .child(text_label(
-                    format!("sheet-platform-{}", problem.id),
-                    platform_label(problem.primary_link.platform),
-                )),
-        );
+    let mut platform_top = div().h_flex().items_center().gap(px(4.)).child(
+        div()
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_size(px(12.))
+            .text_color(rgb(tokens.ink_secondary))
+            .child(text_label(
+                format!("sheet-platform-{}", problem.id),
+                platform_label(problem.primary_link.platform),
+            )),
+    );
     if let Some(badge) = free_badge(problem) {
         platform_top = platform_top.child(
             div()
@@ -844,11 +826,7 @@ fn render_sheet_row(
         .child(platform_top);
     if !problem.alternate_links.is_empty() {
         let alt_hover_bg = rgb(tokens.surface_2);
-        let mut alt_row = div()
-            .h_flex()
-            .items_center()
-            .gap(px(4.))
-            .overflow_hidden();
+        let mut alt_row = div().h_flex().items_center().gap(px(4.)).overflow_hidden();
         for (index, link) in problem.alternate_links.iter().take(2).enumerate() {
             let label = if link.is_free {
                 platform_label(link.platform).to_string()
@@ -974,10 +952,10 @@ fn render_sheet_row(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::state::{SheetFilter, filter_sheet};
     use dsa_core::sheet::{Difficulty, Platform, PlatformLink, SheetProblem};
     use dsa_storage::date::CivilDate;
     use dsa_storage::repo::Storage;
-    use crate::state::{SheetFilter, filter_sheet};
 
     fn problem(
         id: u32,
@@ -1040,10 +1018,7 @@ mod tests {
     #[test]
     fn platform_labels() {
         assert_eq!(platform_label(Platform::LeetCode), "LeetCode");
-        assert_eq!(
-            platform_label(Platform::GeeksforGeeks),
-            "GeeksforGeeks"
-        );
+        assert_eq!(platform_label(Platform::GeeksforGeeks), "GeeksforGeeks");
         assert_eq!(platform_label(Platform::Code360), "Code360");
         assert_eq!(platform_label(Platform::NeetCode), "NeetCode");
     }
@@ -1111,7 +1086,10 @@ mod tests {
         assert_eq!(active.len(), 1);
         let active_id = active[0].id;
         assert_eq!(active[0].problem_id, 1);
-        assert_eq!(storage.activity_in_year(2026).unwrap().get(&today), Some(&1));
+        assert_eq!(
+            storage.activity_in_year(2026).unwrap().get(&today),
+            Some(&1)
+        );
 
         // Unsolve then solve again: active solve-twice row is reused, not duplicated.
         toggle_solved(&storage, &item, 2_000, today).unwrap();
@@ -1125,7 +1103,10 @@ mod tests {
         let active = storage.active_solve_twice().unwrap();
         assert_eq!(active.len(), 1);
         assert_eq!(active[0].id, active_id);
-        assert_eq!(storage.activity_in_year(2026).unwrap().get(&today), Some(&2));
+        assert_eq!(
+            storage.activity_in_year(2026).unwrap().get(&today),
+            Some(&2)
+        );
     }
 
     #[test]

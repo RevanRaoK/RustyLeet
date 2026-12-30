@@ -4,9 +4,7 @@ use dsa_runner::Language;
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
-use gpui_kit::{
-    AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg,
-};
+use gpui_kit::{AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg};
 
 use crate::shell::{RustyLeetApp, text_label};
 use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
@@ -176,8 +174,16 @@ impl RustyLeetApp {
             .bg(rgb(tokens.surface_2))
             .border_b_1()
             .border_color(rgb(tokens.line))
-            .child(header_cell("quick-ref-th-size", TABLE_HEADERS[0], Some(122.)))
-            .child(header_cell("quick-ref-th-time", TABLE_HEADERS[1], Some(102.)))
+            .child(header_cell(
+                "quick-ref-th-size",
+                TABLE_HEADERS[0],
+                Some(122.),
+            ))
+            .child(header_cell(
+                "quick-ref-th-time",
+                TABLE_HEADERS[1],
+                Some(102.),
+            ))
             .child(header_cell("quick-ref-th-approach", TABLE_HEADERS[2], None));
 
         let mut table = div()
@@ -216,10 +222,7 @@ impl RustyLeetApp {
                         .text_color(rgb(tokens.ink))
                         .w(px(102.))
                         .flex_shrink_0()
-                        .child(text_label(
-                            format!("quick-ref-time-{index}"),
-                            row.max_time,
-                        )),
+                        .child(text_label(format!("quick-ref-time-{index}"), row.max_time)),
                 )
                 .child(
                     div()
@@ -315,10 +318,7 @@ impl RustyLeetApp {
                     .font_family(FONT_MONO)
                     .text_size(px(12.))
                     .text_color(rgb(tokens.ink))
-                    .child(text_label(
-                        "quick-ref-code",
-                        idioms(selected),
-                    )),
+                    .child(text_label("quick-ref-code", idioms(selected))),
             );
 
         let subhead = |id: &'static str, label: &'static str| {
@@ -410,7 +410,10 @@ mod tests {
                 ("n ≤ 10¹⁸", "O(log n)", "Binary search, fast power"),
             ]
         );
-        assert_eq!(TABLE_HEADERS, ["INPUT SIZE (N)", "MAX TIME", "TYPICAL APPROACH"]);
+        assert_eq!(
+            TABLE_HEADERS,
+            ["INPUT SIZE (N)", "MAX TIME", "TYPICAL APPROACH"]
+        );
         assert_eq!(
             IDIOM_LANGS.map(Language::label),
             ["C++20", "C17", "Python 3.12", "Java"]
@@ -418,7 +421,10 @@ mod tests {
         for lang in IDIOM_LANGS {
             let snippet = idioms(lang);
             assert!(!snippet.trim().is_empty(), "{lang:?} snippet empty");
-            assert!(snippet.contains('\n'), "{lang:?} snippet should be multi-line");
+            assert!(
+                snippet.contains('\n'),
+                "{lang:?} snippet should be multi-line"
+            );
         }
         let cpp = idioms(Language::Cpp20);
         for token in ["std::vector", "std::sort", "std::lower_bound"] {

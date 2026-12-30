@@ -235,7 +235,12 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
     }
 
     let len = step.array.len();
-    let mut header = div().flex().flex_row().flex_wrap().gap(px(6.)).items_center();
+    let mut header = div()
+        .flex()
+        .flex_row()
+        .flex_wrap()
+        .gap(px(6.))
+        .items_center();
     let mut has_badges = false;
     if let Some([a, b]) = step.compare
         && (a < len || b < len)
@@ -270,10 +275,7 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
         (20.0 / (bar_w + 1.0)).ceil().max(1.0) as usize
     };
 
-    let mut plot = div()
-        .relative()
-        .w(px(CHART_WIDTH))
-        .h(px(CHART_TOTAL));
+    let mut plot = div().relative().w(px(CHART_WIDTH)).h(px(CHART_TOTAL));
     for (index, geom) in geoms.iter().enumerate() {
         let cues = bar_cues(step, index);
         let (fill, border) = state_colors(cues.state, &palette);
@@ -356,10 +358,7 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
                 .text_color(rgb(color))
                 .child(label);
             if cues.dashed {
-                chip = chip
-                    .border_1()
-                    .border_dashed()
-                    .border_color(rgb(color));
+                chip = chip.border_1().border_dashed().border_color(rgb(color));
             }
             plot = plot.child(chip);
         }
@@ -460,10 +459,7 @@ mod tests {
 
     #[test]
     fn array_bar_states_compare_dashed_and_sorted() {
-        let markers = BTreeMap::from([
-            ("sorted".to_string(), 1usize),
-            ("l".to_string(), 1usize),
-        ]);
+        let markers = BTreeMap::from([("sorted".to_string(), 1usize), ("l".to_string(), 1usize)]);
         let s = step(vec![5, 3, 8], vec![1], Some([1, 2]), markers);
         assert_eq!(bar_state(&s, 0), BarState::Sorted);
         assert_eq!(bar_state(&s, 1), BarState::Compare);

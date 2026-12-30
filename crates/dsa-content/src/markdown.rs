@@ -158,10 +158,7 @@ fn heading_title(line: &str) -> Option<&str> {
 
 fn parse_frontmatter(lines: &[&str]) -> Result<(Frontmatter, usize), MarkdownError> {
     if lines.first().is_none_or(|line| line.trim() != "---") {
-        return Err(error(
-            1,
-            "lesson must start with a '---' frontmatter block",
-        ));
+        return Err(error(1, "lesson must start with a '---' frontmatter block"));
     }
     let Some(end) = lines
         .iter()
@@ -195,10 +192,7 @@ fn parse_frontmatter(lines: &[&str]) -> Result<(Frontmatter, usize), MarkdownErr
             return Err(error(line_no, "frontmatter key cannot be empty"));
         }
         if !seen.insert(key) {
-            return Err(error(
-                line_no,
-                format!("duplicate frontmatter key '{key}'"),
-            ));
+            return Err(error(line_no, format!("duplicate frontmatter key '{key}'")));
         }
         match key {
             "title" => title = Some(value.to_string()),
@@ -206,12 +200,9 @@ fn parse_frontmatter(lines: &[&str]) -> Result<(Frontmatter, usize), MarkdownErr
             "slug" => slug = Some(value.to_string()),
             "summary" => summary = Some(value.to_string()),
             "est_minutes" => {
-                let parsed = value.parse::<u32>().map_err(|_| {
-                    error(
-                        line_no,
-                        format!("invalid est_minutes value '{value}'"),
-                    )
-                })?;
+                let parsed = value
+                    .parse::<u32>()
+                    .map_err(|_| error(line_no, format!("invalid est_minutes value '{value}'")))?;
                 est_minutes = Some(parsed);
             }
             "advanced" => {
@@ -227,10 +218,7 @@ fn parse_frontmatter(lines: &[&str]) -> Result<(Frontmatter, usize), MarkdownErr
                 };
             }
             other => {
-                return Err(error(
-                    line_no,
-                    format!("unknown frontmatter key '{other}'"),
-                ));
+                return Err(error(line_no, format!("unknown frontmatter key '{other}'")));
             }
         }
     }
@@ -385,10 +373,7 @@ fn parse_attrs(attrs: &str, line_no: usize) -> Result<Vec<(String, String)>, Mar
             chars[start..i].iter().collect()
         };
         if out.iter().any(|(existing, _)| existing == &key) {
-            return Err(error(
-                line_no,
-                format!("duplicate attribute '{key}'"),
-            ));
+            return Err(error(line_no, format!("duplicate attribute '{key}'")));
         }
         out.push((key, value));
     }
@@ -420,10 +405,7 @@ fn read_directive_body(
         body.push(line.to_string());
         idx += 1;
     }
-    Err(error(
-        opener_line,
-        format!("unclosed :::{name} directive"),
-    ))
+    Err(error(opener_line, format!("unclosed :::{name} directive")))
 }
 
 fn ensure_advanced_section(
@@ -582,7 +564,10 @@ pub fn parse_lesson(source: &str) -> Result<LessonDoc, MarkdownError> {
                 &frontmatter,
             );
             let (name, attrs_str) = parse_directive_header(trimmed_start, line_no)?;
-            if !matches!(name.as_str(), "visualizer" | "callout" | "proof" | "advanced") {
+            if !matches!(
+                name.as_str(),
+                "visualizer" | "callout" | "proof" | "advanced"
+            ) {
                 return Err(error(line_no, format!("unknown directive '{name}'")));
             }
             let (body, next) = read_directive_body(&lines, i + 1, line_no, &name)?;
@@ -608,10 +593,7 @@ pub fn parse_lesson(source: &str) -> Result<LessonDoc, MarkdownError> {
                         return Err(error(line_no, "visualizer requires a kind attribute"));
                     };
                     let Some(kind) = TraceKind::parse(&kind) else {
-                        return Err(error(
-                            line_no,
-                            format!("unknown visualizer kind '{kind}'"),
-                        ));
+                        return Err(error(line_no, format!("unknown visualizer kind '{kind}'")));
                     };
                     if body.iter().any(|line| !line.trim().is_empty()) {
                         return Err(error(
@@ -619,12 +601,8 @@ pub fn parse_lesson(source: &str) -> Result<LessonDoc, MarkdownError> {
                             "visualizer directive requires an empty body",
                         ));
                     }
-                    let idx = ensure_current(
-                        &mut sections,
-                        &mut current,
-                        &mut used_ids,
-                        &frontmatter,
-                    );
+                    let idx =
+                        ensure_current(&mut sections, &mut current, &mut used_ids, &frontmatter);
                     sections[idx]
                         .blocks
                         .push(Block::Visualizer(VisualizerBlock { kind, title }));
@@ -637,18 +615,12 @@ pub fn parse_lesson(source: &str) -> Result<LessonDoc, MarkdownError> {
                     if body_text.is_empty() {
                         return Err(error(line_no, "callout directive requires a body"));
                     }
-                    let idx = ensure_current(
-                        &mut sections,
-                        &mut current,
-                        &mut used_ids,
-                        &frontmatter,
-                    );
-                    sections[idx]
-                        .blocks
-                        .push(Block::Callout(CalloutBlock {
-                            title,
-                            body: body_text.to_string(),
-                        }));
+                    let idx =
+                        ensure_current(&mut sections, &mut current, &mut used_ids, &frontmatter);
+                    sections[idx].blocks.push(Block::Callout(CalloutBlock {
+                        title,
+                        body: body_text.to_string(),
+                    }));
                 }
                 "proof" => {
                     let attrs = parse_attrs(attrs_str, line_no)?;
@@ -658,32 +630,21 @@ pub fn parse_lesson(source: &str) -> Result<LessonDoc, MarkdownError> {
                     if body_text.is_empty() {
                         return Err(error(line_no, "proof directive requires a body"));
                     }
-                    let idx = ensure_current(
-                        &mut sections,
-                        &mut current,
-                        &mut used_ids,
-                        &frontmatter,
-                    );
-                    sections[idx]
-                        .blocks
-                        .push(Block::Proof(ProofBlock {
-                            title,
-                            body: body_text.to_string(),
-                        }));
+                    let idx =
+                        ensure_current(&mut sections, &mut current, &mut used_ids, &frontmatter);
+                    sections[idx].blocks.push(Block::Proof(ProofBlock {
+                        title,
+                        body: body_text.to_string(),
+                    }));
                 }
                 "advanced" => {
                     if !attrs_str.is_empty() {
                         let attrs = parse_attrs(attrs_str, line_no)?;
                         if !attrs.is_empty() {
-                            return Err(error(
-                                line_no,
-                                ":::advanced takes no attributes",
-                            ));
+                            return Err(error(line_no, ":::advanced takes no attributes"));
                         }
                     }
-                    if let Some(idx) =
-                        parse_advanced_body(&body, &mut sections, &mut used_ids)
-                    {
+                    if let Some(idx) = parse_advanced_body(&body, &mut sections, &mut used_ids) {
                         current = Some(idx);
                     }
                 }
@@ -962,9 +923,10 @@ mod tests {
 
     #[test]
     fn non_empty_visualizer_body_errors() {
-        let err =
-            parse_lesson(&lesson("## One\n\n:::visualizer kind=graph\nnot empty\n:::\n"))
-                .unwrap_err();
+        let err = parse_lesson(&lesson(
+            "## One\n\n:::visualizer kind=graph\nnot empty\n:::\n",
+        ))
+        .unwrap_err();
         assert_eq!(err.line, 11);
         assert!(err.message.contains("empty"), "{}", err.message);
     }
@@ -1009,8 +971,7 @@ mod tests {
         let missing = "---\ntitle: T\nvolume: v\nslug: v/t\nsummary: s\n---\n";
         let err = parse_lesson(missing).unwrap_err();
         assert!(err.message.contains("est_minutes"), "{}", err.message);
-        let bad_bool =
-            "---\ntitle: T\nvolume: v\nslug: v/t\nsummary: s\nest_minutes: 5\nadvanced: maybe\n---\n";
+        let bad_bool = "---\ntitle: T\nvolume: v\nslug: v/t\nsummary: s\nest_minutes: 5\nadvanced: maybe\n---\n";
         let err = parse_lesson(bad_bool).unwrap_err();
         assert_eq!(err.line, 7);
     }
@@ -1021,8 +982,8 @@ mod tests {
             parse_lesson(&lesson("## One\n\n:::callout mood=\"happy\"\nbody\n:::\n")).unwrap_err();
         assert_eq!(unknown_attr.line, 11);
 
-        let missing_kind = parse_lesson(&lesson("## One\n\n:::visualizer title=\"x\"\n:::\n"))
-            .unwrap_err();
+        let missing_kind =
+            parse_lesson(&lesson("## One\n\n:::visualizer title=\"x\"\n:::\n")).unwrap_err();
         assert_eq!(missing_kind.line, 11);
 
         let bad_title =

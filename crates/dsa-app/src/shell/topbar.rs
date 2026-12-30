@@ -3,9 +3,7 @@
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::text;
-use gpui_kit::{
-    AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg,
-};
+use gpui_kit::{AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg};
 
 use crate::shell::{OVERLAY_BREAKPOINT, RustyLeetApp, text_label};
 use crate::state::Route;
@@ -63,9 +61,7 @@ impl RustyLeetApp {
             .cursor_pointer()
             .hover(move |style| style.bg(icon_hover_bg))
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
-                this.toggle_sidebar(cx)
-            }))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| this.toggle_sidebar(cx)))
             .child(
                 svg()
                     .path("icons/svg/sidebar-toggle.svg")
@@ -180,9 +176,9 @@ impl RustyLeetApp {
                 .cursor_pointer()
                 .hover(move |style| style.bg(hover))
                 .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-                .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
-                    this.navigate(route, cx)
-                }))
+                .on_click(
+                    cx.listener(move |this, _: &ClickEvent, _window, cx| this.navigate(route, cx)),
+                )
                 .child(svg().path(icon).size(px(13.)).text_color(fg))
                 .child(text_label(format!("nav-label-{}", route.as_str()), title));
             if let Some(count) = counter {
@@ -237,13 +233,9 @@ impl RustyLeetApp {
             .whitespace_nowrap()
             .tab_index(0)
             .cursor_pointer()
-            .hover(move |style| {
-                style.bg(quick_hover_bg).border_color(quick_hover_border)
-            })
+            .hover(move |style| style.bg(quick_hover_bg).border_color(quick_hover_border))
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
-                this.toggle_quick_ref(cx)
-            }))
+            .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| this.toggle_quick_ref(cx)))
             .child(
                 svg()
                     .path("icons/svg/search.svg")
@@ -281,9 +273,7 @@ impl RustyLeetApp {
             .border_color(rgb(tokens.control_border))
             .tab_index(0)
             .cursor_pointer()
-            .hover(move |style| {
-                style.bg(theme_hover_bg).border_color(theme_hover_border)
-            })
+            .hover(move |style| style.bg(theme_hover_bg).border_color(theme_hover_border))
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| this.toggle_theme(cx)))
             .child(

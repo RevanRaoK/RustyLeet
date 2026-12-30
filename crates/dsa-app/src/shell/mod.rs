@@ -11,9 +11,9 @@ use dsa_core::sheet::SheetProblem;
 use dsa_runner::Language;
 use dsa_storage::date::CivilDate;
 use dsa_storage::repo::{MistakeTag, Storage};
+use gpui_kit::base::StyledExt as _;
 use gpui_kit::component::input::{InputState, TextareaState};
 use gpui_kit::component::theme::{Theme as ComponentTheme, ThemeMode as ComponentThemeMode};
-use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyElement, App, AssetSource, Bounds, ClickEvent, Context, ElementId, Entity, FocusHandle,
@@ -395,7 +395,11 @@ impl RustyLeetApp {
             &mut self.overlay_sidebar_open,
         );
         if collapsed_changed {
-            let value = if self.sidebar_collapsed { "true" } else { "false" };
+            let value = if self.sidebar_collapsed {
+                "true"
+            } else {
+                "false"
+            };
             self.persist_pref("sidebar_collapsed", value);
         }
         cx.notify();
@@ -455,7 +459,8 @@ impl RustyLeetApp {
             }
         }
         if let Err(err) = persist_route(&self.storage, route) {
-            self.errors.push(format!("failed to save last_route: {err:#}"));
+            self.errors
+                .push(format!("failed to save last_route: {err:#}"));
         }
         self.overlay_sidebar_open = false;
         cx.notify();
@@ -470,11 +475,8 @@ impl RustyLeetApp {
         self.persist_pref("track", value);
         self.enforce_visible_lesson_chapter();
         if let Some(session) = &mut self.lesson_session {
-            let resolved = resolve_toc_section(
-                &session.loaded.doc,
-                track,
-                session.toc_section.as_deref(),
-            );
+            let resolved =
+                resolve_toc_section(&session.loaded.doc, track, session.toc_section.as_deref());
             session.toc_section = resolved.clone();
             self.lesson_saved_section = resolved;
             if let Some(index) = session
@@ -521,7 +523,8 @@ impl RustyLeetApp {
         self.route = Route::Lesson;
         self.lesson_error = None;
         if let Err(err) = persist_route(&self.storage, Route::Lesson) {
-            self.errors.push(format!("failed to save last_route: {err:#}"));
+            self.errors
+                .push(format!("failed to save last_route: {err:#}"));
         }
         self.overlay_sidebar_open = false;
         if self.active_chapter.is_some() {
@@ -622,13 +625,9 @@ impl RustyLeetApp {
             }
         }
     }
-
 }
 
-pub(crate) fn text_label(
-    id: impl Into<SharedString>,
-    value: impl Into<SharedString>,
-) -> Text {
+pub(crate) fn text_label(id: impl Into<SharedString>, value: impl Into<SharedString>) -> Text {
     Text::new(ElementId::from(id.into()), value.into())
 }
 
@@ -775,39 +774,29 @@ impl Render for RustyLeetApp {
             .text_color(rgb(tokens.ink))
             .font_family(FONT_SANS)
             .text_size(px(14.))
-            .on_action(cx.listener(|this, _: &ToggleSidebar, _window, cx| {
-                this.toggle_sidebar(cx)
-            }))
-            .on_action(cx.listener(|this, _: &ToggleQuickRef, _window, cx| {
-                this.toggle_quick_ref(cx)
-            }))
-            .on_action(cx.listener(|this, _: &CloseOverlay, _window, cx| {
-                this.close_overlay(cx)
-            }))
-            .on_action(cx.listener(|this, _: &GoHub, _window, cx| {
-                this.navigate(Route::Hub, cx)
-            }))
-            .on_action(cx.listener(|this, _: &GoTopics, _window, cx| {
-                this.navigate(Route::Topics, cx)
-            }))
-            .on_action(cx.listener(|this, _: &GoLesson, _window, cx| {
-                this.navigate(Route::Lesson, cx)
-            }))
-            .on_action(cx.listener(|this, _: &GoSheet, _window, cx| {
-                this.navigate(Route::Sheet, cx)
-            }))
-            .on_action(cx.listener(|this, _: &GoMistakes, _window, cx| {
-                this.navigate(Route::Mistakes, cx)
-            }));
+            .on_action(cx.listener(|this, _: &ToggleSidebar, _window, cx| this.toggle_sidebar(cx)))
+            .on_action(
+                cx.listener(|this, _: &ToggleQuickRef, _window, cx| this.toggle_quick_ref(cx)),
+            )
+            .on_action(cx.listener(|this, _: &CloseOverlay, _window, cx| this.close_overlay(cx)))
+            .on_action(cx.listener(|this, _: &GoHub, _window, cx| this.navigate(Route::Hub, cx)))
+            .on_action(
+                cx.listener(|this, _: &GoTopics, _window, cx| this.navigate(Route::Topics, cx)),
+            )
+            .on_action(
+                cx.listener(|this, _: &GoLesson, _window, cx| this.navigate(Route::Lesson, cx)),
+            )
+            .on_action(
+                cx.listener(|this, _: &GoSheet, _window, cx| this.navigate(Route::Sheet, cx)),
+            )
+            .on_action(
+                cx.listener(|this, _: &GoMistakes, _window, cx| this.navigate(Route::Mistakes, cx)),
+            );
 
         let mut content = match layout {
             SidebarLayout::Docked => root.flex().flex_row().child(sidebar).child(main_column),
             SidebarLayout::Hidden => root.flex().child(main_column),
-            SidebarLayout::Overlay => root
-                .flex()
-                .child(main_column)
-                .child(scrim)
-                .child(sidebar),
+            SidebarLayout::Overlay => root.flex().child(main_column).child(scrim).child(sidebar),
         };
 
         if self.quick_ref_open {
@@ -831,13 +820,10 @@ impl Render for RustyLeetApp {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::state::{
-        SplitKey, apply_split_key, default_lesson_chapter, format_split_ratio,
-    };
+    use crate::state::{SplitKey, apply_split_key, default_lesson_chapter, format_split_ratio};
     use dsa_storage::repo::Storage;
     use std::path::PathBuf;
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -922,10 +908,8 @@ mod tests {
     impl TempRoot {
         fn new(tag: &str) -> Self {
             let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir().join(format!(
-                "rustyleet-app-{tag}-{}-{id}",
-                std::process::id()
-            ));
+            let path = std::env::temp_dir()
+                .join(format!("rustyleet-app-{tag}-{}-{id}", std::process::id()));
             let _ = std::fs::remove_dir_all(&path);
             std::fs::create_dir_all(&path).unwrap();
             Self { path }
@@ -996,7 +980,11 @@ mod tests {
         let raw = format_split_ratio(stepped);
         storage.set_pref("split_ratio", &raw).unwrap();
         let restored = restore_prefs(&storage).split_ratio;
-        assert!((restored.as_f32() - 0.53).abs() < 1e-4, "got {}", restored.as_f32());
+        assert!(
+            (restored.as_f32() - 0.53).abs() < 1e-4,
+            "got {}",
+            restored.as_f32()
+        );
 
         storage.set_pref("split_ratio", "9.0").unwrap();
         assert!((restore_prefs(&storage).split_ratio.as_f32() - 0.62).abs() < 1e-6);
@@ -1076,7 +1064,10 @@ mod tests {
         );
         assert!(discard);
         assert_eq!(active.as_deref(), Some("sorting/merge-sort"));
-        let chapter = curriculum.find_chapter(active.as_deref().unwrap()).unwrap().1;
+        let chapter = curriculum
+            .find_chapter(active.as_deref().unwrap())
+            .unwrap()
+            .1;
         assert!(!chapter.advanced);
 
         // GoLesson with no active chapter picks a visible Sprint chapter.
@@ -1158,7 +1149,12 @@ mod tests {
 
         let complete_volumes = Track::Complete.filtered_volumes(&curriculum);
         assert_eq!(complete_volumes[0].chapters.len(), 2);
-        assert_eq!(Track::Sprint.filtered_volumes(&curriculum)[0].chapters.len(), 1);
+        assert_eq!(
+            Track::Sprint.filtered_volumes(&curriculum)[0]
+                .chapters
+                .len(),
+            1
+        );
         assert_eq!(visible_topics(&curriculum, Track::Complete, "").len(), 2);
         assert_eq!(visible_topics(&curriculum, Track::Sprint, "").len(), 1);
         assert_eq!(doc.visible_sections(Track::Complete).len(), 2);

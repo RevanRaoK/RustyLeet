@@ -115,15 +115,27 @@ fn curriculum_and_topics_metadata_are_complete() {
             topic.volume_slug
         );
         let art_path = paths.content_dir().join(&topic.art);
-        assert!(art_path.is_file(), "missing art file {}", art_path.display());
+        assert!(
+            art_path.is_file(),
+            "missing art file {}",
+            art_path.display()
+        );
         let source = fs::read_to_string(&art_path).expect("read svg");
-        assert!(source.contains("<svg"), "{} lacks <svg>", art_path.display());
+        assert!(
+            source.contains("<svg"),
+            "{} lacks <svg>",
+            art_path.display()
+        );
         assert!(
             source.contains("viewBox=\"0 0 220 96\""),
             "{} lacks 220x96 viewBox",
             art_path.display()
         );
-        assert!(!source.contains("var("), "{} uses CSS var()", art_path.display());
+        assert!(
+            !source.contains("var("),
+            "{} uses CSS var()",
+            art_path.display()
+        );
         assert!(
             !source.to_ascii_lowercase().contains("currentcolor"),
             "{} uses currentColor",
@@ -135,7 +147,11 @@ fn curriculum_and_topics_metadata_are_complete() {
             art_path.display()
         );
         let colors = hex_tokens(&source);
-        assert!(!colors.is_empty(), "{} has no color literals", art_path.display());
+        assert!(
+            !colors.is_empty(),
+            "{} has no color literals",
+            art_path.display()
+        );
         for color in colors {
             for background in ["101010", "FAF9F7"] {
                 let ratio = contrast(&color, background);
@@ -147,10 +163,7 @@ fn curriculum_and_topics_metadata_are_complete() {
             }
         }
     }
-    assert_eq!(
-        curriculum.topics.iter().filter(|t| t.advanced).count(),
-        1
-    );
+    assert_eq!(curriculum.topics.iter().filter(|t| t.advanced).count(), 1);
     assert!(
         curriculum
             .topics

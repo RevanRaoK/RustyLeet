@@ -49,8 +49,9 @@ CREATE INDEX idx_solve_twice_due ON solve_twice_queue(due_at);
 ";
 
 pub fn default_db_path() -> Result<PathBuf> {
-    let data_dir = dirs::data_local_dir()
-        .ok_or_else(|| anyhow!("data directory unavailable; cannot resolve RustyLeet/progress.db"))?;
+    let data_dir = dirs::data_local_dir().ok_or_else(|| {
+        anyhow!("data directory unavailable; cannot resolve RustyLeet/progress.db")
+    })?;
     Ok(data_dir.join("RustyLeet").join("progress.db"))
 }
 
@@ -228,11 +229,8 @@ mod tests {
         {
             let mut conn = open(&path).unwrap();
             migrate(&mut conn).unwrap();
-            conn.execute(
-                "INSERT INTO prefs(key, value) VALUES ('theme', 'dark')",
-                [],
-            )
-            .unwrap();
+            conn.execute("INSERT INTO prefs(key, value) VALUES ('theme', 'dark')", [])
+                .unwrap();
         }
         let conn = open(&path).unwrap();
         let value: String = conn

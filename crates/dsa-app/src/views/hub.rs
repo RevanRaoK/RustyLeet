@@ -5,9 +5,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use dsa_core::curriculum::{Chapter, Curriculum, Track, Volume};
 use dsa_storage::date::CivilDate;
-use dsa_storage::heatmap::{
-    HeatmapDay, HeatmapMonthwise, build_heatmap, day_label, intensity_for,
-};
+use dsa_storage::heatmap::{HeatmapDay, HeatmapMonthwise, build_heatmap, day_label, intensity_for};
 use dsa_storage::repo::LessonProgress;
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
@@ -87,7 +85,12 @@ pub(crate) fn round_percent(completed: usize, total: usize) -> u32 {
     }
 }
 
-fn continue_choice(volume: &Volume, chapter: &Chapter, pct: u32, all_complete: bool) -> ContinueChoice {
+fn continue_choice(
+    volume: &Volume,
+    chapter: &Chapter,
+    pct: u32,
+    all_complete: bool,
+) -> ContinueChoice {
     ContinueChoice {
         chapter_slug: chapter.slug.clone(),
         title: chapter.title.clone(),
@@ -345,7 +348,8 @@ impl RustyLeetApp {
             .border_color(rgb(tokens.line))
             .bg(rgb(tokens.surface))
             .p(px(20.));
-        let Some(choice) = select_continue_chapter_for_track(&self.curriculum, self.track, progress)
+        let Some(choice) =
+            select_continue_chapter_for_track(&self.curriculum, self.track, progress)
         else {
             return card_style
                 .text_size(px(14.))
@@ -356,7 +360,11 @@ impl RustyLeetApp {
         let slug = choice.chapter_slug.clone();
         let kicker = format!(
             "{} · {}",
-            if choice.all_complete { "REVIEW" } else { "RESUME" },
+            if choice.all_complete {
+                "REVIEW"
+            } else {
+                "RESUME"
+            },
             choice.volume_title.to_uppercase()
         );
         let button_label = if choice.all_complete {
@@ -392,9 +400,9 @@ impl RustyLeetApp {
             .cursor_pointer()
             .hover(move |style| style.bg(hover_bg).border_color(hover_border))
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
-            .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
-                this.open_chapter(&slug, cx)
-            }))
+            .on_click(
+                cx.listener(move |this, _: &ClickEvent, _window, cx| this.open_chapter(&slug, cx)),
+            )
             .child(text_label("hub-continue-label", button_label))
             .child(
                 svg()
@@ -445,14 +453,12 @@ impl RustyLeetApp {
                             .h_flex()
                             .items_center()
                             .gap(px(12.))
-                            .child(
-                                div().w(px(320.)).max_w(relative(1.0)).child(progress_bar(
-                                    "hub-continue-bar",
-                                    "Continue chapter reading progress",
-                                    choice.progress_pct,
-                                    tokens,
-                                )),
-                            )
+                            .child(div().w(px(320.)).max_w(relative(1.0)).child(progress_bar(
+                                "hub-continue-bar",
+                                "Continue chapter reading progress",
+                                choice.progress_pct,
+                                tokens,
+                            )))
                             .child(
                                 div()
                                     .font_family(FONT_MONO)
@@ -568,10 +574,7 @@ impl RustyLeetApp {
                     .gap(px(12.))
                     .py(px(12.));
                 if index > 0 {
-                    row = row
-                        .border_t_1()
-                        .border_color(rgb(tokens.line))
-                        .pt(px(12.));
+                    row = row.border_t_1().border_color(rgb(tokens.line)).pt(px(12.));
                 }
                 body = body.child(
                     row.child(
@@ -620,10 +623,7 @@ impl RustyLeetApp {
                                     .bg(pill_bg)
                                     .text_color(pill_fg)
                                     .whitespace_nowrap()
-                                    .child(text_label(
-                                        format!("solve-twice-due-{}", item.id),
-                                        due,
-                                    )),
+                                    .child(text_label(format!("solve-twice-due-{}", item.id), due)),
                             )
                             .child(done_button),
                     ),
@@ -1014,7 +1014,10 @@ fn render_track_combo_card(combo: &TrackCombo, track: Track, tokens: &ThemeToken
                     .mt(px(10.))
                     .text_size(px(12.))
                     .text_color(rgb(tokens.ink_muted))
-                    .child(text_label("combo-track-note", format!("Active track: {track_label}"))),
+                    .child(text_label(
+                        "combo-track-note",
+                        format!("Active track: {track_label}"),
+                    )),
             )
         })
 }

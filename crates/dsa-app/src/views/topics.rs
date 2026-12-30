@@ -6,8 +6,8 @@ use gpui_kit::base::StyledExt as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, Entity, FontWeight, Role, Window, div,
-    img, px, relative, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, Entity, FontWeight, Role, Window, div, img, px, relative,
+    rgb, svg,
 };
 
 use crate::shell::{RustyLeetApp, text_label};
@@ -96,13 +96,16 @@ impl RustyLeetApp {
                 .placeholder("Filter topics...")
                 .default_value(initial)
         });
-        let subscription =
-            cx.subscribe_in(&input, window, |this, input, event: &InputEvent, _window, cx| {
+        let subscription = cx.subscribe_in(
+            &input,
+            window,
+            |this, input, event: &InputEvent, _window, cx| {
                 if matches!(event, InputEvent::Change) {
                     this.topics_filter.query = input.read(cx).value().to_string();
                     cx.notify();
                 }
-            });
+            },
+        );
         self._subscriptions.push(subscription);
         self.topics_search = Some(input.clone());
         input
@@ -385,7 +388,11 @@ fn render_topic_card(
             .text_color(rgb(0xFFFFFF))
             .tab_index(0)
             .cursor_pointer()
-            .hover(move |style| style.bg(primary_hover_bg).border_color(primary_hover_border))
+            .hover(move |style| {
+                style
+                    .bg(primary_hover_bg)
+                    .border_color(primary_hover_border)
+            })
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
                 this.open_chapter(&slug, cx);
@@ -397,10 +404,7 @@ fn render_topic_card(
             .text_color(rgb(tokens.ink_muted))
             .opacity(0.7);
     }
-    let primary = primary.child(text_label(
-        format!("{primary_id}-label"),
-        primary_label,
-    ));
+    let primary = primary.child(text_label(format!("{primary_id}-label"), primary_label));
 
     let volume_slug = topic.volume_slug.clone();
     let sheet_hover_bg = rgb(tokens.surface_2);
@@ -474,14 +478,12 @@ fn render_topic_card(
                 .h_flex()
                 .items_center()
                 .gap(px(10.))
-                .child(
-                    div().flex_1().child(progress_bar(
-                        format!("topic-progress-{}", topic.id),
-                        format!("{} progress", topic.title),
-                        pct,
-                        tokens,
-                    )),
-                )
+                .child(div().flex_1().child(progress_bar(
+                    format!("topic-progress-{}", topic.id),
+                    format!("{} progress", topic.title),
+                    pct,
+                    tokens,
+                )))
                 .child(
                     div()
                         .font_family(FONT_MONO)
@@ -768,6 +770,9 @@ mod tests {
             "/figures/topic-02.svg",
             false,
         );
-        assert_eq!(topic_art_path(&leading_slash), "content/figures/topic-02.svg");
+        assert_eq!(
+            topic_art_path(&leading_slash),
+            "content/figures/topic-02.svg"
+        );
     }
 }

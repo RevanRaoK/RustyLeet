@@ -14,9 +14,9 @@ use dsa_storage::date::CivilDate;
 use gpui_kit::base::StyledExt as _;
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, ClickEvent, Context, Div, Font, FontStyle, FontWeight, MouseButton,
-    MouseDownEvent, MouseMoveEvent, MouseUpEvent, Orientation, Role, ScrollEvent, StyledText,
-    TextRun, Window, canvas, div, img, px, relative, rgb, svg,
+    AnyElement, ClickEvent, Context, Div, Font, FontStyle, FontWeight, MouseButton, MouseDownEvent,
+    MouseMoveEvent, MouseUpEvent, Orientation, Role, ScrollEvent, StyledText, TextRun, Window,
+    canvas, div, img, px, relative, rgb, svg,
 };
 
 use crate::keymap::{
@@ -24,8 +24,8 @@ use crate::keymap::{
     SplitLeftLarge, SplitRight, SplitRightLarge, StepBackward, StepForward, TogglePlay,
 };
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
-use crate::state::{SplitKey, SplitRatio, apply_split_key, format_split_ratio};
 pub use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS};
+use crate::state::{SplitKey, SplitRatio, apply_split_key, format_split_ratio};
 use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens, focus_ring};
 use crate::viz;
 
@@ -195,7 +195,11 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
             return None;
         }
         let count = trimmed.chars().take_while(|&ch| ch == marker).count();
-        if count >= 3 { Some((marker, count)) } else { None }
+        if count >= 3 {
+            Some((marker, count))
+        } else {
+            None
+        }
     }
 
     let lines: Vec<&str> = text
@@ -396,7 +400,9 @@ fn render_inline_text(
     for span in spans {
         let (content, family, weight, background) = match span {
             InlineSpan::Text(value) => (value, FONT_SANS, FontWeight::NORMAL, None),
-            InlineSpan::Code(value) => (value, FONT_MONO, FontWeight::NORMAL, Some(tokens.surface_2)),
+            InlineSpan::Code(value) => {
+                (value, FONT_MONO, FontWeight::NORMAL, Some(tokens.surface_2))
+            }
             InlineSpan::Bold(value) => (value, FONT_SANS, FontWeight::BOLD, None),
         };
         if content.is_empty() {
@@ -441,14 +447,9 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
                 .child(text_label(format!("{id}-text"), text.clone()))
                 .into_any_element()
         }
-        ProseBlock::Paragraph(text) => render_inline_text(
-            id,
-            text,
-            tokens,
-            tokens.ink_secondary,
-        )
-        .text_size(px(15.))
-        .into_any_element(),
+        ProseBlock::Paragraph(text) => render_inline_text(id, text, tokens, tokens.ink_secondary)
+            .text_size(px(15.))
+            .into_any_element(),
         ProseBlock::Bullet(items) => {
             let mut list = div().id(id.clone()).flex().flex_col().gap(px(4.));
             for (index, item) in items.iter().enumerate() {
@@ -674,11 +675,7 @@ fn render_run_drawer(
                 Some(false) => ("FAIL", tokens.danger),
                 None => ("RAN (no expected output)", tokens.ink_secondary),
             };
-            let summary = format!(
-                "{label} · {} · {} ms",
-                ran_language.label(),
-                duration_ms
-            );
+            let summary = format!("{label} · {} · {} ms", ran_language.label(), duration_ms);
             drawer = drawer
                 .child(
                     div()
@@ -963,10 +960,7 @@ impl RustyLeetApp {
         };
         session.toc_section = Some(section_id.to_string());
         let pct = session.progress_pct;
-        if let Err(err) = self
-            .storage
-            .save_progress(slug, pct, Some(section_id))
-        {
+        if let Err(err) = self.storage.save_progress(slug, pct, Some(section_id)) {
             self.errors
                 .push(format!("failed to save progress for {slug}: {err:#}"));
         }
@@ -993,8 +987,8 @@ impl RustyLeetApp {
                 session.toc_section.clone(),
             )
         };
-        let save_needed = (pct - self.lesson_saved_pct).abs() >= 1.0
-            || section != self.lesson_saved_section;
+        let save_needed =
+            (pct - self.lesson_saved_pct).abs() >= 1.0 || section != self.lesson_saved_section;
         if save_needed {
             self.lesson_saved_pct = pct;
             self.lesson_saved_section = section.clone();
@@ -1002,8 +996,10 @@ impl RustyLeetApp {
                 .storage
                 .save_progress(slug.as_str(), pct, section.as_deref())
             {
-                self.errors
-                    .push(format!("failed to save progress for {}: {err:#}", slug.as_str()));
+                self.errors.push(format!(
+                    "failed to save progress for {}: {err:#}",
+                    slug.as_str()
+                ));
             }
         }
         if pct >= 95.0 && !self.lesson_completed_recorded {
@@ -1343,7 +1339,10 @@ impl RustyLeetApp {
                                                 .font_weight(FontWeight::SEMIBOLD)
                                                 .text_size(px(13.))
                                                 .text_color(rgb(tokens.ink))
-                                                .child(text_label(format!("{id}-title"), viz_title)),
+                                                .child(text_label(
+                                                    format!("{id}-title"),
+                                                    viz_title,
+                                                )),
                                         )
                                         .child(
                                             div()
@@ -1365,10 +1364,7 @@ impl RustyLeetApp {
                                     div()
                                         .text_size(px(12.))
                                         .text_color(rgb(tokens.ink_muted))
-                                        .child(text_label(
-                                            format!("{id}-hint"),
-                                            "Step in lab",
-                                        )),
+                                        .child(text_label(format!("{id}-hint"), "Step in lab")),
                                 ),
                         );
                         block_index += 1;
@@ -1433,10 +1429,7 @@ impl RustyLeetApp {
                                     .font_weight(FontWeight::SEMIBOLD)
                                     .text_size(px(13.))
                                     .text_color(rgb(tokens.ink))
-                                    .child(text_label(
-                                        format!("{id}-title"),
-                                        proof.title.clone(),
-                                    )),
+                                    .child(text_label(format!("{id}-title"), proof.title.clone())),
                             );
                         card = render_prose_markdown(tokens, &proof.body, &id, card);
                         section_el = section_el.child(card);
@@ -1615,15 +1608,13 @@ impl RustyLeetApp {
                     .child(text_label("lesson-step-badge-text", step_label)),
             );
 
-        let narration = meta
-            .map(|meta| meta.narration.clone())
-            .unwrap_or_else(|| {
-                if step_count == 0 {
-                    "No trace steps for this chapter.".to_string()
-                } else {
-                    String::new()
-                }
-            });
+        let narration = meta.map(|meta| meta.narration.clone()).unwrap_or_else(|| {
+            if step_count == 0 {
+                "No trace steps for this chapter.".to_string()
+            } else {
+                String::new()
+            }
+        });
 
         let stage = div()
             .id("lesson-viz-stage")
@@ -1690,14 +1681,10 @@ impl RustyLeetApp {
                     .child(text_label("lesson-narration-text", narration)),
             );
 
-        let vars_row = div()
-            .id("lesson-vars")
-            .px(px(14.))
-            .pb(px(8.))
-            .child(
-                meta.map(|meta| viz::var_chips(&meta.variables))
-                    .unwrap_or_else(div),
-            );
+        let vars_row = div().id("lesson-vars").px(px(14.)).pb(px(8.)).child(
+            meta.map(|meta| viz::var_chips(&meta.variables))
+                .unwrap_or_else(div),
+        );
 
         let source = session
             .loaded
@@ -1931,9 +1918,9 @@ impl RustyLeetApp {
                     if width <= 0.0 {
                         return;
                     }
-                    let fraction =
-                        ((f32::from(event.position.x) - f32::from(bounds.origin.x)) / width)
-                            .clamp(0.0, 1.0);
+                    let fraction = ((f32::from(event.position.x) - f32::from(bounds.origin.x))
+                        / width)
+                        .clamp(0.0, 1.0);
                     let Some(session) = &mut this.lesson_session else {
                         return;
                     };
@@ -2064,12 +2051,7 @@ impl RustyLeetApp {
             );
 
         let drawer = if self.lesson_run_open {
-            Some(render_run_drawer(
-                tokens,
-                &session.run_state,
-                language,
-                cx,
-            ))
+            Some(render_run_drawer(tokens, &session.run_state, language, cx))
         } else {
             None
         };
@@ -2103,15 +2085,9 @@ impl RustyLeetApp {
             .overflow_hidden()
             .key_context(CONTEXT_LESSON)
             .track_focus(&self.lesson_focus_handle)
-            .on_action(cx.listener(|this, _: &StepBackward, _window, cx| {
-                this.step_lesson(-1, cx)
-            }))
-            .on_action(cx.listener(|this, _: &StepForward, _window, cx| {
-                this.step_lesson(1, cx)
-            }))
-            .on_action(cx.listener(|this, _: &TogglePlay, _window, cx| {
-                this.toggle_lesson_play(cx)
-            }))
+            .on_action(cx.listener(|this, _: &StepBackward, _window, cx| this.step_lesson(-1, cx)))
+            .on_action(cx.listener(|this, _: &StepForward, _window, cx| this.step_lesson(1, cx)))
+            .on_action(cx.listener(|this, _: &TogglePlay, _window, cx| this.toggle_lesson_play(cx)))
             .on_mouse_down(
                 MouseButton::Left,
                 cx.listener(|this, _event: &MouseDownEvent, window, cx| {
@@ -2127,9 +2103,8 @@ impl RustyLeetApp {
                 }
                 let dx = f32::from(event.position.x) - this.split_drag_start_x;
                 let width = this.split_drag_width.max(1.0);
-                this.split_ratio = SplitRatio::new(
-                    this.split_drag_start_ratio.as_f32() + dx / width,
-                );
+                this.split_ratio =
+                    SplitRatio::new(this.split_drag_start_ratio.as_f32() + dx / width);
                 cx.notify();
             }))
             .on_mouse_up(
@@ -2161,11 +2136,9 @@ mod tests {
     use std::sync::atomic::{AtomicU64, Ordering};
 
     use dsa_content::parse_lesson;
-    use dsa_core::trace::{
-        Array1DStep, Array1DTrace, LineMap, StepMeta, Trace,
-    };
+    use dsa_core::trace::{Array1DStep, Array1DTrace, LineMap, StepMeta, Trace};
 
-    use crate::state::{LessonSession, LoadedLesson, RunState, SplitKey, SplitRatio, SPEEDS};
+    use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS, SplitKey, SplitRatio};
 
     const LESSON: &str = "---\ntitle: Merge Sort\nvolume: sorting\nslug: sorting/merge-sort\nsummary: Split and merge.\nest_minutes: 30\nadvanced: false\n---\n## Why\n\nSorting matters.\n\n:::visualizer kind=array_1d title=\"Merge steps\"\n:::\n\n## Brute Force\n\nNaive.\n\n:::advanced\n## Deep Dive\n\nBonus.\n:::\n";
 
@@ -2378,9 +2351,7 @@ mod tests {
                     level: 2,
                     text: "Subheading".to_string(),
                 },
-                ProseBlock::Paragraph(
-                    "Use `left` and **right** pointers.".to_string()
-                ),
+                ProseBlock::Paragraph("Use `left` and **right** pointers.".to_string()),
                 ProseBlock::Bullet(vec!["one".to_string(), "two".to_string()]),
                 ProseBlock::Code("let x = 1;\n## not a heading".to_string()),
                 ProseBlock::Image {
@@ -2488,11 +2459,19 @@ mod tests {
         assert_eq!(session.loaded.trace.step_count(), 1);
         assert_eq!(session.loaded.sources.len(), 4);
         assert_eq!(
-            session.loaded.sources.get(&Language::Cpp20).map(String::as_str),
+            session
+                .loaded
+                .sources
+                .get(&Language::Cpp20)
+                .map(String::as_str),
             Some("// cpp")
         );
         assert_eq!(
-            session.loaded.sources.get(&Language::Java).map(String::as_str),
+            session
+                .loaded
+                .sources
+                .get(&Language::Java)
+                .map(String::as_str),
             Some("// java")
         );
         assert_eq!(
