@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "zero_steps",
+      "stdin": "0\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_step",
+      "stdin": "1\n9\n",
+      "expected_stdout": "9\n"
+    },
+    {
+      "name": "duplicate_tolls",
+      "stdin": "6\n4 7 4 9 4 5\n",
+      "expected_stdout": "17\n"
+    },
+    {
+      "name": "trace_sequence",
+      "stdin": "6\n4 7 3 9 2 5\n",
+      "expected_stdout": "14\n"
+    },
+    {
+      "name": "unreachable_blocked_pair",
+      "stdin": "5\n3 8 -1 -1 4\n",
+      "expected_stdout": "IMPOSSIBLE\n"
+    },
+    {
+      "name": "blocked_detour",
+      "stdin": "6\n6 -1 2 9 1 7\n",
+      "expected_stdout": "16\n"
+    },
+    {
+      "name": "large_i64_tolls",
+      "stdin": "7\n1000000000000 1000000000000 5 1000000000000 7 1000000000000 1000000000000\n",
+      "expected_stdout": "2000000000012\n"
+    },
+    {
+      "name": "zero_cost_steps",
+      "stdin": "8\n0 0 0 0 5 0 0 0\n",
+      "expected_stdout": "0\n"
+    }
+  ]
+}

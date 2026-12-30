@@ -1,0 +1,526 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 19,
+        "java": 30,
+        "py": 13
+      },
+      "markers": {
+        "i": 0,
+        "sorted": 1
+      },
+      "narration": "Base state: dp[0] = 0, and every later step is still unfilled.",
+      "step_index": 0,
+      "variables": {
+        "dp0": 0,
+        "n": 6
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 1,
+        "prev1": 0,
+        "sorted": 1
+      },
+      "narration": "Step 1: only one predecessor exists, dp[0] = 0.",
+      "step_index": 1,
+      "variables": {
+        "candidates": [
+          0
+        ],
+        "i": 1,
+        "prev1": 0,
+        "prev2": null,
+        "toll": 4
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 1,
+        "sorted": 2
+      },
+      "narration": "Pay toll 4 on top of best 0, so dp[1] = 4.",
+      "step_index": 2,
+      "variables": {
+        "best": 0,
+        "dp_i": 4,
+        "i": 1,
+        "toll": 4
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        0
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 2,
+        "prev1": 1,
+        "prev2": 0,
+        "sorted": 2
+      },
+      "narration": "Step 2: compare dp[1] = 4 with dp[0] = 0.",
+      "step_index": 3,
+      "variables": {
+        "candidates": [
+          4,
+          0
+        ],
+        "i": 2,
+        "prev1": 1,
+        "prev2": 0,
+        "toll": 7
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 2,
+        "sorted": 3
+      },
+      "narration": "Pay toll 7 on top of best 0, so dp[2] = 7.",
+      "step_index": 4,
+      "variables": {
+        "best": 0,
+        "dp_i": 7,
+        "i": 2,
+        "toll": 7
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        1
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 3,
+        "prev1": 2,
+        "prev2": 1,
+        "sorted": 3
+      },
+      "narration": "Step 3: compare dp[2] = 7 with dp[1] = 4.",
+      "step_index": 5,
+      "variables": {
+        "candidates": [
+          7,
+          4
+        ],
+        "i": 3,
+        "prev1": 2,
+        "prev2": 1,
+        "toll": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 3,
+        "sorted": 4
+      },
+      "narration": "Pay toll 3 on top of best 4, so dp[3] = 7.",
+      "step_index": 6,
+      "variables": {
+        "best": 4,
+        "dp_i": 7,
+        "i": 3,
+        "toll": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        2
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 4,
+        "prev1": 3,
+        "prev2": 2,
+        "sorted": 4
+      },
+      "narration": "Step 4: compare dp[3] = 7 with dp[2] = 7.",
+      "step_index": 7,
+      "variables": {
+        "candidates": [
+          7,
+          7
+        ],
+        "i": 4,
+        "prev1": 3,
+        "prev2": 2,
+        "toll": 9
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 4,
+        "sorted": 5
+      },
+      "narration": "Pay toll 9 on top of best 7, so dp[4] = 16.",
+      "step_index": 8,
+      "variables": {
+        "best": 7,
+        "dp_i": 16,
+        "i": 4,
+        "toll": 9
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        3
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 5,
+        "prev1": 4,
+        "prev2": 3,
+        "sorted": 5
+      },
+      "narration": "Step 5: compare dp[4] = 16 with dp[3] = 7.",
+      "step_index": 9,
+      "variables": {
+        "candidates": [
+          16,
+          7
+        ],
+        "i": 5,
+        "prev1": 4,
+        "prev2": 3,
+        "toll": 2
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        9,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 5,
+        "sorted": 6
+      },
+      "narration": "Pay toll 2 on top of best 7, so dp[5] = 9.",
+      "step_index": 10,
+      "variables": {
+        "best": 7,
+        "dp_i": 9,
+        "i": 5,
+        "toll": 2
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        9,
+        0
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        4
+      ],
+      "line_map": {
+        "c": 36,
+        "cpp": 24,
+        "java": 35,
+        "py": 17
+      },
+      "markers": {
+        "i": 6,
+        "prev1": 5,
+        "prev2": 4,
+        "sorted": 6
+      },
+      "narration": "Step 6: compare dp[5] = 9 with dp[4] = 16.",
+      "step_index": 11,
+      "variables": {
+        "candidates": [
+          9,
+          16
+        ],
+        "i": 6,
+        "prev1": 5,
+        "prev2": 4,
+        "toll": 5
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        9,
+        14
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 41,
+        "cpp": 29,
+        "java": 40,
+        "py": 21
+      },
+      "markers": {
+        "i": 6,
+        "sorted": 7
+      },
+      "narration": "Pay toll 5 on top of best 9, so dp[6] = 14.",
+      "step_index": 12,
+      "variables": {
+        "best": 9,
+        "dp_i": 14,
+        "i": 6,
+        "toll": 5
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        4,
+        7,
+        7,
+        16,
+        9,
+        14
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 47,
+        "cpp": 35,
+        "java": 46,
+        "py": 25
+      },
+      "markers": {
+        "answer": 6,
+        "sorted": 7
+      },
+      "narration": "Step 6 is finalized, so the minimum toll to reach the top is 14.",
+      "step_index": 13,
+      "variables": {
+        "answer": 14,
+        "n": 6
+      }
+    }
+  ]
+}

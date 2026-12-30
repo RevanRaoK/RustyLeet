@@ -1,0 +1,1752 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 44,
+        "cpp": 25,
+        "java": 34,
+        "py": 17
+      },
+      "markers": {
+        "mask": 0,
+        "sorted": 0
+      },
+      "narration": "Start with four jobs: dp[0] = 0, and the other 15 masks display as -1 until a transition reaches them.",
+      "step_index": 0,
+      "variables": {
+        "masks": 16,
+        "n": 4
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        0,
+        7,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 0,
+        "next": 1,
+        "sorted": 0
+      },
+      "narration": "From mask 0 (cost 0), assign job 0 to slot 0 for 7: candidate 7 improves mask 1 from unset to 7.",
+      "step_index": 1,
+      "variables": {
+        "candidate": 7,
+        "cell_cost": 7,
+        "job": 0,
+        "mask": 0,
+        "next": 1,
+        "previous": null,
+        "slot": 0,
+        "source_cost": 0,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        2
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 0,
+        "next": 2,
+        "sorted": 0
+      },
+      "narration": "From mask 0 (cost 0), assign job 1 to slot 0 for 6: candidate 6 improves mask 2 from unset to 6.",
+      "step_index": 2,
+      "variables": {
+        "candidate": 6,
+        "cell_cost": 6,
+        "job": 1,
+        "mask": 0,
+        "next": 2,
+        "previous": null,
+        "slot": 0,
+        "source_cost": 0,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        4
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 0,
+        "next": 4,
+        "sorted": 0
+      },
+      "narration": "From mask 0 (cost 0), assign job 2 to slot 0 for 1: candidate 1 improves mask 4 from unset to 1.",
+      "step_index": 3,
+      "variables": {
+        "candidate": 1,
+        "cell_cost": 1,
+        "job": 2,
+        "mask": 0,
+        "next": 4,
+        "previous": null,
+        "slot": 0,
+        "source_cost": 0,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        8
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        5,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        8
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 0,
+        "next": 8,
+        "sorted": 0
+      },
+      "narration": "From mask 0 (cost 0), assign job 3 to slot 0 for 5: candidate 5 improves mask 8 from unset to 5.",
+      "step_index": 4,
+      "variables": {
+        "candidate": 5,
+        "cell_cost": 5,
+        "job": 3,
+        "mask": 0,
+        "next": 8,
+        "previous": null,
+        "slot": 0,
+        "source_cost": 0,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        12,
+        1,
+        -1,
+        -1,
+        -1,
+        5,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 1,
+        "next": 3,
+        "sorted": 1
+      },
+      "narration": "From mask 1 (cost 7), assign job 1 to slot 1 for 5: candidate 12 improves mask 3 from unset to 12.",
+      "step_index": 5,
+      "variables": {
+        "candidate": 12,
+        "cell_cost": 5,
+        "job": 1,
+        "mask": 1,
+        "next": 3,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 7,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        12,
+        1,
+        16,
+        -1,
+        -1,
+        5,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        5
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 1,
+        "next": 5,
+        "sorted": 1
+      },
+      "narration": "From mask 1 (cost 7), assign job 2 to slot 1 for 9: candidate 16 improves mask 5 from unset to 16.",
+      "step_index": 6,
+      "variables": {
+        "candidate": 16,
+        "cell_cost": 9,
+        "job": 2,
+        "mask": 1,
+        "next": 5,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 7,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        9
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        12,
+        1,
+        16,
+        -1,
+        -1,
+        5,
+        9,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        9
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 1,
+        "next": 9,
+        "sorted": 1
+      },
+      "narration": "From mask 1 (cost 7), assign job 3 to slot 1 for 2: candidate 9 improves mask 9 from unset to 9.",
+      "step_index": 7,
+      "variables": {
+        "candidate": 9,
+        "cell_cost": 2,
+        "job": 3,
+        "mask": 1,
+        "next": 9,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 7,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        16,
+        -1,
+        -1,
+        5,
+        9,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        3
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 2,
+        "next": 3,
+        "sorted": 2
+      },
+      "narration": "From mask 2 (cost 6), assign job 0 to slot 1 for 3: candidate 9 improves mask 3 from 12 to 9.",
+      "step_index": 8,
+      "variables": {
+        "candidate": 9,
+        "cell_cost": 3,
+        "job": 0,
+        "mask": 2,
+        "next": 3,
+        "previous": 12,
+        "slot": 1,
+        "source_cost": 6,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        16,
+        15,
+        -1,
+        5,
+        9,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        6
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 2,
+        "next": 6,
+        "sorted": 2
+      },
+      "narration": "From mask 2 (cost 6), assign job 2 to slot 1 for 9: candidate 15 improves mask 6 from unset to 15.",
+      "step_index": 9,
+      "variables": {
+        "candidate": 15,
+        "cell_cost": 9,
+        "job": 2,
+        "mask": 2,
+        "next": 6,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 6,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        10
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        16,
+        15,
+        -1,
+        5,
+        9,
+        8,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        10
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 2,
+        "next": 10,
+        "sorted": 2
+      },
+      "narration": "From mask 2 (cost 6), assign job 3 to slot 1 for 2: candidate 8 improves mask 10 from unset to 8.",
+      "step_index": 10,
+      "variables": {
+        "candidate": 8,
+        "cell_cost": 2,
+        "job": 3,
+        "mask": 2,
+        "next": 10,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 6,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        16,
+        15,
+        13,
+        5,
+        9,
+        8,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        7
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 3,
+        "next": 7,
+        "sorted": 3
+      },
+      "narration": "From mask 3 (cost 9), assign job 2 to slot 2 for 4: candidate 13 improves mask 7 from unset to 13.",
+      "step_index": 11,
+      "variables": {
+        "candidate": 13,
+        "cell_cost": 4,
+        "job": 2,
+        "mask": 3,
+        "next": 7,
+        "previous": null,
+        "slot": 2,
+        "source_cost": 9,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        11
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        16,
+        15,
+        13,
+        5,
+        9,
+        8,
+        16,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        11
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 3,
+        "next": 11,
+        "sorted": 3
+      },
+      "narration": "From mask 3 (cost 9), assign job 3 to slot 2 for 7: candidate 16 improves mask 11 from unset to 16.",
+      "step_index": 12,
+      "variables": {
+        "candidate": 16,
+        "cell_cost": 7,
+        "job": 3,
+        "mask": 3,
+        "next": 11,
+        "previous": null,
+        "slot": 2,
+        "source_cost": 9,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        15,
+        13,
+        5,
+        9,
+        8,
+        16,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 4,
+        "next": 5,
+        "sorted": 4
+      },
+      "narration": "From mask 4 (cost 1), assign job 0 to slot 1 for 3: candidate 4 improves mask 5 from 16 to 4.",
+      "step_index": 13,
+      "variables": {
+        "candidate": 4,
+        "cell_cost": 3,
+        "job": 0,
+        "mask": 4,
+        "next": 5,
+        "previous": 16,
+        "slot": 1,
+        "source_cost": 1,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        13,
+        5,
+        9,
+        8,
+        16,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        6
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 4,
+        "next": 6,
+        "sorted": 4
+      },
+      "narration": "From mask 4 (cost 1), assign job 1 to slot 1 for 5: candidate 6 improves mask 6 from 15 to 6.",
+      "step_index": 14,
+      "variables": {
+        "candidate": 6,
+        "cell_cost": 5,
+        "job": 1,
+        "mask": 4,
+        "next": 6,
+        "previous": 15,
+        "slot": 1,
+        "source_cost": 1,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        12
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        13,
+        5,
+        9,
+        8,
+        16,
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        12
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 4,
+        "next": 12,
+        "sorted": 4
+      },
+      "narration": "From mask 4 (cost 1), assign job 3 to slot 1 for 2: candidate 3 improves mask 12 from unset to 3.",
+      "step_index": 15,
+      "variables": {
+        "candidate": 3,
+        "cell_cost": 2,
+        "job": 3,
+        "mask": 4,
+        "next": 12,
+        "previous": null,
+        "slot": 1,
+        "source_cost": 1,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        9,
+        8,
+        16,
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        7
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 5,
+        "next": 7,
+        "sorted": 5
+      },
+      "narration": "From mask 5 (cost 4), assign job 1 to slot 2 for 2: candidate 6 improves mask 7 from 13 to 6.",
+      "step_index": 16,
+      "variables": {
+        "candidate": 6,
+        "cell_cost": 2,
+        "job": 1,
+        "mask": 5,
+        "next": 7,
+        "previous": 13,
+        "slot": 2,
+        "source_cost": 4,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        13
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        9,
+        8,
+        16,
+        3,
+        11,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        13
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 5,
+        "next": 13,
+        "sorted": 5
+      },
+      "narration": "From mask 5 (cost 4), assign job 3 to slot 2 for 7: candidate 11 improves mask 13 from unset to 11.",
+      "step_index": 17,
+      "variables": {
+        "candidate": 11,
+        "cell_cost": 7,
+        "job": 3,
+        "mask": 5,
+        "next": 13,
+        "previous": null,
+        "slot": 2,
+        "source_cost": 4,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        9,
+        8,
+        16,
+        3,
+        11,
+        -1,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        7
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 6,
+        "next": 7,
+        "sorted": 6
+      },
+      "narration": "From mask 6 (cost 6), assign job 0 to slot 2 for 9: candidate 15 does not beat mask 7 = 6.",
+      "step_index": 18,
+      "variables": {
+        "candidate": 15,
+        "cell_cost": 9,
+        "job": 0,
+        "mask": 6,
+        "next": 7,
+        "previous": 6,
+        "slot": 2,
+        "source_cost": 6,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        14
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        9,
+        8,
+        16,
+        3,
+        11,
+        13,
+        -1
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        14
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 6,
+        "next": 14,
+        "sorted": 6
+      },
+      "narration": "From mask 6 (cost 6), assign job 3 to slot 2 for 7: candidate 13 improves mask 14 from unset to 13.",
+      "step_index": 19,
+      "variables": {
+        "candidate": 13,
+        "cell_cost": 7,
+        "job": 3,
+        "mask": 6,
+        "next": 14,
+        "previous": null,
+        "slot": 2,
+        "source_cost": 6,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        15
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        9,
+        8,
+        16,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        15
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 7,
+        "next": 15,
+        "sorted": 7
+      },
+      "narration": "From mask 7 (cost 6), assign job 3 to slot 3 for 3: candidate 9 improves mask 15 from unset to 9.",
+      "step_index": 20,
+      "variables": {
+        "candidate": 9,
+        "cell_cost": 3,
+        "job": 3,
+        "mask": 7,
+        "next": 15,
+        "previous": null,
+        "slot": 3,
+        "source_cost": 6,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        9
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        16,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        8,
+        9
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 8,
+        "next": 9,
+        "sorted": 8
+      },
+      "narration": "From mask 8 (cost 5), assign job 0 to slot 1 for 3: candidate 8 improves mask 9 from 9 to 8.",
+      "step_index": 21,
+      "variables": {
+        "candidate": 8,
+        "cell_cost": 3,
+        "job": 0,
+        "mask": 8,
+        "next": 9,
+        "previous": 9,
+        "slot": 1,
+        "source_cost": 5,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        10
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        16,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        8,
+        10
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 8,
+        "next": 10,
+        "sorted": 8
+      },
+      "narration": "From mask 8 (cost 5), assign job 1 to slot 1 for 5: candidate 10 does not beat mask 10 = 8.",
+      "step_index": 22,
+      "variables": {
+        "candidate": 10,
+        "cell_cost": 5,
+        "job": 1,
+        "mask": 8,
+        "next": 10,
+        "previous": 8,
+        "slot": 1,
+        "source_cost": 5,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        12
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        16,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        8,
+        12
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 8,
+        "next": 12,
+        "sorted": 8
+      },
+      "narration": "From mask 8 (cost 5), assign job 2 to slot 1 for 9: candidate 14 does not beat mask 12 = 3.",
+      "step_index": 23,
+      "variables": {
+        "candidate": 14,
+        "cell_cost": 9,
+        "job": 2,
+        "mask": 8,
+        "next": 12,
+        "previous": 3,
+        "slot": 1,
+        "source_cost": 5,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        11
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        9,
+        11
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 9,
+        "next": 11,
+        "sorted": 9
+      },
+      "narration": "From mask 9 (cost 8), assign job 1 to slot 2 for 2: candidate 10 improves mask 11 from 16 to 10.",
+      "step_index": 24,
+      "variables": {
+        "candidate": 10,
+        "cell_cost": 2,
+        "job": 1,
+        "mask": 9,
+        "next": 11,
+        "previous": 16,
+        "slot": 2,
+        "source_cost": 8,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        13
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        9,
+        13
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 9,
+        "next": 13,
+        "sorted": 9
+      },
+      "narration": "From mask 9 (cost 8), assign job 2 to slot 2 for 4: candidate 12 does not beat mask 13 = 11.",
+      "step_index": 25,
+      "variables": {
+        "candidate": 12,
+        "cell_cost": 4,
+        "job": 2,
+        "mask": 9,
+        "next": 13,
+        "previous": 11,
+        "slot": 2,
+        "source_cost": 8,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        11
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        13,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        10,
+        11
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 10,
+        "next": 11,
+        "sorted": 10
+      },
+      "narration": "From mask 10 (cost 8), assign job 0 to slot 2 for 9: candidate 17 does not beat mask 11 = 10.",
+      "step_index": 26,
+      "variables": {
+        "candidate": 17,
+        "cell_cost": 9,
+        "job": 0,
+        "mask": 10,
+        "next": 11,
+        "previous": 10,
+        "slot": 2,
+        "source_cost": 8,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        14
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        12,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        10,
+        14
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 10,
+        "next": 14,
+        "sorted": 10
+      },
+      "narration": "From mask 10 (cost 8), assign job 2 to slot 2 for 4: candidate 12 improves mask 14 from 13 to 12.",
+      "step_index": 27,
+      "variables": {
+        "candidate": 12,
+        "cell_cost": 4,
+        "job": 2,
+        "mask": 10,
+        "next": 14,
+        "previous": 13,
+        "slot": 2,
+        "source_cost": 8,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        15
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        12,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        11,
+        15
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 11,
+        "next": 15,
+        "sorted": 11
+      },
+      "narration": "From mask 11 (cost 10), assign job 2 to slot 3 for 6: candidate 16 does not beat mask 15 = 9.",
+      "step_index": 28,
+      "variables": {
+        "candidate": 16,
+        "cell_cost": 6,
+        "job": 2,
+        "mask": 11,
+        "next": 15,
+        "previous": 9,
+        "slot": 3,
+        "source_cost": 10,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        13
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        12,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        12,
+        13
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 12,
+        "next": 13,
+        "sorted": 12
+      },
+      "narration": "From mask 12 (cost 3), assign job 0 to slot 2 for 9: candidate 12 does not beat mask 13 = 11.",
+      "step_index": 29,
+      "variables": {
+        "candidate": 12,
+        "cell_cost": 9,
+        "job": 0,
+        "mask": 12,
+        "next": 13,
+        "previous": 11,
+        "slot": 2,
+        "source_cost": 3,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        14
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        12,
+        14
+      ],
+      "line_map": {
+        "c": 64,
+        "cpp": 45,
+        "java": 54,
+        "py": 33
+      },
+      "markers": {
+        "mask": 12,
+        "next": 14,
+        "sorted": 12
+      },
+      "narration": "From mask 12 (cost 3), assign job 1 to slot 2 for 2: candidate 5 improves mask 14 from 12 to 5.",
+      "step_index": 30,
+      "variables": {
+        "candidate": 5,
+        "cell_cost": 2,
+        "job": 1,
+        "mask": 12,
+        "next": 14,
+        "previous": 12,
+        "slot": 2,
+        "source_cost": 3,
+        "updated": true
+      }
+    },
+    {
+      "active": [
+        15
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        13,
+        15
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 13,
+        "next": 15,
+        "sorted": 13
+      },
+      "narration": "From mask 13 (cost 11), assign job 1 to slot 3 for 8: candidate 19 does not beat mask 15 = 9.",
+      "step_index": 31,
+      "variables": {
+        "candidate": 19,
+        "cell_cost": 8,
+        "job": 1,
+        "mask": 13,
+        "next": 15,
+        "previous": 9,
+        "slot": 3,
+        "source_cost": 11,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        15
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        14,
+        15
+      ],
+      "line_map": {
+        "c": 62,
+        "cpp": 43,
+        "java": 52,
+        "py": 31
+      },
+      "markers": {
+        "mask": 14,
+        "next": 15,
+        "sorted": 14
+      },
+      "narration": "From mask 14 (cost 5), assign job 0 to slot 3 for 4: candidate 9 does not beat mask 15 = 9.",
+      "step_index": 32,
+      "variables": {
+        "candidate": 9,
+        "cell_cost": 4,
+        "job": 0,
+        "mask": 14,
+        "next": 15,
+        "previous": 9,
+        "slot": 3,
+        "source_cost": 5,
+        "updated": false
+      }
+    },
+    {
+      "active": [
+        15
+      ],
+      "array": [
+        0,
+        7,
+        6,
+        9,
+        1,
+        4,
+        6,
+        6,
+        5,
+        8,
+        8,
+        10,
+        3,
+        11,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 71,
+        "cpp": 53,
+        "java": 61,
+        "py": 38
+      },
+      "markers": {
+        "answer": 15,
+        "sorted": 16
+      },
+      "narration": "Mask 15 has all four bits set, so dp[15] = 9 is the cheapest complete assignment.",
+      "step_index": 33,
+      "variables": {
+        "answer": 9,
+        "masks": 16,
+        "reached": 16
+      }
+    }
+  ]
+}

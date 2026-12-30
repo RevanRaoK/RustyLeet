@@ -1,0 +1,988 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 17,
+        "cpp": 14,
+        "java": 21,
+        "py": 10
+      },
+      "markers": {
+        "sorted": 0
+      },
+      "narration": "Start with capacity 7 and zero out dp for every capacity 0 through 7.",
+      "step_index": 0,
+      "variables": {
+        "capacity": 7,
+        "items": 4
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        4
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 4,
+        "sorted": 0
+      },
+      "narration": "Item 1 (weight 3, value 4) at capacity 7: taking it gives dp[4] + 4 = 4, which beats 0, so dp[7] becomes 4.",
+      "step_index": 1,
+      "variables": {
+        "c": 7,
+        "candidate": 4,
+        "dp_c": 4,
+        "item": 1,
+        "previous": 0,
+        "updated": true,
+        "value": 4,
+        "weight": 3
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        3
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 3,
+        "sorted": 0
+      },
+      "narration": "Item 1 (weight 3, value 4) at capacity 6: taking it gives dp[3] + 4 = 4, which beats 0, so dp[6] becomes 4.",
+      "step_index": 2,
+      "variables": {
+        "c": 6,
+        "candidate": 4,
+        "dp_c": 4,
+        "item": 1,
+        "previous": 0,
+        "updated": true,
+        "value": 4,
+        "weight": 3
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        2
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 2,
+        "sorted": 0
+      },
+      "narration": "Item 1 (weight 3, value 4) at capacity 5: taking it gives dp[2] + 4 = 4, which beats 0, so dp[5] becomes 4.",
+      "step_index": 3,
+      "variables": {
+        "c": 5,
+        "candidate": 4,
+        "dp_c": 4,
+        "item": 1,
+        "previous": 0,
+        "updated": true,
+        "value": 4,
+        "weight": 3
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        1
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 1,
+        "sorted": 0
+      },
+      "narration": "Item 1 (weight 3, value 4) at capacity 4: taking it gives dp[1] + 4 = 4, which beats 0, so dp[4] becomes 4.",
+      "step_index": 4,
+      "variables": {
+        "c": 4,
+        "candidate": 4,
+        "dp_c": 4,
+        "item": 1,
+        "previous": 0,
+        "updated": true,
+        "value": 4,
+        "weight": 3
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        0
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 0,
+        "sorted": 0
+      },
+      "narration": "Item 1 (weight 3, value 4) at capacity 3: taking it gives dp[0] + 4 = 4, which beats 0, so dp[3] becomes 4.",
+      "step_index": 5,
+      "variables": {
+        "c": 3,
+        "candidate": 4,
+        "dp_c": 4,
+        "item": 1,
+        "previous": 0,
+        "updated": true,
+        "value": 4,
+        "weight": 3
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        4,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        3
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 3,
+        "sorted": 0
+      },
+      "narration": "Item 2 (weight 4, value 5) at capacity 7: taking it gives dp[3] + 5 = 9, which beats 4, so dp[7] becomes 9.",
+      "step_index": 6,
+      "variables": {
+        "c": 7,
+        "candidate": 9,
+        "dp_c": 9,
+        "item": 2,
+        "previous": 4,
+        "updated": true,
+        "value": 5,
+        "weight": 4
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        4,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        2
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 2,
+        "sorted": 0
+      },
+      "narration": "Item 2 (weight 4, value 5) at capacity 6: taking it gives dp[2] + 5 = 5, which beats 4, so dp[6] becomes 5.",
+      "step_index": 7,
+      "variables": {
+        "c": 6,
+        "candidate": 5,
+        "dp_c": 5,
+        "item": 2,
+        "previous": 4,
+        "updated": true,
+        "value": 5,
+        "weight": 4
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        4,
+        5,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        1
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 1,
+        "sorted": 0
+      },
+      "narration": "Item 2 (weight 4, value 5) at capacity 5: taking it gives dp[1] + 5 = 5, which beats 4, so dp[5] becomes 5.",
+      "step_index": 8,
+      "variables": {
+        "c": 5,
+        "candidate": 5,
+        "dp_c": 5,
+        "item": 2,
+        "previous": 4,
+        "updated": true,
+        "value": 5,
+        "weight": 4
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        5,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        0
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 0,
+        "sorted": 0
+      },
+      "narration": "Item 2 (weight 4, value 5) at capacity 4: taking it gives dp[0] + 5 = 5, which beats 4, so dp[4] becomes 5.",
+      "step_index": 9,
+      "variables": {
+        "c": 4,
+        "candidate": 5,
+        "dp_c": 5,
+        "item": 2,
+        "previous": 4,
+        "updated": true,
+        "value": 5,
+        "weight": 4
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        5,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        5
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 31,
+        "py": 19
+      },
+      "markers": {
+        "from": 5,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 7: taking it gives 8, which does not beat 9; keep dp[7] = 9.",
+      "step_index": 10,
+      "variables": {
+        "c": 7,
+        "candidate": 8,
+        "dp_c": 9,
+        "item": 3,
+        "previous": 9,
+        "updated": false,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        5,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        4
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 4,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 6: taking it gives dp[4] + 3 = 8, which beats 5, so dp[6] becomes 8.",
+      "step_index": 11,
+      "variables": {
+        "c": 6,
+        "candidate": 8,
+        "dp_c": 8,
+        "item": 3,
+        "previous": 5,
+        "updated": true,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        3
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 3,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 5: taking it gives dp[3] + 3 = 7, which beats 5, so dp[5] becomes 7.",
+      "step_index": 12,
+      "variables": {
+        "c": 5,
+        "candidate": 7,
+        "dp_c": 7,
+        "item": 3,
+        "previous": 5,
+        "updated": true,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        2
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 31,
+        "py": 19
+      },
+      "markers": {
+        "from": 2,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 4: taking it gives 3, which does not beat 5; keep dp[4] = 5.",
+      "step_index": 13,
+      "variables": {
+        "c": 4,
+        "candidate": 3,
+        "dp_c": 5,
+        "item": 3,
+        "previous": 5,
+        "updated": false,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        0,
+        0,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        1
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 31,
+        "py": 19
+      },
+      "markers": {
+        "from": 1,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 3: taking it gives 3, which does not beat 4; keep dp[3] = 4.",
+      "step_index": 14,
+      "variables": {
+        "c": 3,
+        "candidate": 3,
+        "dp_c": 4,
+        "item": 3,
+        "previous": 4,
+        "updated": false,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        0
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 0,
+        "sorted": 0
+      },
+      "narration": "Item 3 (weight 2, value 3) at capacity 2: taking it gives dp[0] + 3 = 3, which beats 0, so dp[2] becomes 3.",
+      "step_index": 15,
+      "variables": {
+        "c": 2,
+        "candidate": 3,
+        "dp_c": 3,
+        "item": 3,
+        "previous": 0,
+        "updated": true,
+        "value": 3,
+        "weight": 2
+      }
+    },
+    {
+      "active": [
+        7
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        6
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 6,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 7: taking it gives dp[6] + 2 = 10, which beats 9, so dp[7] becomes 10.",
+      "step_index": 16,
+      "variables": {
+        "c": 7,
+        "candidate": 10,
+        "dp_c": 10,
+        "item": 4,
+        "previous": 9,
+        "updated": true,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        6
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        6,
+        5
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 5,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 6: taking it gives dp[5] + 2 = 9, which beats 8, so dp[6] becomes 9.",
+      "step_index": 17,
+      "variables": {
+        "c": 6,
+        "candidate": 9,
+        "dp_c": 9,
+        "item": 4,
+        "previous": 8,
+        "updated": true,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        4
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 31,
+        "py": 19
+      },
+      "markers": {
+        "from": 4,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 5: taking it gives 7, which does not beat 7; keep dp[5] = 7.",
+      "step_index": 18,
+      "variables": {
+        "c": 5,
+        "candidate": 7,
+        "dp_c": 7,
+        "item": 4,
+        "previous": 7,
+        "updated": false,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        3
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 3,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 4: taking it gives dp[3] + 2 = 6, which beats 5, so dp[4] becomes 6.",
+      "step_index": 19,
+      "variables": {
+        "c": 4,
+        "candidate": 6,
+        "dp_c": 6,
+        "item": 4,
+        "previous": 5,
+        "updated": true,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        2
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 2,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 3: taking it gives dp[2] + 2 = 5, which beats 4, so dp[3] becomes 5.",
+      "step_index": 20,
+      "variables": {
+        "c": 3,
+        "candidate": 5,
+        "dp_c": 5,
+        "item": 4,
+        "previous": 4,
+        "updated": true,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        0,
+        0,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        1
+      ],
+      "line_map": {
+        "c": 32,
+        "cpp": 23,
+        "java": 31,
+        "py": 19
+      },
+      "markers": {
+        "from": 1,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 2: taking it gives 2, which does not beat 3; keep dp[2] = 3.",
+      "step_index": 21,
+      "variables": {
+        "c": 2,
+        "candidate": 2,
+        "dp_c": 3,
+        "item": 4,
+        "previous": 3,
+        "updated": false,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        0
+      ],
+      "line_map": {
+        "c": 34,
+        "cpp": 25,
+        "java": 33,
+        "py": 21
+      },
+      "markers": {
+        "from": 0,
+        "sorted": 0
+      },
+      "narration": "Item 4 (weight 1, value 2) at capacity 1: taking it gives dp[0] + 2 = 2, which beats 0, so dp[1] becomes 2.",
+      "step_index": 22,
+      "variables": {
+        "c": 1,
+        "candidate": 2,
+        "dp_c": 2,
+        "item": 4,
+        "previous": 0,
+        "updated": true,
+        "value": 2,
+        "weight": 1
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 38,
+        "cpp": 29,
+        "java": 37,
+        "py": 22
+      },
+      "markers": {
+        "sorted": 8
+      },
+      "narration": "After all four items, dp[7] = 10 is the best value that fits in capacity 7.",
+      "step_index": 23,
+      "variables": {
+        "answer": 10
+      }
+    }
+  ]
+}

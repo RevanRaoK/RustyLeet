@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "zero_jobs",
+      "stdin": "0\n",
+      "expected_stdout": "0\n"
+    },
+    {
+      "name": "single_job",
+      "stdin": "1\n9\n",
+      "expected_stdout": "9\n"
+    },
+    {
+      "name": "single_job_blocked",
+      "stdin": "1\n-1\n",
+      "expected_stdout": "IMPOSSIBLE\n"
+    },
+    {
+      "name": "duplicate_costs",
+      "stdin": "2\n5 5\n5 5\n",
+      "expected_stdout": "10\n"
+    },
+    {
+      "name": "unreachable_blocked_row",
+      "stdin": "2\n1 2\n-1 -1\n",
+      "expected_stdout": "IMPOSSIBLE\n"
+    },
+    {
+      "name": "large_i64_costs",
+      "stdin": "3\n1000000000000 1000000000001 1000000000002\n1000000000001 1000000000002 1000000000000\n1000000000002 1000000000000 1000000000001\n",
+      "expected_stdout": "3000000000000\n"
+    },
+    {
+      "name": "blocked_choice_detour",
+      "stdin": "3\n1 5 3\n2 9 4\n7 6 8\n",
+      "expected_stdout": "11\n"
+    },
+    {
+      "name": "trace_matrix",
+      "stdin": "4\n7 3 9 4\n6 5 2 8\n1 9 4 6\n5 2 7 3\n",
+      "expected_stdout": "9\n"
+    }
+  ]
+}
