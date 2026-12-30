@@ -5,9 +5,10 @@ use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, div, px, rgb};
 
 use crate::theme::{FONT_MONO, ThemeTokens};
-use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge, var_chips};
+use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge};
 
 pub const GRID_GAP: f32 = 4.0;
+#[cfg(test)]
 pub const MIN_CELL: f32 = 22.0;
 pub const MAX_CELL: f32 = 56.0;
 /// Render minimum leaves room for a 12px value plus a 12px state tag.
@@ -157,14 +158,11 @@ fn cell_style(state: CellState, palette: &VizPalette) -> CellStyle {
 
 pub fn render(step: &Grid2DStep, tokens: &ThemeTokens) -> AnyElement {
     let palette = VizPalette::from_tokens(tokens);
-    let mut root = div()
+    let root = div()
         .flex()
         .flex_col()
         .gap(px(8.))
         .text_color(rgb(palette.ink));
-    if !step.meta.variables.is_empty() {
-        root = root.child(var_chips(&step.meta.variables));
-    }
     let rows = step.grid.len();
     let cols = step.grid.iter().map(Vec::len).max().unwrap_or(0);
     if rows == 0 || cols == 0 {

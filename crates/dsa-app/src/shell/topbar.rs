@@ -188,7 +188,6 @@ impl RustyLeetApp {
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_size(px(12.))
                         .text_color(fg)
-                        .opacity(0.8)
                         .child(text_label(format!("nav-count-{}", route.as_str()), count)),
                 );
             }

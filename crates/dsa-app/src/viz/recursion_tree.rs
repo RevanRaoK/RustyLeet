@@ -5,7 +5,7 @@ use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, Div, PathBuilder, Window, canvas, div, point, px, rgb};
 
 use crate::theme::{FONT_MONO, ThemeTokens};
-use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge, var_chips};
+use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge};
 
 pub const FRAME_W: f32 = 124.0;
 pub const FRAME_H: f32 = 84.0;
@@ -363,9 +363,6 @@ pub fn render(step: &RecursionTreeStep, tokens: &ThemeTokens) -> AnyElement {
             )
             .child(legend),
     );
-    if !step.meta.variables.is_empty() {
-        root = root.child(var_chips(&step.meta.variables));
-    }
     root.into_any_element()
 }
 

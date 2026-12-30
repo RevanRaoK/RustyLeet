@@ -1,12 +1,25 @@
 //! Full Dota 2 theme tokens (spec §6.1) and WCAG contrast helpers.
 
-use gpui_kit::{BoxShadow, Rgba, px};
+use std::sync::Arc;
+
+use gpui_kit::{BoxShadow, FontFeatures, Rgba, px};
 use serde::{Deserialize, Serialize};
 
 pub const FONT_DISPLAY: &str = "Bricolage Grotesque";
 pub const FONT_SANS: &str = "IBM Plex Sans";
 pub const FONT_MONO: &str = "JetBrains Mono";
+#[cfg(test)]
 pub const MIN_FONT_PX: f32 = 12.0;
+
+/// Shared OpenType features: disable contextual ligatures and enable tabular digits.
+pub fn font_features() -> FontFeatures {
+    FontFeatures(Arc::new(vec![
+        (String::from("calt"), 0),
+        (String::from("liga"), 0),
+        (String::from("clig"), 0),
+        (String::from("tnum"), 1),
+    ]))
+}
 
 /// 2px focus ring in the accent text token (≥3:1 on both themes).
 pub fn focus_ring(color: Rgba) -> Vec<BoxShadow> {
@@ -93,6 +106,7 @@ pub fn rgb(hex: u32) -> (u8, u8, u8) {
     )
 }
 
+#[cfg(test)]
 fn channel_luminance(channel: u8) -> f32 {
     let value = f32::from(channel) / 255.0;
     if value <= 0.04045 {
@@ -102,16 +116,35 @@ fn channel_luminance(channel: u8) -> f32 {
     }
 }
 
+#[cfg(test)]
 fn relative_luminance(hex: u32) -> f32 {
     let (r, g, b) = rgb(hex);
     0.2126 * channel_luminance(r) + 0.7152 * channel_luminance(g) + 0.0722 * channel_luminance(b)
 }
 
 /// WCAG 2.1 contrast ratio between two `0xRRGGBB` colors.
+#[cfg(test)]
 pub fn contrast_ratio(a: u32, b: u32) -> f32 {
     let la = relative_luminance(a);
     let lb = relative_luminance(b);
     (la.max(lb) + 0.05) / (la.min(lb) + 0.05)
+}
+
+/// Alpha-composite `tint` over an opaque `base` into an opaque `0xRRGGBB`.
+pub fn flatten_alpha(tint: u32, base: u32, alpha: f32) -> u32 {
+    let alpha = alpha.clamp(0.0, 1.0);
+    let (tr, tg, tb) = rgb(tint);
+    let (br, bg, bb) = rgb(base);
+    let mix = |front: u8, back: u8| -> u32 {
+        (f32::from(front) * alpha + f32::from(back) * (1.0 - alpha)).round() as u32
+    };
+    (mix(tr, br) << 16) | (mix(tg, bg) << 8) | mix(tb, bb)
+}
+
+/// Contrast of `text` over a semitransparent `tint` composited on `base`.
+#[cfg(test)]
+pub fn contrast_ratio_alpha(text: u32, tint: u32, alpha: f32, base: u32) -> f32 {
+    contrast_ratio(text, flatten_alpha(tint, base, alpha))
 }
 
 #[cfg(test)]
@@ -236,5 +269,101 @@ mod tests {
     #[test]
     fn light_theme_passes_contrast_thresholds() {
         assert_contrast(&ThemeMode::Light.tokens());
+    }
+
+    #[test]
+    fn font_features_disable_ligatures_and_enable_tabular_numbers() {
+        let features = font_features();
+        let list = features.tag_value_list();
+        for (tag, value) in [("calt", 0), ("liga", 0), ("clig", 0), ("tnum", 1)] {
+            assert!(
+                list.iter()
+                    .any(|(name, actual)| name == tag && *actual == value),
+                "missing feature {tag}={value} in {list:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn flatten_alpha_and_composite_contrast_helpers() {
+        assert_eq!(flatten_alpha(0xFFFFFF, 0x000000, 0.5), 0x808080);
+        assert_eq!(flatten_alpha(0x000000, 0xFFFFFF, 0.0), 0xFFFFFF);
+        assert_eq!(flatten_alpha(0x123456, 0xABCDEF, 1.0), 0x123456);
+
+        // The old Light-mode soft tint failed AA; an opaque surface chip clears it.
+        let light = ThemeMode::Light.tokens();
+        let soft = contrast_ratio_alpha(light.success, light.success, 0.12, light.surface_2);
+        assert!(soft < 4.5, "expected soft tint regression, got {soft}");
+        assert!(contrast_ratio(light.success, light.surface) >= 4.5);
+    }
+
+    #[test]
+    fn changed_badges_pass_contrast_over_all_parent_backgrounds() {
+        for mode in [ThemeMode::Dark, ThemeMode::Light] {
+            let t = mode.tokens();
+            let parents = [
+                ("bg", t.bg),
+                ("bg_rail", t.bg_rail),
+                ("surface", t.surface),
+                ("surface_2", t.surface_2),
+            ];
+            for (parent_name, parent) in parents {
+                for (name, fg) in [
+                    ("ink", t.ink),
+                    ("ink_secondary", t.ink_secondary),
+                    ("ink_muted", t.ink_muted),
+                ] {
+                    let ratio = contrast_ratio(fg, parent);
+                    assert!(
+                        ratio >= 4.5,
+                        "{mode:?} {name}/{parent_name} = {ratio} < 4.5"
+                    );
+                }
+                for (name, fg) in [
+                    ("difficulty-easy", t.success),
+                    ("difficulty-medium", t.warn),
+                    ("difficulty-hard", t.danger),
+                    ("premium-badge", t.warn),
+                    ("resolved-badge", t.success),
+                    ("sidebar-adv", t.warn),
+                    ("lesson-adv", t.warn),
+                    ("run-pass", t.success),
+                    ("run-fail", t.danger),
+                    ("error-banner", t.danger),
+                ] {
+                    // All tinted pills/badges render on an opaque surface chip.
+                    let effective_bg = flatten_alpha(t.surface, parent, 1.0);
+                    let ratio = contrast_ratio(fg, effective_bg);
+                    assert!(
+                        ratio >= 4.5,
+                        "{mode:?} {name} over {parent_name} = {ratio} < 4.5"
+                    );
+                }
+            }
+            for (name, fg, tint, alpha, base) in [
+                ("sidebar-active", t.accent_text, t.accent, 0.20, t.bg_rail),
+                (
+                    "sidebar-active-hover",
+                    t.accent_text,
+                    t.accent,
+                    0.25,
+                    t.bg_rail,
+                ),
+                ("active-code-ink", t.ink, t.accent, 0.18, t.surface_code),
+                (
+                    "active-code-lineno",
+                    t.accent_text,
+                    t.accent,
+                    0.18,
+                    t.surface_code,
+                ),
+            ] {
+                let ratio = contrast_ratio_alpha(fg, tint, alpha, base);
+                assert!(
+                    ratio >= 4.5,
+                    "{mode:?} {name} composite contrast = {ratio} < 4.5"
+                );
+            }
+        }
     }
 }

@@ -98,6 +98,7 @@ pub fn parse_reduced_motion(value: Option<&str>) -> bool {
     )
 }
 
+#[allow(dead_code)] // Reserved for future animated UI; current updates are already crisp.
 pub fn reduced_motion() -> bool {
     parse_reduced_motion(std::env::var("RUSTYLEET_REDUCED_MOTION").ok().as_deref())
 }
@@ -305,10 +306,6 @@ pub fn heatmap_nav(date: CivilDate, key: HeatmapKey, year: i32) -> CivilDate {
     CivilDate::from_days((date.to_days() + delta).clamp(min, max))
 }
 
-pub fn clamp_route(route: Route) -> Route {
-    route
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -402,19 +399,6 @@ mod tests {
         );
         let parsed: Route = serde_json::from_str("\"lesson\"").unwrap();
         assert_eq!(parsed, Route::Lesson);
-    }
-
-    #[test]
-    fn clamp_route_preserves_every_route() {
-        for route in [
-            Route::Hub,
-            Route::Topics,
-            Route::Lesson,
-            Route::Sheet,
-            Route::Mistakes,
-        ] {
-            assert_eq!(clamp_route(route), route);
-        }
     }
 
     #[test]

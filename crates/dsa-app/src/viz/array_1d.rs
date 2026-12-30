@@ -5,7 +5,7 @@ use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, Div, div, px, rgb};
 
 use crate::theme::{FONT_MONO, ThemeTokens};
-use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge, var_chips};
+use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge};
 
 pub const CHART_WIDTH: f32 = 640.0;
 pub const CHART_HEIGHT: f32 = 128.0;
@@ -382,9 +382,6 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
             .overflow_x_scroll()
             .child(canvas),
     );
-    if !step.meta.variables.is_empty() {
-        root = root.child(var_chips(&step.meta.variables));
-    }
     root.into_any_element()
 }
 

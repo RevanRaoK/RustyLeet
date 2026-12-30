@@ -5,7 +5,7 @@ use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, Div, PathBuilder, Window, canvas, div, point, px, rgb};
 
 use crate::theme::{FONT_MONO, ThemeTokens};
-use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge, var_chips};
+use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge};
 
 const NODE_RADIUS: f32 = 22.0;
 const NODE_SIZE: f32 = NODE_RADIUS * 2.0;
@@ -431,9 +431,6 @@ pub fn render(step: &GraphStep, tokens: &ThemeTokens) -> AnyElement {
             .child(div().id("viz-graph-scroll").overflow_x_scroll().child(plot))
             .child(legend),
     );
-    if !step.meta.variables.is_empty() {
-        root = root.child(var_chips(&step.meta.variables));
-    }
     root.into_any_element()
 }
 

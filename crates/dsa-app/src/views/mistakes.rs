@@ -231,6 +231,7 @@ impl RustyLeetApp {
     }
 
     fn delete_mistake_entry(&mut self, id: i64, cx: &mut Context<Self>) {
+        self.mistake_delete_confirm = None;
         match self.storage.delete_mistake(id) {
             Ok(()) => {
                 self.mistake_error = None;
@@ -252,6 +253,7 @@ impl RustyLeetApp {
         let (topic_input, problem_input, note_input) = self.ensure_mistake_inputs(window, cx);
         let form = self.mistake_form.clone();
         let active_filter = self.mistake_tag_filter;
+        let confirm_delete = self.mistake_delete_confirm;
         let form_error = self.mistake_error.clone();
         let ring_color = rgb(tokens.accent_text);
 
@@ -672,7 +674,7 @@ impl RustyLeetApp {
         } else {
             let mut list = div().id("mistake-list").flex().flex_col().gap(px(10.));
             for mistake in visible {
-                list = list.child(render_mistake_entry(tokens, mistake, cx));
+                list = list.child(render_mistake_entry(tokens, mistake, confirm_delete, cx));
             }
             list.into_any_element()
         };
@@ -699,6 +701,7 @@ impl RustyLeetApp {
 fn render_mistake_entry(
     tokens: &ThemeTokens,
     mistake: &Mistake,
+    confirm_delete: Option<i64>,
     cx: &mut Context<RustyLeetApp>,
 ) -> AnyElement {
     let ring_color = rgb(tokens.accent_text);
@@ -784,7 +787,7 @@ fn render_mistake_entry(
                 .rounded(px(6.))
                 .border_1()
                 .border_color(rgb(tokens.success))
-                .bg(rgb(tokens.success).opacity(0.12))
+                .bg(rgb(tokens.surface))
                 .text_size(px(12.))
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(rgb(tokens.success))
@@ -836,13 +839,23 @@ fn render_mistake_entry(
     }
 
     let delete_id = mistake.id;
+    let delete_armed = confirm_delete == Some(delete_id);
     let delete_hover_bg = rgb(tokens.surface_2);
     let delete_hover_border = rgb(tokens.danger);
+    let delete_label = if delete_armed {
+        "Confirm delete?"
+    } else {
+        "Delete"
+    };
     actions = actions.child(
         div()
             .id(format!("mistake-delete-{}", delete_id))
             .role(Role::Button)
-            .aria_label(format!("Delete mistake {delete_id}"))
+            .aria_label(if delete_armed {
+                format!("Confirm delete mistake {delete_id}")
+            } else {
+                format!("Delete mistake {delete_id}")
+            })
             .h_flex()
             .items_center()
             .justify_center()
@@ -851,7 +864,11 @@ fn render_mistake_entry(
             .rounded(px(7.))
             .bg(rgb(tokens.surface))
             .border_1()
-            .border_color(rgb(tokens.control_border))
+            .border_color(if delete_armed {
+                rgb(tokens.danger)
+            } else {
+                rgb(tokens.control_border)
+            })
             .text_size(px(12.))
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(rgb(tokens.danger))
@@ -860,11 +877,16 @@ fn render_mistake_entry(
             .hover(move |style| style.bg(delete_hover_bg).border_color(delete_hover_border))
             .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
             .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
-                this.delete_mistake_entry(delete_id, cx);
+                if this.mistake_delete_confirm == Some(delete_id) {
+                    this.delete_mistake_entry(delete_id, cx);
+                } else {
+                    this.mistake_delete_confirm = Some(delete_id);
+                    cx.notify();
+                }
             }))
             .child(text_label(
                 format!("mistake-delete-label-{delete_id}"),
-                "Delete",
+                delete_label,
             )),
     );
 

@@ -12,7 +12,7 @@ use gpui_kit::{
 };
 
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, flatten_alpha, focus_ring};
 
 impl RustyLeetApp {
     fn completed_chapters(&self) -> HashSet<String> {
@@ -266,12 +266,12 @@ impl RustyLeetApp {
                     let is_active = active_chapter.as_deref() == Some(chapter.slug.as_str());
                     let chapter_slug = chapter.slug.clone();
                     let row_bg = if is_active {
-                        rgb(tokens.accent).opacity(0.20)
+                        rgb(flatten_alpha(tokens.accent, tokens.bg_rail, 0.20))
                     } else {
                         rgb(tokens.bg_rail)
                     };
                     let row_hover_bg = if is_active {
-                        rgb(tokens.accent).opacity(0.26)
+                        rgb(flatten_alpha(tokens.accent, tokens.bg_rail, 0.25))
                     } else {
                         rgb(tokens.surface_2)
                     };
@@ -345,8 +345,8 @@ impl RustyLeetApp {
                                 .px(px(6.))
                                 .rounded(px(4.))
                                 .border_1()
-                                .border_color(rgb(tokens.warn).opacity(0.38))
-                                .bg(rgb(tokens.warn).opacity(0.14))
+                                .border_color(rgb(tokens.warn))
+                                .bg(rgb(tokens.surface))
                                 .text_color(rgb(tokens.warn))
                                 .child(text_label(format!("adv-{}", chapter.slug), "ADV")),
                         );

@@ -2,10 +2,10 @@
 
 use dsa_core::trace::{TreeHeapTrieStep, VisNode};
 use gpui_kit::prelude::*;
-use gpui_kit::{AnyElement, Div, PathBuilder, Window, canvas, div, point, px, rgb};
+use gpui_kit::{AnyElement, PathBuilder, Window, canvas, div, point, px, rgb};
 
 use crate::theme::{FONT_MONO, ThemeTokens};
-use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge, var_chips};
+use crate::viz::{VizPalette, dot_grid_canvas, empty_note, state_badge};
 
 pub const NODE_W: f32 = 96.0;
 pub const NODE_H: f32 = 56.0;
@@ -261,19 +261,6 @@ fn node_tag(step: &TreeHeapTrieStep, index: usize) -> (&'static str, u32, bool) 
     }
 }
 
-fn tree_chip(text: String, color: u32, border: u32) -> Div {
-    div()
-        .px(px(5.))
-        .py(px(1.))
-        .rounded(px(4.))
-        .border_1()
-        .border_color(rgb(border))
-        .text_size(px(12.))
-        .font_family(FONT_MONO)
-        .text_color(rgb(color))
-        .child(text)
-}
-
 pub fn render(step: &TreeHeapTrieStep, tokens: &ThemeTokens) -> AnyElement {
     let palette = VizPalette::from_tokens(tokens);
     let mut root = div()
@@ -479,9 +466,6 @@ pub fn render(step: &TreeHeapTrieStep, tokens: &ThemeTokens) -> AnyElement {
             .overflow_x_scroll()
             .child(dot_grid_canvas(tokens).child(plot)),
     );
-    if !step.meta.variables.is_empty() {
-        root = root.child(var_chips(&step.meta.variables));
-    }
     root.into_any_element()
 }
 

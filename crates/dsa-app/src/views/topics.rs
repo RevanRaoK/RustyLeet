@@ -301,7 +301,9 @@ fn render_topic_card(
         .px(px(6.))
         .py(px(2.))
         .rounded(px(4.))
-        .bg(rgb(tokens.warn).opacity(0.16))
+        .border_1()
+        .border_color(rgb(tokens.warn))
+        .bg(rgb(tokens.surface))
         .text_color(rgb(tokens.warn))
         .child(text_label(format!("topic-adv-{}", topic.id), "ADV"));
 
@@ -401,8 +403,7 @@ fn render_topic_card(
         primary = primary
             .bg(rgb(tokens.surface_2))
             .border_color(rgb(tokens.control_border))
-            .text_color(rgb(tokens.ink_muted))
-            .opacity(0.7);
+            .text_color(rgb(tokens.ink_muted));
     }
     let primary = primary.child(text_label(format!("{primary_id}-label"), primary_label));
 

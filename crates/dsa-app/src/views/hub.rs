@@ -241,12 +241,6 @@ impl RustyLeetApp {
         }
     }
 
-    #[allow(dead_code)]
-    pub(crate) fn refresh_hub(&mut self, cx: &mut Context<Self>) {
-        self.synchronize_heatmap_year();
-        cx.notify();
-    }
-
     fn apply_heatmap_key(&mut self, key: HeatmapKey, cx: &mut Context<Self>) {
         self.heatmap_focus.apply_key(key);
         cx.notify();
@@ -525,10 +519,10 @@ impl RustyLeetApp {
                 };
                 let due = due_label(item.due_at, now);
                 let is_due = item.due_at <= now;
-                let (pill_bg, pill_fg) = if is_due {
-                    (rgb(tokens.warn).opacity(0.16), rgb(tokens.warn))
+                let (pill_border, pill_fg) = if is_due {
+                    (rgb(tokens.warn), rgb(tokens.warn))
                 } else {
-                    (rgb(tokens.accent).opacity(0.16), rgb(tokens.accent_text))
+                    (rgb(tokens.accent), rgb(tokens.accent_text))
                 };
                 let item_id = item.id;
                 let done_aria = format!("Mark {title} done");
@@ -620,7 +614,9 @@ impl RustyLeetApp {
                                     .px(px(9.))
                                     .py(px(3.))
                                     .rounded(px(5.))
-                                    .bg(pill_bg)
+                                    .border_1()
+                                    .border_color(pill_border)
+                                    .bg(rgb(tokens.surface))
                                     .text_color(pill_fg)
                                     .whitespace_nowrap()
                                     .child(text_label(format!("solve-twice-due-{}", item.id), due)),

@@ -7,7 +7,7 @@ use gpui_kit::text;
 use gpui_kit::{AnyElement, ClickEvent, Context, FontWeight, Role, div, px, rgb, svg};
 
 use crate::shell::{RustyLeetApp, text_label};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring};
+use crate::theme::{FONT_DISPLAY, FONT_MONO, ThemeTokens, focus_ring, font_features};
 
 pub struct ConstraintRow {
     pub input_size: &'static str,
@@ -316,6 +316,7 @@ impl RustyLeetApp {
             .child(
                 div()
                     .font_family(FONT_MONO)
+                    .font_features(font_features())
                     .text_size(px(12.))
                     .text_color(rgb(tokens.ink))
                     .child(text_label("quick-ref-code", idioms(selected))),

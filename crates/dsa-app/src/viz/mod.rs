@@ -9,7 +9,7 @@ pub mod tree_heap_trie;
 
 use std::collections::BTreeMap;
 
-use dsa_core::trace::{Trace, TraceKind};
+use dsa_core::trace::Trace;
 use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, Div, div, px, rgb};
 use serde_json::Value;
@@ -60,10 +60,6 @@ impl VizPalette {
             accent: tokens.accent,
         }
     }
-}
-
-pub fn active_viz_kind(trace: &Trace) -> TraceKind {
-    trace.kind()
 }
 
 /// Clamp a requested step into a trace with `count` steps; empty traces yield `None`.
@@ -170,22 +166,11 @@ pub(crate) fn empty_note(tokens: &ThemeTokens, message: &str) -> Div {
         .child(message.to_string())
 }
 
-pub(crate) fn pending_placeholder(tokens: &ThemeTokens, kind: &str) -> AnyElement {
-    dot_grid_canvas(tokens)
-        .flex()
-        .flex_col()
-        .gap(px(8.))
-        .text_color(rgb(tokens.ink))
-        .child(state_badge(kind))
-        .child(empty_note(tokens, "visualizer pending"))
-        .into_any_element()
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use dsa_core::trace::{
-        Array1DTrace, GraphTrace, Grid2DTrace, LinearNodeTrace, RecursionTreeTrace,
+        Array1DTrace, GraphTrace, Grid2DTrace, LinearNodeTrace, RecursionTreeTrace, TraceKind,
         TreeHeapTrieTrace,
     };
     use serde_json::json;
@@ -216,7 +201,6 @@ mod tests {
             ),
         ];
         for (trace, kind) in traces {
-            assert_eq!(active_viz_kind(&trace), kind);
             assert_eq!(trace.kind(), kind);
         }
     }

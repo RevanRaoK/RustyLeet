@@ -26,7 +26,9 @@ use crate::keymap::{
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
 pub use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS};
 use crate::state::{SplitKey, SplitRatio, apply_split_key, format_split_ratio};
-use crate::theme::{FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens, focus_ring};
+use crate::theme::{
+    FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens, flatten_alpha, focus_ring, font_features,
+};
 use crate::viz;
 
 // ~68ch at the 15px body size.
@@ -39,6 +41,7 @@ pub enum ProseBlock {
     Heading { level: u8, text: String },
     Paragraph(String),
     Bullet(Vec<String>),
+    Ordered(Vec<(String, String)>),
     Code(String),
     Image { alt: String, src: String },
 }
@@ -110,6 +113,16 @@ pub fn line_for_language(line_map: &LineMap, language: Language) -> usize {
     }
 }
 
+/// Horizontal scroll extent for nowrap monospace code at 12px plus gutter/padding.
+pub fn code_pane_content_width(lines: &[&str]) -> f32 {
+    let max_chars = lines
+        .iter()
+        .map(|line| line.chars().count())
+        .max()
+        .unwrap_or(0);
+    (max_chars as f32 * 7.5) + 76.0
+}
+
 pub fn apply_trace_step(session: &mut LessonSession, delta: i32) {
     let count = session.loaded.trace.step_count();
     if count == 0 {
@@ -162,6 +175,36 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
         }
     }
 
+    fn flush_ordered(ordered: &mut Vec<(String, String)>, blocks: &mut Vec<ProseBlock>) {
+        if !ordered.is_empty() {
+            blocks.push(ProseBlock::Ordered(std::mem::take(ordered)));
+        }
+    }
+
+    fn ordered_item(line: &str) -> Option<(String, String)> {
+        let trimmed = line.trim_start();
+        let digits = trimmed.chars().take_while(char::is_ascii_digit).count();
+        if digits == 0 {
+            return None;
+        }
+        let rest = trimmed[digits..].strip_prefix('.')?;
+        if !rest.starts_with(char::is_whitespace) {
+            return None;
+        }
+        let item = rest.trim();
+        if item.is_empty() {
+            return None;
+        }
+        Some((format!("{}.", &trimmed[..digits]), item.to_string()))
+    }
+
+    fn append_continuation(item: &mut String, continuation: &str) {
+        if !item.is_empty() {
+            item.push(' ');
+        }
+        item.push_str(continuation);
+    }
+
     fn heading(line: &str) -> Option<(u8, String)> {
         let trimmed = line.trim_start();
         let level = trimmed.chars().take_while(|&ch| ch == '#').count();
@@ -209,12 +252,14 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
     let mut blocks = Vec::new();
     let mut paragraph: Vec<String> = Vec::new();
     let mut bullets: Vec<String> = Vec::new();
+    let mut ordered: Vec<(String, String)> = Vec::new();
     let mut i = 0;
     while i < lines.len() {
         let line = lines[i];
         if let Some((marker, fence_len)) = fence_marker(line) {
             flush_paragraph(&mut paragraph, &mut blocks);
             flush_bullets(&mut bullets, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
             i += 1;
             let mut code_lines = Vec::new();
             while i < lines.len() {
@@ -233,12 +278,14 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
         if line.trim().is_empty() {
             flush_paragraph(&mut paragraph, &mut blocks);
             flush_bullets(&mut bullets, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
             i += 1;
             continue;
         }
         if let Some((level, title)) = heading(line) {
             flush_paragraph(&mut paragraph, &mut blocks);
             flush_bullets(&mut bullets, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
             blocks.push(ProseBlock::Heading { level, text: title });
             i += 1;
             continue;
@@ -246,6 +293,7 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
         if let Some((alt, src)) = image(line) {
             flush_paragraph(&mut paragraph, &mut blocks);
             flush_bullets(&mut bullets, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
             blocks.push(ProseBlock::Image { alt, src });
             i += 1;
             continue;
@@ -256,16 +304,36 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
             .or_else(|| trimmed.strip_prefix("* "))
         {
             flush_paragraph(&mut paragraph, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
             bullets.push(item.trim().to_string());
             i += 1;
             continue;
         }
+        if let Some((marker, item)) = ordered_item(line) {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            ordered.push((marker, item));
+            i += 1;
+            continue;
+        }
+        if line.starts_with([' ', '\t']) && (!bullets.is_empty() || !ordered.is_empty()) {
+            let continuation = line.trim();
+            if let Some(last) = bullets.last_mut() {
+                append_continuation(last, continuation);
+            } else if let Some((_, last)) = ordered.last_mut() {
+                append_continuation(last, continuation);
+            }
+            i += 1;
+            continue;
+        }
         flush_bullets(&mut bullets, &mut blocks);
+        flush_ordered(&mut ordered, &mut blocks);
         paragraph.push(line.trim().to_string());
         i += 1;
     }
     flush_paragraph(&mut paragraph, &mut blocks);
     flush_bullets(&mut bullets, &mut blocks);
+    flush_ordered(&mut ordered, &mut blocks);
     blocks
 }
 
@@ -412,7 +480,7 @@ fn render_inline_text(
             len: content.len(),
             font: Font {
                 family: family.into(),
-                features: Default::default(),
+                features: font_features(),
                 fallbacks: None,
                 weight,
                 style: FontStyle::default(),
@@ -478,6 +546,37 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
             }
             list.into_any_element()
         }
+        ProseBlock::Ordered(items) => {
+            let mut list = div().id(id.clone()).flex().flex_col().gap(px(4.));
+            for (index, (marker, item)) in items.iter().enumerate() {
+                list = list.child(
+                    div()
+                        .h_flex()
+                        .items_start()
+                        .gap(px(8.))
+                        .child(
+                            div()
+                                .flex_shrink_0()
+                                .min_w(px(22.))
+                                .text_size(px(15.))
+                                .text_color(rgb(tokens.ink_muted))
+                                .child(text_label(format!("{id}-marker-{index}"), marker.clone())),
+                        )
+                        .child(
+                            render_inline_text(
+                                format!("{id}-item-{index}"),
+                                item,
+                                tokens,
+                                tokens.ink_secondary,
+                            )
+                            .text_size(px(15.))
+                            .flex_1()
+                            .min_w(px(0.)),
+                        ),
+                );
+            }
+            list.into_any_element()
+        }
         ProseBlock::Code(code) => div()
             .id(id.clone())
             .w_full()
@@ -488,6 +587,7 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
             .bg(rgb(tokens.surface_code))
             .p(px(10.))
             .font_family(FONT_MONO)
+            .font_features(font_features())
             .text_size(px(12.))
             .text_color(rgb(tokens.ink))
             .child(text_label(format!("{id}-code"), code.clone()))
@@ -685,6 +785,10 @@ fn render_run_drawer(
                         .h_flex()
                         .flex_wrap()
                         .gap(px(8.))
+                        .px(px(8.))
+                        .py(px(4.))
+                        .rounded(px(6.))
+                        .bg(rgb(tokens.surface))
                         .font_family(FONT_MONO)
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_size(px(12.))
@@ -909,6 +1013,10 @@ impl RustyLeetApp {
             cx.notify();
             return;
         };
+        if matches!(session.run_state, RunState::Running) {
+            cx.notify();
+            return;
+        }
         let language = session.language;
         let slug = session.loaded.chapter_slug.clone();
         let stdin = session
@@ -1003,15 +1111,17 @@ impl RustyLeetApp {
             }
         }
         if pct >= 95.0 && !self.lesson_completed_recorded {
-            self.lesson_completed_recorded = true;
             let now = unix_now();
-            if let Err(err) = self.storage.complete_chapter(slug.as_str(), now) {
-                self.errors
-                    .push(format!("failed to complete {}: {err:#}", slug.as_str()));
-            }
-            if let Err(err) = self.storage.record_activity(CivilDate::today_utc()) {
-                self.errors
-                    .push(format!("failed to record activity: {err:#}"));
+            match self.storage.complete_chapter(slug.as_str(), now) {
+                Ok(()) => match self.storage.record_activity(CivilDate::today_utc()) {
+                    Ok(_) => self.lesson_completed_recorded = true,
+                    Err(err) => self
+                        .errors
+                        .push(format!("failed to record activity: {err:#}")),
+                },
+                Err(err) => self
+                    .errors
+                    .push(format!("failed to complete {}: {err:#}", slug.as_str())),
             }
         }
         cx.notify();
@@ -1087,7 +1197,9 @@ impl RustyLeetApp {
                                 .px(px(6.))
                                 .py(px(2.))
                                 .rounded(px(4.))
-                                .bg(rgb(tokens.warn).opacity(0.16))
+                                .border_1()
+                                .border_color(rgb(tokens.warn))
+                                .bg(rgb(tokens.surface))
                                 .text_color(rgb(tokens.warn))
                                 .child(text_label("lesson-adv-badge", "ADV")),
                         )
@@ -1280,7 +1392,9 @@ impl RustyLeetApp {
                                     .px(px(6.))
                                     .py(px(2.))
                                     .rounded(px(4.))
-                                    .bg(rgb(tokens.warn).opacity(0.16))
+                                    .border_1()
+                                    .border_color(rgb(tokens.warn))
+                                    .bg(rgb(tokens.surface))
                                     .text_color(rgb(tokens.warn))
                                     .child(text_label(
                                         format!("lesson-section-adv-{}", section.id),
@@ -1693,15 +1807,17 @@ impl RustyLeetApp {
             .map(String::as_str)
             .unwrap_or("");
         let lines: Vec<&str> = source.lines().collect();
+        let code_width = code_pane_content_width(&lines);
         let active_line = meta
             .map(|meta| line_for_language(&meta.line_map, language))
             .filter(|line| *line >= 1 && *line <= lines.len());
-        let mut code_rows = div().flex().flex_col();
+        let mut code_rows = div().flex().flex_col().min_w(px(code_width));
         for (index, line) in lines.iter().enumerate() {
             let line_no = index + 1;
             let active = active_line == Some(line_no);
             let mut row = div()
                 .id(format!("lesson-code-line-{line_no}"))
+                .w_full()
                 .h_flex()
                 .items_start()
                 .gap(px(10.))
@@ -1711,7 +1827,7 @@ impl RustyLeetApp {
                 .text_size(px(12.));
             if active {
                 row = row
-                    .bg(rgb(tokens.accent).opacity(0.18))
+                    .bg(rgb(flatten_alpha(tokens.accent, tokens.surface_code, 0.18)))
                     .border_l_2()
                     .border_color(rgb(tokens.accent));
             }
@@ -1738,8 +1854,7 @@ impl RustyLeetApp {
                 )
                 .child(
                     div()
-                        .flex_1()
-                        .min_w(px(0.))
+                        .flex_shrink_0()
                         .whitespace_nowrap()
                         .text_color(rgb(tokens.ink))
                         .child(text_label(
@@ -1766,10 +1881,12 @@ impl RustyLeetApp {
             .flex_col()
             .flex_1()
             .min_h(px(0.))
+            .overflow_x_scroll()
             .overflow_y_scroll()
             .bg(rgb(tokens.surface_code))
             .border_t_1()
             .border_color(rgb(tokens.line))
+            .font_features(font_features())
             .child(code_rows);
 
         let control_bg = rgb(tokens.surface);
@@ -1997,6 +2114,11 @@ impl RustyLeetApp {
                 format!("Speed {}", format_speed(speed_value)),
             ));
 
+        let run_label = if matches!(session.run_state, RunState::Running) {
+            "Running..."
+        } else {
+            "Run locally"
+        };
         let run_button = div()
             .id("lesson-run")
             .role(Role::Button)
@@ -2019,7 +2141,7 @@ impl RustyLeetApp {
             .on_click(cx.listener(|this, _: &ClickEvent, _window, cx| {
                 this.run_lesson_locally(cx);
             }))
-            .child(text_label("lesson-run-label", "Run locally"));
+            .child(text_label("lesson-run-label", run_label));
 
         let transport = div()
             .flex()
@@ -2361,6 +2483,41 @@ mod tests {
             ]
         );
         assert!(build_markdown_blocks("   \n\n").is_empty());
+    }
+
+    #[test]
+    fn markdown_blocks_merge_wrapped_bullets_and_numbered_items() {
+        let input = "- First bullet wraps\n  onto a second line.\n- Second bullet\n\n1. First step\n   continues here\n2. Second step\n   also continues.\n\nPlain paragraph\nnot indented is separate.\n\n- Bullet flushed by\n## Heading\n\n```text\ncode\n```\n";
+        let blocks = build_markdown_blocks(input);
+        assert_eq!(
+            blocks,
+            vec![
+                ProseBlock::Bullet(vec![
+                    "First bullet wraps onto a second line.".to_string(),
+                    "Second bullet".to_string(),
+                ]),
+                ProseBlock::Ordered(vec![
+                    ("1.".to_string(), "First step continues here".to_string()),
+                    ("2.".to_string(), "Second step also continues.".to_string()),
+                ]),
+                ProseBlock::Paragraph("Plain paragraph not indented is separate.".to_string()),
+                ProseBlock::Bullet(vec!["Bullet flushed by".to_string()]),
+                ProseBlock::Heading {
+                    level: 2,
+                    text: "Heading".to_string(),
+                },
+                ProseBlock::Code("code".to_string()),
+            ]
+        );
+    }
+
+    #[test]
+    fn code_pane_width_tracks_longest_line() {
+        let short = code_pane_content_width(&["a", "abc"]);
+        let long = code_pane_content_width(&["a", "a".repeat(80).as_str()]);
+        assert!(long > short);
+        assert!(short > 76.0);
+        assert!(code_pane_content_width(&[]) > 0.0);
     }
 
     #[test]

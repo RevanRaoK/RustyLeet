@@ -28,7 +28,7 @@ use crate::state::{
     LessonSession, Route, SheetFilter, SplitRatio, apply_track_to_lesson_selection,
     resolve_visible_chapter,
 };
-use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens};
+use crate::theme::{FONT_DISPLAY, FONT_SANS, ThemeMode, ThemeTokens, font_features};
 use crate::views::hub::HeatmapFocus;
 use crate::views::lesson::resolve_toc_section;
 use crate::views::mistakes::MistakeForm;
@@ -201,7 +201,6 @@ pub struct BootData {
     pub prefs: RestoredPrefs,
 }
 
-#[allow(dead_code)]
 pub struct RustyLeetApp {
     pub(crate) paths: ContentPaths,
     pub(crate) curriculum: Curriculum,
@@ -238,14 +237,13 @@ pub struct RustyLeetApp {
     pub(crate) sheet_search: Option<Entity<InputState>>,
     pub(crate) topics_filter: TopicFilterState,
     pub(crate) topics_search: Option<Entity<InputState>>,
-    pub(crate) mistakes_query: String,
     pub(crate) mistake_form: MistakeForm,
     pub(crate) mistake_topic_input: Option<Entity<InputState>>,
     pub(crate) mistake_problem_input: Option<Entity<InputState>>,
     pub(crate) mistake_note_input: Option<Entity<TextareaState>>,
     pub(crate) mistake_tag_filter: Option<MistakeTag>,
     pub(crate) mistake_error: Option<String>,
-    pub(crate) toasts: Vec<String>,
+    pub(crate) mistake_delete_confirm: Option<i64>,
     pub(crate) errors: Vec<String>,
     pub(crate) expanded_volumes: HashSet<String>,
     pub(crate) window_width: f32,
@@ -354,14 +352,13 @@ impl RustyLeetApp {
             sheet_search: None,
             topics_filter: TopicFilterState::default(),
             topics_search: None,
-            mistakes_query: String::new(),
             mistake_form: MistakeForm::default(),
             mistake_topic_input: None,
             mistake_problem_input: None,
             mistake_note_input: None,
             mistake_tag_filter: None,
             mistake_error: None,
-            toasts: Vec::new(),
+            mistake_delete_confirm: None,
             errors: Vec::new(),
             expanded_volumes,
             window_width: 1280.0,
@@ -708,7 +705,7 @@ impl Render for RustyLeetApp {
                     .gap(px(12.))
                     .px(px(16.))
                     .py(px(8.))
-                    .bg(rgb(tokens.danger).opacity(0.12))
+                    .bg(rgb(tokens.surface))
                     .border_b_1()
                     .border_color(rgb(tokens.danger))
                     .text_size(px(12.))
@@ -773,6 +770,7 @@ impl Render for RustyLeetApp {
             .bg(rgb(tokens.bg))
             .text_color(rgb(tokens.ink))
             .font_family(FONT_SANS)
+            .font_features(font_features())
             .text_size(px(14.))
             .on_action(cx.listener(|this, _: &ToggleSidebar, _window, cx| this.toggle_sidebar(cx)))
             .on_action(

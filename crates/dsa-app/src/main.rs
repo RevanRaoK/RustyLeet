@@ -1,11 +1,8 @@
 mod keymap;
 mod shell;
-#[allow(dead_code)]
 mod state;
-#[allow(dead_code)]
 mod theme;
 mod views;
-#[allow(dead_code)]
 mod viz;
 
 use std::borrow::Cow;
