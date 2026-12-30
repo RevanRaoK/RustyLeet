@@ -2,7 +2,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
 
-use dsa_content::{ContentPaths, load_curriculum};
+use dsa_content::{ContentPaths, load_curriculum, load_sheet_validated};
 
 fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -169,4 +169,12 @@ fn curriculum_and_topics_metadata_are_complete() {
         })
         .count();
     assert_eq!(svg_count, 12);
+}
+
+#[test]
+fn repo_sheet_validates() {
+    let root = repo_root();
+    let paths = ContentPaths::new(root);
+    let problems = load_sheet_validated(&paths).expect("sheet should load and validate");
+    assert_eq!(problems.len(), 520);
 }
