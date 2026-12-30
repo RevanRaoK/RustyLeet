@@ -1,6 +1,8 @@
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <string>
+#include <utility>
 #include <vector>
 
 class MinHeap {

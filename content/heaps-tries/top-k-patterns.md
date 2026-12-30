@@ -29,12 +29,15 @@ it cannot belong to the top `k`, and we skip it in constant time. To keep the
 
 The trace processes the stream `7, 2, 9, 4, 1, 11, 5` with `k = 3`. The heap
 grows to three elements after `7, 2, 9`, with `2` at the root. When `4`
-arrives it beats the root `2`, replaces it, and sifts down to restore the
-min-heap. Value `1` is not larger than the root `4`, so the skip step leaves
-the heap untouched. Value `11` evicts the root and `5` does the same after it.
+arrives it beats the root `2`, replaces it, and checks its children `7` and
+`9`; since `4` is no larger than both, sift-down stops immediately and the
+heap is `[4, 7, 9]`. Value `1` is not larger than the root `4`, so the skip
+step leaves the heap untouched. Value `11` beats the root `4`, replaces it,
+and swaps down with the smaller child `7` to give `[7, 11, 9]`. Finally `5`
+is not larger than the root `7`, so it is discarded.
 
-The heap array at the end holds `{11, 9, 5}`. Sorting those three values in
-descending order gives the answer `11 9 5`. Notice that the heap itself does
+The heap array at the end holds `{7, 11, 9}`. Sorting those three values in
+descending order gives the answer `11 9 7`. Notice that the heap itself does
 not keep the survivors sorted; it only guarantees the smallest kept value is
 at the root, which is exactly the threshold needed for admission.
 
@@ -159,14 +162,14 @@ if (size < k) {
 2. `2`: append, parent `7 > 2`, swap; array `[2, 7]`.
 3. `9`: append, parent `2 <= 9`; array `[2, 7, 9]`.
 4. `4`: heap full and `4 > 2`, replace root -> `[4, 7, 9]`; children `7` and
-   `9`, smaller is `7`, swap -> `[7, 4, 9]`.
-5. `1`: `1 <= 7`, discard; array stays `[7, 4, 9]`.
-6. `11`: `11 > 7`, replace root -> `[11, 4, 9]`; smaller child is `4`, swap
-   -> `[4, 11, 9]`.
-7. `5`: `5 > 4`, replace root -> `[5, 11, 9]`; smaller child is `9`, swap
-   -> `[9, 11, 5]`.
-8. Sort survivors descending: `11 9 5`. The rejected values `1` and the
-   evicted `2, 4, 7` cannot be in the top three.
+   `9`, smaller is `7`, and `4 <= 7`, so no swap is needed; array stays
+   `[4, 7, 9]`.
+5. `1`: `1 <= 4`, discard; array stays `[4, 7, 9]`.
+6. `11`: `11 > 4`, replace root -> `[11, 7, 9]`; smaller child is `7`, swap
+   -> `[7, 11, 9]`; index `1` has no children, stop.
+7. `5`: `5 <= 7`, discard; array stays `[7, 11, 9]`.
+8. Sort survivors descending: `11 9 7`. The rejected values `1` and `5`, and
+   the evicted values `2` and `4`, cannot be in the top three.
 
 ## Proof: The Heap Holds a Top-K Multiset
 
@@ -185,22 +188,28 @@ value be `x`.
   appending `x` with sift-up keeps all of them while restoring the heap
   property. The heap now contains all `|P| + 1` values, which are the top
   values of the new prefix.
-- If the heap is full and `x <= heap[0]`, the root is the smallest of the `k`
-  largest values of `P`. Since `x` is no larger than that root, at least `k`
-  values of `P` are greater than or equal to `x`, so `x` cannot displace any
-  of them in a top-`k` multiset. Leaving the heap unchanged is correct.
-- If the heap is full and `x > heap[0]`, then `x` belongs in the top `k` and
-  the root is the unique element that drops out: every other held value is at
-  least the root, and by the ordering of `P`'s top `k`, the root was the
-  smallest candidate that could be beaten. Replacing the root with `x` and
-  sifting down restores the min-heap property on the same set of `k` elements.
+- If the heap is full and `x <= heap[0]`, the root is the smallest value in
+  the heap `H`, and `H` already contains `k` values from `P`, each at least
+  `x`. Any selection of `k` largest values from `P + x` can therefore keep
+  `H` (if `x` equals the root, replacing one root copy with `x` yields the
+  same multiset); leaving the heap unchanged preserves a valid top-`k`
+  multiset.
+- If the heap is full and `x > heap[0]`, choose one occurrence of the root
+  value as the element that drops out. Every other held value is at least the
+  root, and every value of `P` not in `H` is at most the root because `H`
+  contains the `k` largest values of `P`. Since `x` is strictly larger than
+  the root, replacing that one root occurrence with `x` yields `k` values
+  that are at least every excluded value, so it is a valid top-`k` multiset
+  of `P + x`. Replacing the root with `x` and sifting down restores the
+  min-heap property on that multiset.
 
 Each sift-down swap exchanges a parent with its smaller child, preserving the
 heap property on all untouched edges and moving any violation downward, so it
 terminates at a leaf or a valid position. After the entire stream, the heap
 holds the global top-k multiset; sorting it in descending order prints the
-answer in non-increasing order. Ties are preserved as a multiset because the
-strict comparison never removes an equal value without an equal replacement.
+answer in non-increasing order. Duplicates are counted with multiplicity:
+when `x` equals the root, keeping the existing copy or replacing it with an
+equal copy yields the same multiset of values.
 :::
 
 ## Edge Cases and Common Mistakes

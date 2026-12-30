@@ -6,9 +6,9 @@
       "compare": [],
       "highlighted": [],
       "line_map": {
-        "c": 50,
-        "cpp": 37,
-        "java": 40,
+        "c": 57,
+        "cpp": 40,
+        "java": 47,
         "py": 20
       },
       "narration": "Process a stream of values while keeping only the 3 largest in a min-heap.",
@@ -22,13 +22,11 @@
     },
     {
       "active": 0,
-      "compare": [
-        0
-      ],
+      "compare": [],
       "highlighted": [],
       "line_map": {
         "c": 63,
-        "cpp": 42,
+        "cpp": 45,
         "java": 58,
         "py": 28
       },
@@ -59,7 +57,7 @@
       "highlighted": [],
       "line_map": {
         "c": 63,
-        "cpp": 42,
+        "cpp": 45,
         "java": 58,
         "py": 28
       },
@@ -97,16 +95,16 @@
       "active": 0,
       "compare": [
         0,
-        0
+        1
       ],
       "highlighted": [],
       "line_map": {
         "c": 7,
-        "cpp": 6,
+        "cpp": 9,
         "java": 10,
         "py": 4
       },
-      "narration": "Sift-up swaps 2 and 2 to keep the root minimal.",
+      "narration": "Sift-up swaps 2 with parent 7 to keep the root minimal.",
       "nodes": [
         {
           "children": [
@@ -132,7 +130,10 @@
       "root": 0,
       "step_index": 3,
       "variables": {
-        "value": 2
+        "child": 1,
+        "parent": 0,
+        "swapped_child": 2,
+        "swapped_parent": 7
       }
     },
     {
@@ -144,7 +145,7 @@
       "highlighted": [],
       "line_map": {
         "c": 63,
-        "cpp": 42,
+        "cpp": 45,
         "java": 58,
         "py": 28
       },
@@ -198,7 +199,7 @@
       "highlighted": [],
       "line_map": {
         "c": 63,
-        "cpp": 42,
+        "cpp": 45,
         "java": 58,
         "py": 28
       },
@@ -249,10 +250,10 @@
       ],
       "highlighted": [],
       "line_map": {
-        "c": 72,
-        "cpp": 52,
-        "java": 68,
-        "py": 35
+        "c": 76,
+        "cpp": 56,
+        "java": 71,
+        "py": 37
       },
       "narration": "1 is not larger than the current threshold 4, so discard it.",
       "nodes": [
@@ -304,7 +305,7 @@
       "highlighted": [],
       "line_map": {
         "c": 63,
-        "cpp": 42,
+        "cpp": 45,
         "java": 58,
         "py": 28
       },
@@ -357,11 +358,11 @@
       "highlighted": [],
       "line_map": {
         "c": 7,
-        "cpp": 6,
+        "cpp": 9,
         "java": 10,
         "py": 4
       },
-      "narration": "Swap root value 11 with smaller child 7.",
+      "narration": "Swap 11 with smaller child 7.",
       "nodes": [
         {
           "children": [
@@ -408,10 +409,10 @@
       ],
       "highlighted": [],
       "line_map": {
-        "c": 72,
-        "cpp": 52,
-        "java": 68,
-        "py": 35
+        "c": 76,
+        "cpp": 56,
+        "java": 71,
+        "py": 37
       },
       "narration": "5 is not larger than the current threshold 7, so discard it.",
       "nodes": [
@@ -462,10 +463,10 @@
       ],
       "highlighted": [],
       "line_map": {
-        "c": 85,
-        "cpp": 60,
-        "java": 80,
-        "py": 42
+        "c": 82,
+        "cpp": 61,
+        "java": 77,
+        "py": 40
       },
       "narration": "Sort the three survivors in descending order to report the top k values.",
       "nodes": [

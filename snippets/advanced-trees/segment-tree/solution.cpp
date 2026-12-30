@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <string>
@@ -17,14 +18,23 @@ public:
     }
 
     void update(int index, std::int64_t value) {
+        if (n <= 0 || index < 0 || index >= n) {
+            return;
+        }
         update(1, 0, n - 1, index, value);
     }
 
     std::int64_t query_sum(int left, int right) const {
+        if (n <= 0) {
+            return 0;
+        }
         return query_sum(1, 0, n - 1, left, right);
     }
 
     std::int64_t query_min(int left, int right) const {
+        if (n <= 0) {
+            return LLONG_MAX;
+        }
         return query_min(1, 0, n - 1, left, right);
     }
 

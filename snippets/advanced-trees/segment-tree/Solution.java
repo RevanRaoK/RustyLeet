@@ -118,11 +118,17 @@ public class Solution {
             int a = Integer.parseInt(tokens.get(idx++));
             long b = Long.parseLong(tokens.get(idx++));
             if (op.equals("U")) {
-                tree.update(1, 0, tree.n - 1, a, b);
+                if (tree.n > 0 && a >= 0 && a < tree.n) {
+                    tree.update(1, 0, tree.n - 1, a, b);
+                }
             } else if (op.equals("S")) {
-                out.append(tree.querySum(1, 0, tree.n - 1, a, (int) b)).append('\n');
+                long result = tree.n > 0
+                        ? tree.querySum(1, 0, tree.n - 1, a, (int) b) : 0L;
+                out.append(result).append('\n');
             } else if (op.equals("M")) {
-                out.append(tree.queryMin(1, 0, tree.n - 1, a, (int) b)).append('\n');
+                long result = tree.n > 0
+                        ? tree.queryMin(1, 0, tree.n - 1, a, (int) b) : Long.MAX_VALUE;
+                out.append(result).append('\n');
             }
         }
         System.out.print(out);

@@ -9,12 +9,12 @@ from typing import Any
 VALUES = [5, 2, 8, 1, 9]
 
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 52, "c": 58, "py": 35, "java": 66},
-    "build": {"cpp": 8, "c": 13, "py": 5, "java": 12},
-    "add": {"cpp": 20, "c": 35, "py": 14, "java": 24},
-    "prefix": {"cpp": 26, "c": 41, "py": 20, "java": 30},
-    "range": {"cpp": 34, "c": 49, "py": 28, "java": 38},
-    "done": {"cpp": 71, "c": 105, "py": 53, "java": 83},
+    "start": {"cpp": 53, "c": 58, "py": 35, "java": 66},
+    "build": {"cpp": 9, "c": 13, "py": 5, "java": 12},
+    "add": {"cpp": 21, "c": 35, "py": 14, "java": 24},
+    "prefix": {"cpp": 27, "c": 41, "py": 20, "java": 30},
+    "range": {"cpp": 35, "c": 49, "py": 28, "java": 38},
+    "done": {"cpp": 72, "c": 105, "py": 53, "java": 83},
 }
 
 

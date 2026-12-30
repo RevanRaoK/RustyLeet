@@ -10,11 +10,11 @@ STREAM = [7, 2, 9, 4, 1, 11, 5]
 K = 3
 
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 37, "c": 50, "py": 20, "java": 40},
-    "push": {"cpp": 42, "c": 63, "py": 28, "java": 58},
-    "skip": {"cpp": 52, "c": 72, "py": 35, "java": 68},
-    "sift": {"cpp": 6, "c": 7, "py": 4, "java": 10},
-    "done": {"cpp": 60, "c": 85, "py": 42, "java": 80},
+    "start": {"cpp": 40, "c": 57, "py": 20, "java": 47},
+    "push": {"cpp": 45, "c": 63, "py": 28, "java": 58},
+    "skip": {"cpp": 56, "c": 76, "py": 37, "java": 71},
+    "sift": {"cpp": 9, "c": 7, "py": 4, "java": 10},
+    "done": {"cpp": 61, "c": 82, "py": 40, "java": 77},
 }
 
 
@@ -82,21 +82,29 @@ def emit_trace() -> dict[str, Any]:
                 "push",
                 f"Heap has room, so insert {value} and sift it up.",
                 active=pos,
-                compare=[(pos - 1) // 2, pos] if pos > 0 else [pos],
+                compare=[(pos - 1) // 2, pos] if pos > 0 else [],
                 variables={"value": value, "heap_size": len(heap)},
             )
             while pos > 0:
                 parent = (pos - 1) // 2
                 if heap[parent] <= heap[pos]:
                     break
-                swap(parent, pos)
+                child_index = pos
+                child_value = heap[child_index]
+                parent_value = heap[parent]
+                swap(parent, child_index)
                 pos = parent
                 add_step(
                     "sift",
-                    f"Sift-up swaps {heap[parent]} and {heap[pos]} to keep the root minimal.",
+                    f"Sift-up swaps {child_value} with parent {parent_value} to keep the root minimal.",
                     active=pos,
-                    compare=[parent, pos],
-                    variables={"value": heap[pos]},
+                    compare=[parent, child_index],
+                    variables={
+                        "parent": parent,
+                        "child": child_index,
+                        "swapped_child": child_value,
+                        "swapped_parent": parent_value,
+                    },
                 )
         elif value <= heap[0]:
             add_step(
@@ -129,7 +137,7 @@ def emit_trace() -> dict[str, Any]:
                     break
                 add_step(
                     "sift",
-                    f"Swap root value {heap[i]} with smaller child {heap[smallest]}.",
+                    f"Swap {heap[i]} with smaller child {heap[smallest]}.",
                     active=i,
                     compare=[i, smallest],
                     variables={"index": i, "child": smallest},

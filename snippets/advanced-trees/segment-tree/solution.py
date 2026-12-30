@@ -24,6 +24,8 @@ class SegmentTree:
         self.minimum[node] = min(self.minimum[node * 2], self.minimum[node * 2 + 1])
 
     def update(self, index: int, value: int) -> None:
+        if self.n <= 0 or index < 0 or index >= self.n:
+            return
         self._update(1, 0, self.n - 1, index, value)
 
     def _update(self, node: int, l: int, r: int, index: int, value: int) -> None:
@@ -39,6 +41,8 @@ class SegmentTree:
         self._pull(node)
 
     def query_sum(self, left: int, right: int) -> int:
+        if self.n <= 0:
+            return 0
         return self._query_sum(1, 0, self.n - 1, left, right)
 
     def _query_sum(self, node: int, l: int, r: int, ql: int, qr: int) -> int:
@@ -53,6 +57,8 @@ class SegmentTree:
         return result
 
     def query_min(self, left: int, right: int) -> int:
+        if self.n <= 0:
+            return (1 << 63) - 1
         return self._query_min(1, 0, self.n - 1, left, right)
 
     def _query_min(self, node: int, l: int, r: int, ql: int, qr: int) -> int:

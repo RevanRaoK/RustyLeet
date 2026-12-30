@@ -7,10 +7,10 @@ from pathlib import Path
 from typing import Any
 
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 80, "c": 110, "py": 45, "java": 90},
-    "push": {"cpp": 10, "c": 41, "py": 8, "java": 21},
-    "pop": {"cpp": 23, "c": 59, "py": 18, "java": 37},
-    "done": {"cpp": 80, "c": 120, "py": 48, "java": 95},
+    "start": {"cpp": 82, "c": 110, "py": 45, "java": 90},
+    "push": {"cpp": 12, "c": 41, "py": 8, "java": 21},
+    "pop": {"cpp": 25, "c": 59, "py": 18, "java": 37},
+    "done": {"cpp": 82, "c": 120, "py": 48, "java": 95},
 }
 
 

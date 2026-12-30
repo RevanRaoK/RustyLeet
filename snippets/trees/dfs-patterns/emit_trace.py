@@ -9,10 +9,10 @@ from typing import Any
 INPUT_TOKENS = ["7", "5", "3", "8", "1", "4", "null", "9"]
 
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 80, "c": 107, "py": 60, "java": 90},
-    "enter": {"cpp": 61, "c": 71, "py": 15, "java": 32},
-    "return": {"cpp": 70, "c": 84, "py": 26, "java": 44},
-    "done": {"cpp": 82, "c": 110, "py": 63, "java": 93},
+    "start": {"cpp": 81, "c": 107, "py": 60, "java": 90},
+    "enter": {"cpp": 62, "c": 71, "py": 15, "java": 32},
+    "return": {"cpp": 71, "c": 84, "py": 26, "java": 44},
+    "done": {"cpp": 83, "c": 110, "py": 63, "java": 93},
 }
 
 

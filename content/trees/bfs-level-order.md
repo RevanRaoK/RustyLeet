@@ -191,10 +191,10 @@ while (head < tail) {
 
 ## Dry Run: Complete Tree With One Extra Leaf
 
-Consider the input tokens `8` and `8 4 12 2 6 10 14 5`. Slot 7 is `5`, the
-right child of slot 5's? Check the parent rule: slot 7 has parent `(7 - 1) / 2
-= 3`, and slot 3 holds `2`. Since 7 is odd, `5` becomes the left child of `2`,
-not a child of `6`. The parsed tree is therefore:
+Consider the input tokens `8` and `8 4 12 2 6 10 14 5`. Slot 7 is `5`. Using
+the parent rule, slot 7 has parent `(7 - 1) / 2 = 3`, and slot 3 holds `2`.
+Since 7 is odd, `5` becomes the left child of `2`, not a child of `6`. The
+parsed tree is therefore:
 
 - Level 0: `8`
 - Level 1: `4 12`

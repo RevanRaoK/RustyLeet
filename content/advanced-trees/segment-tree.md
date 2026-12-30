@@ -254,8 +254,11 @@ min) never pollute the result when the query is nonempty.
   power of two.
 - **Point update at a leaf.** Update must both write the leaf and recompute all
   ancestors; forgetting `pull` leaves stale internal aggregates.
-- **Empty input array.** Guard `n == 0` so build is not called with `0, -1`;
-  the four snippets allocate safely and handle an empty array in queries.
+- **Empty input array.** For `n == 0`, all four snippets ignore updates,
+  return `0` for a range sum, and return the signed 64-bit maximum
+  (`INT64_MAX`/`LLONG_MAX`/`Long.MAX_VALUE`/`2**63 - 1` in Python) as the
+  no-minimum sentinel for a range minimum. Guard build so it is not called
+  with `0, -1`.
 :::
 
 :::advanced
@@ -305,5 +308,5 @@ nodes a query covers.
   and array size with the recursive version.
 - Solve the problem of counting elements in a range that are greater than a
   threshold using a merge-sort tree variant.
-- Verify all seven cases in `tests.json`, including single-element arrays,
+- Verify all eight cases in `tests.json`, including empty and single-element arrays,
   negative values, duplicate values, and sums exceeding 32-bit range.

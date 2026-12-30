@@ -6,10 +6,10 @@
       "compare": [],
       "highlighted": [],
       "line_map": {
-        "c": 90,
-        "cpp": 111,
-        "java": 95,
-        "py": 70
+        "c": 104,
+        "cpp": 124,
+        "java": 109,
+        "py": 84
       },
       "narration": "Build a segment tree where every node stores the sum and minimum of its interval.",
       "nodes": [],
@@ -30,7 +30,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -87,7 +87,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -154,7 +154,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -225,7 +225,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -306,7 +306,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -391,7 +391,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -500,7 +500,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -619,7 +619,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -742,7 +742,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -875,7 +875,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -1014,7 +1014,7 @@
       ],
       "line_map": {
         "c": 14,
-        "cpp": 36,
+        "cpp": 46,
         "java": 22,
         "py": 12
       },
@@ -1157,9 +1157,9 @@
       ],
       "line_map": {
         "c": 47,
-        "cpp": 72,
+        "cpp": 82,
         "java": 54,
-        "py": 44
+        "py": 48
       },
       "narration": "Interval [1,1] is fully inside [1,4]; use its stored sum 2.",
       "nodes": [
@@ -1301,9 +1301,9 @@
       ],
       "line_map": {
         "c": 47,
-        "cpp": 72,
+        "cpp": 82,
         "java": 54,
-        "py": 44
+        "py": 48
       },
       "narration": "Interval [2,2] is fully inside [1,4]; use its stored sum 8.",
       "nodes": [
@@ -1446,9 +1446,9 @@
       ],
       "line_map": {
         "c": 47,
-        "cpp": 72,
+        "cpp": 82,
         "java": 54,
-        "py": 44
+        "py": 48
       },
       "narration": "Interval [3,4] is fully inside [1,4]; use its stored sum 10.",
       "nodes": [
@@ -1589,9 +1589,9 @@
       ],
       "line_map": {
         "c": 62,
-        "cpp": 87,
+        "cpp": 97,
         "java": 69,
-        "py": 58
+        "py": 64
       },
       "narration": "Interval [0,2] is fully inside [0,3]; use its stored min 2.",
       "nodes": [
@@ -1733,9 +1733,9 @@
       ],
       "line_map": {
         "c": 62,
-        "cpp": 87,
+        "cpp": 97,
         "java": 69,
-        "py": 58
+        "py": 64
       },
       "narration": "Interval [3,3] is fully inside [0,3]; use its stored min 1.",
       "nodes": [
@@ -1876,9 +1876,9 @@
       ],
       "line_map": {
         "c": 29,
-        "cpp": 57,
+        "cpp": 67,
         "java": 39,
-        "py": 32
+        "py": 31
       },
       "narration": "Set leaf [2,2] to 0.",
       "nodes": [
@@ -2020,9 +2020,9 @@
       ],
       "line_map": {
         "c": 29,
-        "cpp": 57,
+        "cpp": 67,
         "java": 39,
-        "py": 32
+        "py": 31
       },
       "narration": "Recompute [0,2] after the leaf change: sum=7, min=0.",
       "nodes": [
@@ -2165,9 +2165,9 @@
       ],
       "line_map": {
         "c": 29,
-        "cpp": 57,
+        "cpp": 67,
         "java": 39,
-        "py": 32
+        "py": 31
       },
       "narration": "Recompute [0,5] after the leaf change: sum=20, min=0.",
       "nodes": [
@@ -2308,9 +2308,9 @@
       ],
       "line_map": {
         "c": 62,
-        "cpp": 87,
+        "cpp": 97,
         "java": 69,
-        "py": 58
+        "py": 64
       },
       "narration": "Range sum [1,4]=20, range min [0,3]=1, and the update at index 2 has been propagated to the root.",
       "nodes": [

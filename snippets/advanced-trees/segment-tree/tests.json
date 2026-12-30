@@ -34,6 +34,11 @@
       "name": "partial_overlap",
       "stdin": "7\n7 1 5 3 9 2 8\n8\nS 0 3\nS 2 5\nM 1 4\nM 0 6\nU 4 -4\nS 3 6\nM 2 6\nS 4 4\n",
       "expected_stdout": "16\n19\n1\n1\n9\n-4\n-4\n"
+    },
+    {
+      "name": "empty_array",
+      "stdin": "0\n\n3\nU 0 5\nS 0 0\nM 0 0\n",
+      "expected_stdout": "0\n9223372036854775807\n"
     }
   ]
 }

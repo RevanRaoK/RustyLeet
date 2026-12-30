@@ -1,6 +1,9 @@
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <iostream>
+#include <utility>
 #include <vector>
 
 static void sift_down(std::vector<std::int64_t>& heap, std::size_t i) {

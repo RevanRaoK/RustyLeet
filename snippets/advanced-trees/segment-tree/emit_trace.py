@@ -9,12 +9,12 @@ from typing import Any
 VALUES = [5, 2, 8, 1, 9, 3]
 
 OP_LINES: dict[str, dict[str, int]] = {
-    "start": {"cpp": 111, "c": 90, "py": 70, "java": 95},
-    "build": {"cpp": 36, "c": 14, "py": 12, "java": 22},
-    "update": {"cpp": 57, "c": 29, "py": 32, "java": 39},
-    "query_sum": {"cpp": 72, "c": 47, "py": 44, "java": 54},
-    "query_min": {"cpp": 87, "c": 62, "py": 58, "java": 69},
-    "done": {"cpp": 87, "c": 62, "py": 58, "java": 69},
+    "start": {"cpp": 124, "c": 104, "py": 84, "java": 109},
+    "build": {"cpp": 46, "c": 14, "py": 12, "java": 22},
+    "update": {"cpp": 67, "c": 29, "py": 31, "java": 39},
+    "query_sum": {"cpp": 82, "c": 47, "py": 48, "java": 54},
+    "query_min": {"cpp": 97, "c": 62, "py": 64, "java": 69},
+    "done": {"cpp": 97, "c": 62, "py": 64, "java": 69},
 }
 
 
