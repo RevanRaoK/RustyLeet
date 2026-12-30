@@ -2,4 +2,5 @@
 
 pub mod hub;
 pub mod lesson;
+pub mod sheet;
 pub mod topics;

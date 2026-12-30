@@ -196,6 +196,7 @@ pub struct RustyLeetApp {
     pub(crate) split_drag_width: f32,
     pub(crate) scrub_bounds: Rc<Cell<Option<Bounds<gpui_kit::Pixels>>>>,
     pub(crate) sheet_filter: SheetFilter,
+    pub(crate) sheet_search: Option<Entity<InputState>>,
     pub(crate) topics_filter: TopicFilterState,
     pub(crate) topics_search: Option<Entity<InputState>>,
     pub(crate) mistakes_query: String,
@@ -299,6 +300,7 @@ impl RustyLeetApp {
             split_drag_width: 1.0,
             scrub_bounds: Rc::new(Cell::new(None)),
             sheet_filter: SheetFilter::default(),
+            sheet_search: None,
             topics_filter: TopicFilterState::default(),
             topics_search: None,
             mistakes_query: String::new(),
@@ -320,6 +322,7 @@ impl RustyLeetApp {
         });
         self._subscriptions.push(subscription);
         self.ensure_topics_input(window, cx);
+        let _ = self.ensure_sheet_input(window, cx);
     }
 
     pub(crate) fn persist_pref(&mut self, key: &str, value: &str) {
@@ -444,11 +447,7 @@ impl RustyLeetApp {
         match self.route {
             Route::Hub => self.render_hub(tokens, cx),
             Route::Topics => self.render_topics(tokens, window, cx),
-            Route::Sheet => placeholder_view(
-                tokens,
-                "DSA Sheet",
-                "The 520-problem sheet with filters and progress tracking will appear here.",
-            ),
+            Route::Sheet => self.render_sheet(tokens, window, cx),
             Route::Mistakes => placeholder_view(
                 tokens,
                 "Mistake Log",

@@ -417,11 +417,14 @@ fn render_topic_card(
         .text_color(rgb(tokens.ink_secondary))
         .cursor_pointer()
         .hover(move |style| style.bg(sheet_hover_bg).border_color(sheet_hover_border))
-        .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
+        .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
             this.sheet_filter = SheetFilter {
                 volume: Some(volume_slug.clone()),
                 ..Default::default()
             };
+            if let Some(input) = this.sheet_search.clone() {
+                input.update(cx, |state, cx| state.set_value("", window, cx));
+            }
             this.navigate(Route::Sheet, cx);
         }))
         .child(text_label(
