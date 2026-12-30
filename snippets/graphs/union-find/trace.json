@@ -1,0 +1,2014 @@
+{
+  "kind": "graph",
+  "steps": [
+    {
+      "active_edge": null,
+      "active_node": null,
+      "distances": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 37,
+        "cpp": 56,
+        "java": 52,
+        "py": 36
+      },
+      "narration": "Initialize 6 singleton sets: parent[i] = i, size[i] = 1, 6 components.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 0,
+      "variables": {
+        "components": 6,
+        "m": 5,
+        "n": 6
+      },
+      "visited": []
+    },
+    {
+      "active_edge": 0,
+      "active_node": 0,
+      "distances": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 8,
+        "cpp": 17,
+        "java": 12,
+        "py": 11
+      },
+      "narration": "Edge 0-1: find(0) returns root 0 and find(1) returns root 1.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 1,
+      "variables": {
+        "edge": 0,
+        "root_u": 0,
+        "root_v": 1,
+        "u": 0,
+        "v": 1
+      },
+      "visited": []
+    },
+    {
+      "active_edge": 0,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 37,
+        "java": 35,
+        "py": 25
+      },
+      "narration": "Attach root 1 under root 0 by size; the merged set has size 2 and 5 component(s) remain.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 2,
+      "variables": {
+        "action": "attach",
+        "attached": 1,
+        "components": 5,
+        "edge": 0,
+        "new_size": 2,
+        "parent_root": 0
+      },
+      "visited": [
+        1
+      ]
+    },
+    {
+      "active_edge": 1,
+      "active_node": 2,
+      "distances": [
+        0,
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 8,
+        "cpp": 17,
+        "java": 12,
+        "py": 11
+      },
+      "narration": "Edge 2-3: find(2) returns root 2 and find(3) returns root 3.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 3,
+      "variables": {
+        "edge": 1,
+        "root_u": 2,
+        "root_v": 3,
+        "u": 2,
+        "v": 3
+      },
+      "visited": [
+        1
+      ]
+    },
+    {
+      "active_edge": 1,
+      "active_node": 2,
+      "distances": [
+        0,
+        0,
+        2,
+        2,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 37,
+        "java": 35,
+        "py": 25
+      },
+      "narration": "Attach root 3 under root 2 by size; the merged set has size 2 and 4 component(s) remain.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 4,
+      "variables": {
+        "action": "attach",
+        "attached": 3,
+        "components": 4,
+        "edge": 1,
+        "new_size": 2,
+        "parent_root": 2
+      },
+      "visited": [
+        1,
+        3
+      ]
+    },
+    {
+      "active_edge": 2,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        2,
+        2,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 8,
+        "cpp": 17,
+        "java": 12,
+        "py": 11
+      },
+      "narration": "Edge 1-3: find(1) returns root 0 and find(3) returns root 2.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 5,
+      "variables": {
+        "edge": 2,
+        "root_u": 0,
+        "root_v": 2,
+        "u": 1,
+        "v": 3
+      },
+      "visited": [
+        1,
+        3
+      ]
+    },
+    {
+      "active_edge": 2,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        0,
+        2,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 37,
+        "java": 35,
+        "py": 25
+      },
+      "narration": "Attach root 2 under root 0 by size; the merged set has size 4 and 3 component(s) remain.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 6,
+      "variables": {
+        "action": "attach",
+        "attached": 2,
+        "components": 3,
+        "edge": 2,
+        "new_size": 4,
+        "parent_root": 0
+      },
+      "visited": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": 3,
+      "active_node": 4,
+      "distances": [
+        0,
+        0,
+        0,
+        2,
+        4,
+        5
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 8,
+        "cpp": 17,
+        "java": 12,
+        "py": 11
+      },
+      "narration": "Edge 4-5: find(4) returns root 4 and find(5) returns root 5.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 7,
+      "variables": {
+        "edge": 3,
+        "root_u": 4,
+        "root_v": 5,
+        "u": 4,
+        "v": 5
+      },
+      "visited": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": 3,
+      "active_node": 4,
+      "distances": [
+        0,
+        0,
+        0,
+        2,
+        4,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        4
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 37,
+        "java": 35,
+        "py": 25
+      },
+      "narration": "Attach root 5 under root 4 by size; the merged set has size 2 and 2 component(s) remain.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 8,
+      "variables": {
+        "action": "attach",
+        "attached": 5,
+        "components": 2,
+        "edge": 3,
+        "new_size": 2,
+        "parent_root": 4
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "active_edge": 4,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0,
+        4
+      ],
+      "line_map": {
+        "c": 8,
+        "cpp": 17,
+        "java": 12,
+        "py": 11
+      },
+      "narration": "Edge 3-4: find(3) returns root 0 and find(4) returns root 4.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 9,
+      "variables": {
+        "edge": 4,
+        "root_u": 0,
+        "root_v": 4,
+        "u": 3,
+        "v": 4
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "active_edge": 4,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 31,
+        "cpp": 37,
+        "java": 35,
+        "py": 25
+      },
+      "narration": "Attach root 4 under root 0 by size; the merged set has size 6 and 1 component(s) remain.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 10,
+      "variables": {
+        "action": "attach",
+        "attached": 4,
+        "components": 1,
+        "edge": 4,
+        "new_size": 6,
+        "parent_root": 0
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 0,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(0) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 11,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 0
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 1,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(1) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 12,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 1
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 2,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(2) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 13,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 2
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 3,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(3) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 14,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 3
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 4,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(4) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 15,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 4
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 5,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 72,
+        "cpp": 70,
+        "java": 72,
+        "py": 45
+      },
+      "narration": "find(5) returns root 0; every vertex on its path points directly to 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 16,
+      "variables": {
+        "parent_of_vertex": 0,
+        "root": 0,
+        "vertex": 5
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": null,
+      "distances": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 4,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 69,
+        "cpp": 67,
+        "java": 69,
+        "py": 46
+      },
+      "narration": "All edges processed: 1 component remains and every vertex points directly at its root 0.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 17,
+      "variables": {
+        "components": 1,
+        "roots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "visited": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

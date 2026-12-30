@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "singleton_graph",
+      "stdin": "1 0\n",
+      "expected_stdout": "components: 1\nroots: 0\n"
+    },
+    {
+      "name": "isolated_vertices",
+      "stdin": "3 0\n",
+      "expected_stdout": "components: 3\nroots: 0 1 2\n"
+    },
+    {
+      "name": "chain_merge",
+      "stdin": "4 3\n0 1\n1 2\n2 3\n",
+      "expected_stdout": "components: 1\nroots: 0 0 0 0\n"
+    },
+    {
+      "name": "cycle_with_redundant_edges",
+      "stdin": "4 5\n0 1\n1 2\n2 0\n2 3\n0 3\n",
+      "expected_stdout": "components: 1\nroots: 0 0 0 0\n"
+    },
+    {
+      "name": "disconnected_pairs",
+      "stdin": "6 3\n0 1\n2 3\n4 5\n",
+      "expected_stdout": "components: 3\nroots: 0 0 2 2 4 4\n"
+    },
+    {
+      "name": "size_tie_break",
+      "stdin": "6 4\n1 2\n0 3\n1 0\n4 5\n",
+      "expected_stdout": "components: 2\nroots: 0 0 0 0 4 4\n"
+    },
+    {
+      "name": "self_loop_and_parallel",
+      "stdin": "3 4\n0 0\n0 1\n0 1\n1 2\n",
+      "expected_stdout": "components: 1\nroots: 0 0 0\n"
+    },
+    {
+      "name": "visualizer_graph",
+      "stdin": "6 5\n0 1\n2 3\n1 3\n4 5\n3 4\n",
+      "expected_stdout": "components: 1\nroots: 0 0 0 0 0 0\n"
+    }
+  ]
+}

@@ -1,0 +1,1051 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 31,
+        "cpp": 10,
+        "java": 20,
+        "py": 8
+      },
+      "markers": {},
+      "narration": "Read the six job durations; none are scheduled yet.",
+      "step_index": 0,
+      "variables": {
+        "n": 6
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        0,
+        1
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 1,
+        "sorted": 0
+      },
+      "narration": "Compare duration 7 at index 0 with 2 at index 1; so index 1 becomes the new minimum candidate.",
+      "step_index": 1,
+      "variables": {
+        "best": 1,
+        "i": 0,
+        "j": 1,
+        "left": 7,
+        "right": 2
+      }
+    },
+    {
+      "active": [
+        1,
+        2
+      ],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        2
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 2,
+        "sorted": 0
+      },
+      "narration": "Compare duration 2 at index 1 with 5 at index 2; so index 1 stays the minimum candidate.",
+      "step_index": 2,
+      "variables": {
+        "best": 1,
+        "i": 0,
+        "j": 2,
+        "left": 2,
+        "right": 5
+      }
+    },
+    {
+      "active": [
+        1,
+        3
+      ],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 3,
+        "i": 0,
+        "j": 3,
+        "sorted": 0
+      },
+      "narration": "Compare duration 2 at index 1 with 1 at index 3; so index 3 becomes the new minimum candidate.",
+      "step_index": 3,
+      "variables": {
+        "best": 3,
+        "i": 0,
+        "j": 3,
+        "left": 2,
+        "right": 1
+      }
+    },
+    {
+      "active": [
+        3,
+        4
+      ],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 3,
+        "i": 0,
+        "j": 4,
+        "sorted": 0
+      },
+      "narration": "Compare duration 1 at index 3 with 4 at index 4; so index 3 stays the minimum candidate.",
+      "step_index": 4,
+      "variables": {
+        "best": 3,
+        "i": 0,
+        "j": 4,
+        "left": 1,
+        "right": 4
+      }
+    },
+    {
+      "active": [
+        3,
+        5
+      ],
+      "array": [
+        7,
+        2,
+        5,
+        1,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        5
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 3,
+        "i": 0,
+        "j": 5,
+        "sorted": 0
+      },
+      "narration": "Compare duration 1 at index 3 with 3 at index 5; so index 3 stays the minimum candidate.",
+      "step_index": 5,
+      "variables": {
+        "best": 3,
+        "i": 0,
+        "j": 5,
+        "left": 1,
+        "right": 3
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 48,
+        "cpp": 22,
+        "java": 29,
+        "py": 10
+      },
+      "markers": {
+        "i": 0,
+        "sorted": 1
+      },
+      "narration": "Smallest remaining duration 1 now sits at index 0; the sorted prefix has length 1.",
+      "step_index": 6,
+      "variables": {
+        "i": 0,
+        "sorted_prefix": 1,
+        "value": 1
+      }
+    },
+    {
+      "active": [
+        1,
+        2
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        2
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 1,
+        "j": 2,
+        "sorted": 1
+      },
+      "narration": "Compare duration 2 at index 1 with 5 at index 2; so index 1 stays the minimum candidate.",
+      "step_index": 7,
+      "variables": {
+        "best": 1,
+        "i": 1,
+        "j": 2,
+        "left": 2,
+        "right": 5
+      }
+    },
+    {
+      "active": [
+        1,
+        3
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 1,
+        "j": 3,
+        "sorted": 1
+      },
+      "narration": "Compare duration 2 at index 1 with 7 at index 3; so index 1 stays the minimum candidate.",
+      "step_index": 8,
+      "variables": {
+        "best": 1,
+        "i": 1,
+        "j": 3,
+        "left": 2,
+        "right": 7
+      }
+    },
+    {
+      "active": [
+        1,
+        4
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        4
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 1,
+        "j": 4,
+        "sorted": 1
+      },
+      "narration": "Compare duration 2 at index 1 with 4 at index 4; so index 1 stays the minimum candidate.",
+      "step_index": 9,
+      "variables": {
+        "best": 1,
+        "i": 1,
+        "j": 4,
+        "left": 2,
+        "right": 4
+      }
+    },
+    {
+      "active": [
+        1,
+        5
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        5
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 1,
+        "i": 1,
+        "j": 5,
+        "sorted": 1
+      },
+      "narration": "Compare duration 2 at index 1 with 3 at index 5; so index 1 stays the minimum candidate.",
+      "step_index": 10,
+      "variables": {
+        "best": 1,
+        "i": 1,
+        "j": 5,
+        "left": 2,
+        "right": 3
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 48,
+        "cpp": 22,
+        "java": 29,
+        "py": 10
+      },
+      "markers": {
+        "i": 1,
+        "sorted": 2
+      },
+      "narration": "Smallest remaining duration 2 now sits at index 1; the sorted prefix has length 2.",
+      "step_index": 11,
+      "variables": {
+        "i": 1,
+        "sorted_prefix": 2,
+        "value": 2
+      }
+    },
+    {
+      "active": [
+        2,
+        3
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        3
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 2,
+        "i": 2,
+        "j": 3,
+        "sorted": 2
+      },
+      "narration": "Compare duration 5 at index 2 with 7 at index 3; so index 2 stays the minimum candidate.",
+      "step_index": 12,
+      "variables": {
+        "best": 2,
+        "i": 2,
+        "j": 3,
+        "left": 5,
+        "right": 7
+      }
+    },
+    {
+      "active": [
+        2,
+        4
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        2,
+        4
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 4,
+        "i": 2,
+        "j": 4,
+        "sorted": 2
+      },
+      "narration": "Compare duration 5 at index 2 with 4 at index 4; so index 4 becomes the new minimum candidate.",
+      "step_index": 13,
+      "variables": {
+        "best": 4,
+        "i": 2,
+        "j": 4,
+        "left": 5,
+        "right": 4
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        1,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 5,
+        "i": 2,
+        "j": 5,
+        "sorted": 2
+      },
+      "narration": "Compare duration 4 at index 4 with 3 at index 5; so index 5 becomes the new minimum candidate.",
+      "step_index": 14,
+      "variables": {
+        "best": 5,
+        "i": 2,
+        "j": 5,
+        "left": 4,
+        "right": 3
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 48,
+        "cpp": 22,
+        "java": 29,
+        "py": 10
+      },
+      "markers": {
+        "i": 2,
+        "sorted": 3
+      },
+      "narration": "Smallest remaining duration 3 now sits at index 2; the sorted prefix has length 3.",
+      "step_index": 15,
+      "variables": {
+        "i": 2,
+        "sorted_prefix": 3,
+        "value": 3
+      }
+    },
+    {
+      "active": [
+        3,
+        4
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        5
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 4,
+        "i": 3,
+        "j": 4,
+        "sorted": 3
+      },
+      "narration": "Compare duration 7 at index 3 with 4 at index 4; so index 4 becomes the new minimum candidate.",
+      "step_index": 16,
+      "variables": {
+        "best": 4,
+        "i": 3,
+        "j": 4,
+        "left": 7,
+        "right": 4
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        7,
+        4,
+        5
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 4,
+        "i": 3,
+        "j": 5,
+        "sorted": 3
+      },
+      "narration": "Compare duration 4 at index 4 with 5 at index 5; so index 4 stays the minimum candidate.",
+      "step_index": 17,
+      "variables": {
+        "best": 4,
+        "i": 3,
+        "j": 5,
+        "left": 4,
+        "right": 5
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        5
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 48,
+        "cpp": 22,
+        "java": 29,
+        "py": 10
+      },
+      "markers": {
+        "i": 3,
+        "sorted": 4
+      },
+      "narration": "Smallest remaining duration 4 now sits at index 3; the sorted prefix has length 4.",
+      "step_index": 18,
+      "variables": {
+        "i": 3,
+        "sorted_prefix": 4,
+        "value": 4
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        5
+      ],
+      "aux": null,
+      "compare": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 15,
+        "cpp": 24,
+        "java": 30,
+        "py": 10
+      },
+      "markers": {
+        "best": 5,
+        "i": 4,
+        "j": 5,
+        "sorted": 4
+      },
+      "narration": "Compare duration 7 at index 4 with 5 at index 5; so index 5 becomes the new minimum candidate.",
+      "step_index": 19,
+      "variables": {
+        "best": 5,
+        "i": 4,
+        "j": 5,
+        "left": 7,
+        "right": 5
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 48,
+        "cpp": 22,
+        "java": 29,
+        "py": 10
+      },
+      "markers": {
+        "i": 4,
+        "sorted": 5
+      },
+      "narration": "Smallest remaining duration 5 now sits at index 4; the sorted prefix has length 5.",
+      "step_index": 20,
+      "variables": {
+        "i": 4,
+        "sorted_prefix": 5,
+        "value": 5
+      }
+    },
+    {
+      "active": [
+        0
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 0,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 1 at position 0; completion time 1, running sum 1.",
+      "step_index": 21,
+      "variables": {
+        "completion": 1,
+        "duration": 1,
+        "scan": 0,
+        "total": 1
+      }
+    },
+    {
+      "active": [
+        1
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 1,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 2 at position 1; completion time 3, running sum 4.",
+      "step_index": 22,
+      "variables": {
+        "completion": 3,
+        "duration": 2,
+        "scan": 1,
+        "total": 4
+      }
+    },
+    {
+      "active": [
+        2
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3,
+        6
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 2,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 3 at position 2; completion time 6, running sum 10.",
+      "step_index": 23,
+      "variables": {
+        "completion": 6,
+        "duration": 3,
+        "scan": 2,
+        "total": 10
+      }
+    },
+    {
+      "active": [
+        3
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3,
+        6,
+        10
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 3,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 4 at position 3; completion time 10, running sum 20.",
+      "step_index": 24,
+      "variables": {
+        "completion": 10,
+        "duration": 4,
+        "scan": 3,
+        "total": 20
+      }
+    },
+    {
+      "active": [
+        4
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3,
+        6,
+        10,
+        15
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 4,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 5 at position 4; completion time 15, running sum 35.",
+      "step_index": 25,
+      "variables": {
+        "completion": 15,
+        "duration": 5,
+        "scan": 4,
+        "total": 35
+      }
+    },
+    {
+      "active": [
+        5
+      ],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3,
+        6,
+        10,
+        15,
+        22
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 53,
+        "cpp": 31,
+        "java": 36,
+        "py": 14
+      },
+      "markers": {
+        "scan": 5,
+        "sorted": 6
+      },
+      "narration": "Schedule duration 7 at position 5; completion time 22, running sum 57.",
+      "step_index": 26,
+      "variables": {
+        "completion": 22,
+        "duration": 7,
+        "scan": 5,
+        "total": 57
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "aux": [
+        1,
+        3,
+        6,
+        10,
+        15,
+        22
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 56,
+        "cpp": 34,
+        "java": 40,
+        "py": 16
+      },
+      "markers": {
+        "sorted": 6
+      },
+      "narration": "All jobs are scheduled in shortest-duration-first order; total completion time is 57.",
+      "step_index": 27,
+      "variables": {
+        "comparisons": 15,
+        "n": 6,
+        "total": 57
+      }
+    }
+  ]
+}

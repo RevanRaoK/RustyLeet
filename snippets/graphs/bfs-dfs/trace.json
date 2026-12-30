@@ -1,0 +1,2742 @@
+{
+  "kind": "graph",
+  "steps": [
+    {
+      "active_edge": null,
+      "active_node": 0,
+      "distances": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        0
+      ],
+      "line_map": {
+        "c": 23,
+        "cpp": 13,
+        "java": 20,
+        "py": 8
+      },
+      "narration": "Start BFS from source 0: mark it visited with distance 0 and enqueue it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 0,
+      "variables": {
+        "m": 7,
+        "n": 6,
+        "source": 0
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 0,
+      "distances": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 0 at distance 0 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 1,
+      "variables": {
+        "distance": 0,
+        "node": 0,
+        "queue_len": 0
+      },
+      "visited": [
+        0
+      ]
+    },
+    {
+      "active_edge": 0,
+      "active_node": 0,
+      "distances": [
+        0,
+        1,
+        null,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        1
+      ],
+      "line_map": {
+        "c": 134,
+        "cpp": 42,
+        "java": 69,
+        "py": 35
+      },
+      "narration": "Discover 1 from 0: mark visited, set distance 1, and append it to the queue.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 2,
+      "variables": {
+        "action": "discover",
+        "distance": 1,
+        "from": 0,
+        "to": 1
+      },
+      "visited": [
+        0,
+        1
+      ]
+    },
+    {
+      "active_edge": 1,
+      "active_node": 0,
+      "distances": [
+        0,
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        1,
+        2
+      ],
+      "line_map": {
+        "c": 134,
+        "cpp": 42,
+        "java": 69,
+        "py": 35
+      },
+      "narration": "Discover 2 from 0: mark visited, set distance 1, and append it to the queue.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 3,
+      "variables": {
+        "action": "discover",
+        "distance": 1,
+        "from": 0,
+        "to": 2
+      },
+      "visited": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 1,
+      "distances": [
+        0,
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        2
+      ],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 1 at distance 1 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 4,
+      "variables": {
+        "distance": 1,
+        "node": 1,
+        "queue_len": 1
+      },
+      "visited": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "active_edge": 0,
+      "active_node": 1,
+      "distances": [
+        0,
+        1,
+        1,
+        null,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        2
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 0 of 1 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 5,
+      "variables": {
+        "action": "skip",
+        "distance": 0,
+        "from": 1,
+        "to": 0
+      },
+      "visited": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "active_edge": 2,
+      "active_node": 1,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        2,
+        3
+      ],
+      "line_map": {
+        "c": 134,
+        "cpp": 42,
+        "java": 69,
+        "py": 35
+      },
+      "narration": "Discover 3 from 1: mark visited, set distance 2, and append it to the queue.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 6,
+      "variables": {
+        "action": "discover",
+        "distance": 2,
+        "from": 1,
+        "to": 3
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 2,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        3
+      ],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 2 at distance 1 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 7,
+      "variables": {
+        "distance": 1,
+        "node": 2,
+        "queue_len": 1
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": 1,
+      "active_node": 2,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        3
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 0 of 2 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 8,
+      "variables": {
+        "action": "skip",
+        "distance": 0,
+        "from": 2,
+        "to": 0
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": 3,
+      "active_node": 2,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        null,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        3
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 3 of 2 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 9,
+      "variables": {
+        "action": "skip",
+        "distance": 2,
+        "from": 2,
+        "to": 3
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active_edge": 4,
+      "active_node": 2,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        3,
+        4
+      ],
+      "line_map": {
+        "c": 134,
+        "cpp": 42,
+        "java": 69,
+        "py": 35
+      },
+      "narration": "Discover 4 from 2: mark visited, set distance 2, and append it to the queue.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 10,
+      "variables": {
+        "action": "discover",
+        "distance": 2,
+        "from": 2,
+        "to": 4
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 3,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        4
+      ],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 3 at distance 2 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 11,
+      "variables": {
+        "distance": 2,
+        "node": 3,
+        "queue_len": 1
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active_edge": 2,
+      "active_node": 3,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        4
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 1 of 3 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 12,
+      "variables": {
+        "action": "skip",
+        "distance": 1,
+        "from": 3,
+        "to": 1
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active_edge": 3,
+      "active_node": 3,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        null
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        4
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 2 of 3 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 13,
+      "variables": {
+        "action": "skip",
+        "distance": 1,
+        "from": 3,
+        "to": 2
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active_edge": 5,
+      "active_node": 3,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        4,
+        5
+      ],
+      "line_map": {
+        "c": 134,
+        "cpp": 42,
+        "java": 69,
+        "py": 35
+      },
+      "narration": "Discover 5 from 3: mark visited, set distance 3, and append it to the queue.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 14,
+      "variables": {
+        "action": "discover",
+        "distance": 3,
+        "from": 3,
+        "to": 5
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 4,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        5
+      ],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 4 at distance 2 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 15,
+      "variables": {
+        "distance": 2,
+        "node": 4,
+        "queue_len": 1
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": 4,
+      "active_node": 4,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        5
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 2 of 4 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 16,
+      "variables": {
+        "action": "skip",
+        "distance": 1,
+        "from": 4,
+        "to": 2
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": 6,
+      "active_node": 4,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [
+        5
+      ],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 5 of 4 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 17,
+      "variables": {
+        "action": "skip",
+        "distance": 3,
+        "from": 4,
+        "to": 5
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": 5,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [],
+      "line_map": {
+        "c": 128,
+        "cpp": 37,
+        "java": 64,
+        "py": 29
+      },
+      "narration": "Dequeue vertex 5 at distance 3 and scan its neighbors ascending.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 18,
+      "variables": {
+        "distance": 3,
+        "node": 5,
+        "queue_len": 0
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": 5,
+      "active_node": 5,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 3 of 5 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 19,
+      "variables": {
+        "action": "skip",
+        "distance": 2,
+        "from": 5,
+        "to": 3
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": 6,
+      "active_node": 5,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [],
+      "line_map": {
+        "c": 132,
+        "cpp": 40,
+        "java": 67,
+        "py": 33
+      },
+      "narration": "Neighbor 4 of 5 is already visited; skip it.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 20,
+      "variables": {
+        "action": "skip",
+        "distance": 2,
+        "from": 5,
+        "to": 4
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "active_edge": null,
+      "active_node": null,
+      "distances": [
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "edges": [
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 1,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 0,
+          "label": null,
+          "to": 2,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 1,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 3,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 2,
+          "label": null,
+          "to": 4,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 3,
+          "label": null,
+          "to": 5,
+          "weight": null
+        },
+        {
+          "directed": false,
+          "from": 4,
+          "label": null,
+          "to": 5,
+          "weight": null
+        }
+      ],
+      "frontier": [],
+      "line_map": {
+        "c": 160,
+        "cpp": 71,
+        "java": 98,
+        "py": 58
+      },
+      "narration": "BFS is complete: visited order 0 1 2 3 4 5 with distances 0 1 1 2 2 3.",
+      "nodes": [
+        {
+          "id": "v0",
+          "label": "0",
+          "x": 150.0,
+          "y": 60.0
+        },
+        {
+          "id": "v1",
+          "label": "1",
+          "x": 227.94,
+          "y": 105.0
+        },
+        {
+          "id": "v2",
+          "label": "2",
+          "x": 227.94,
+          "y": 195.0
+        },
+        {
+          "id": "v3",
+          "label": "3",
+          "x": 150.0,
+          "y": 240.0
+        },
+        {
+          "id": "v4",
+          "label": "4",
+          "x": 72.06,
+          "y": 195.0
+        },
+        {
+          "id": "v5",
+          "label": "5",
+          "x": 72.06,
+          "y": 105.0
+        }
+      ],
+      "step_index": 21,
+      "variables": {
+        "bfs_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "distances": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "visited_count": 6
+      },
+      "visited": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

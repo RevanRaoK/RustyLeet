@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "stdin": "0\n",
+      "expected_stdout": "0\n\n"
+    },
+    {
+      "name": "single",
+      "stdin": "1\n9\n",
+      "expected_stdout": "9\n1\n"
+    },
+    {
+      "name": "already_sorted",
+      "stdin": "4\n1 2 3 4\n",
+      "expected_stdout": "20\n1 2 3 4\n"
+    },
+    {
+      "name": "reverse_sorted",
+      "stdin": "4\n4 3 2 1\n",
+      "expected_stdout": "20\n4 3 2 1\n"
+    },
+    {
+      "name": "ties",
+      "stdin": "5\n3 1 2 1 3\n",
+      "expected_stdout": "24\n2 4 3 1 5\n"
+    },
+    {
+      "name": "mixed_trace_case",
+      "stdin": "6\n7 2 5 1 4 3\n",
+      "expected_stdout": "57\n4 2 6 5 3 1\n"
+    },
+    {
+      "name": "five_equal",
+      "stdin": "5\n2 2 2 2 2\n",
+      "expected_stdout": "30\n1 2 3 4 5\n"
+    }
+  ]
+}

@@ -1,0 +1,1310 @@
+{
+  "kind": "array_1d",
+  "steps": [
+    {
+      "active": [],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 30,
+        "cpp": 16,
+        "java": 20,
+        "py": 8
+      },
+      "markers": {},
+      "narration": "Read six half-open intervals; each occupies two adjacent array cells.",
+      "step_index": 0,
+      "variables": {
+        "n": 6
+      }
+    },
+    {
+      "active": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        1,
+        3
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 1,
+        "sorted": 0
+      },
+      "narration": "Compare interval [5, 7) at pair 0 with [1, 4) at pair 1; index 1 becomes the new earliest-finish candidate.",
+      "step_index": 1,
+      "variables": {
+        "best": 1,
+        "candidate_end": 7,
+        "i": 0,
+        "j": 1,
+        "other_end": 4
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        5
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 2,
+        "sorted": 0
+      },
+      "narration": "Compare interval [1, 4) at pair 1 with [8, 9) at pair 2; index 1 stays the earliest-finish candidate.",
+      "step_index": 2,
+      "variables": {
+        "best": 1,
+        "candidate_end": 4,
+        "i": 0,
+        "j": 2,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        7
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 3,
+        "sorted": 0
+      },
+      "narration": "Compare interval [1, 4) at pair 1 with [3, 5) at pair 3; index 1 stays the earliest-finish candidate.",
+      "step_index": 3,
+      "variables": {
+        "best": 1,
+        "candidate_end": 4,
+        "i": 0,
+        "j": 3,
+        "other_end": 5
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        9
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 4,
+        "sorted": 0
+      },
+      "narration": "Compare interval [1, 4) at pair 1 with [0, 6) at pair 4; index 1 stays the earliest-finish candidate.",
+      "step_index": 4,
+      "variables": {
+        "best": 1,
+        "candidate_end": 4,
+        "i": 0,
+        "j": 4,
+        "other_end": 6
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        10,
+        11
+      ],
+      "array": [
+        5,
+        7,
+        1,
+        4,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        11
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 0,
+        "j": 5,
+        "sorted": 0
+      },
+      "narration": "Compare interval [1, 4) at pair 1 with [5, 9) at pair 5; index 1 stays the earliest-finish candidate.",
+      "step_index": 5,
+      "variables": {
+        "best": 1,
+        "candidate_end": 4,
+        "i": 0,
+        "j": 5,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 0,
+        "sorted": 2
+      },
+      "narration": "Interval [1, 4) will swap into sorted pair 0; sorted prefix is now 1 interval(s).",
+      "step_index": 6,
+      "variables": {
+        "i": 0,
+        "interval_end": 4,
+        "interval_start": 1
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "array": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        5
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 1,
+        "i": 1,
+        "j": 2,
+        "sorted": 2
+      },
+      "narration": "Compare interval [5, 7) at pair 1 with [8, 9) at pair 2; index 1 stays the earliest-finish candidate.",
+      "step_index": 7,
+      "variables": {
+        "best": 1,
+        "candidate_end": 7,
+        "i": 1,
+        "j": 2,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "array": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        3,
+        7
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 1,
+        "j": 3,
+        "sorted": 2
+      },
+      "narration": "Compare interval [5, 7) at pair 1 with [3, 5) at pair 3; index 3 becomes the new earliest-finish candidate.",
+      "step_index": 8,
+      "variables": {
+        "best": 3,
+        "candidate_end": 7,
+        "i": 1,
+        "j": 3,
+        "other_end": 5
+      }
+    },
+    {
+      "active": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "array": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        9
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 1,
+        "j": 4,
+        "sorted": 2
+      },
+      "narration": "Compare interval [3, 5) at pair 3 with [0, 6) at pair 4; index 3 stays the earliest-finish candidate.",
+      "step_index": 9,
+      "variables": {
+        "best": 3,
+        "candidate_end": 5,
+        "i": 1,
+        "j": 4,
+        "other_end": 6
+      }
+    },
+    {
+      "active": [
+        6,
+        7,
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        3,
+        5,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        11
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 1,
+        "j": 5,
+        "sorted": 2
+      },
+      "narration": "Compare interval [3, 5) at pair 3 with [5, 9) at pair 5; index 3 stays the earliest-finish candidate.",
+      "step_index": 10,
+      "variables": {
+        "best": 3,
+        "candidate_end": 5,
+        "i": 1,
+        "j": 5,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        2,
+        3
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        8,
+        9,
+        5,
+        7,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 1,
+        "sorted": 4
+      },
+      "narration": "Interval [3, 5) will swap into sorted pair 1; sorted prefix is now 2 interval(s).",
+      "step_index": 11,
+      "variables": {
+        "i": 1,
+        "interval_end": 5,
+        "interval_start": 3
+      }
+    },
+    {
+      "active": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        8,
+        9,
+        5,
+        7,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        5,
+        7
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 2,
+        "j": 3,
+        "sorted": 4
+      },
+      "narration": "Compare interval [8, 9) at pair 2 with [5, 7) at pair 3; index 3 becomes the new earliest-finish candidate.",
+      "step_index": 12,
+      "variables": {
+        "best": 3,
+        "candidate_end": 9,
+        "i": 2,
+        "j": 3,
+        "other_end": 7
+      }
+    },
+    {
+      "active": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        8,
+        9,
+        5,
+        7,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        9
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 4,
+        "i": 2,
+        "j": 4,
+        "sorted": 4
+      },
+      "narration": "Compare interval [5, 7) at pair 3 with [0, 6) at pair 4; index 4 becomes the new earliest-finish candidate.",
+      "step_index": 13,
+      "variables": {
+        "best": 4,
+        "candidate_end": 7,
+        "i": 2,
+        "j": 4,
+        "other_end": 6
+      }
+    },
+    {
+      "active": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        8,
+        9,
+        5,
+        7,
+        0,
+        6,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        9,
+        11
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 4,
+        "i": 2,
+        "j": 5,
+        "sorted": 4
+      },
+      "narration": "Compare interval [0, 6) at pair 4 with [5, 9) at pair 5; index 4 stays the earliest-finish candidate.",
+      "step_index": 14,
+      "variables": {
+        "best": 4,
+        "candidate_end": 6,
+        "i": 2,
+        "j": 5,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        8,
+        9,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 2,
+        "sorted": 6
+      },
+      "narration": "Interval [0, 6) will swap into sorted pair 2; sorted prefix is now 3 interval(s).",
+      "step_index": 15,
+      "variables": {
+        "i": 2,
+        "interval_end": 6,
+        "interval_start": 0
+      }
+    },
+    {
+      "active": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        8,
+        9,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        9
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 3,
+        "j": 4,
+        "sorted": 6
+      },
+      "narration": "Compare interval [5, 7) at pair 3 with [8, 9) at pair 4; index 3 stays the earliest-finish candidate.",
+      "step_index": 16,
+      "variables": {
+        "best": 3,
+        "candidate_end": 7,
+        "i": 3,
+        "j": 4,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        6,
+        7,
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        8,
+        9,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        7,
+        11
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 3,
+        "i": 3,
+        "j": 5,
+        "sorted": 6
+      },
+      "narration": "Compare interval [5, 7) at pair 3 with [5, 9) at pair 5; index 3 stays the earliest-finish candidate.",
+      "step_index": 17,
+      "variables": {
+        "best": 3,
+        "candidate_end": 7,
+        "i": 3,
+        "j": 5,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        6,
+        7
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        8,
+        9,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 3,
+        "sorted": 8
+      },
+      "narration": "Interval [5, 7) will stay at sorted pair 3; sorted prefix is now 4 interval(s).",
+      "step_index": 18,
+      "variables": {
+        "i": 3,
+        "interval_end": 7,
+        "interval_start": 5
+      }
+    },
+    {
+      "active": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        8,
+        9,
+        5,
+        9
+      ],
+      "aux": null,
+      "compare": [
+        9,
+        11
+      ],
+      "line_map": {
+        "c": 18,
+        "cpp": 27,
+        "java": 32,
+        "py": 16
+      },
+      "markers": {
+        "best": 5,
+        "i": 4,
+        "j": 5,
+        "sorted": 8
+      },
+      "narration": "Compare interval [8, 9) at pair 4 with [5, 9) at pair 5 (end tie broken by smaller start); index 5 becomes the new earliest-finish candidate.",
+      "step_index": 19,
+      "variables": {
+        "best": 5,
+        "candidate_end": 9,
+        "i": 4,
+        "j": 5,
+        "other_end": 9
+      }
+    },
+    {
+      "active": [
+        8,
+        9
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 4,
+        "sorted": 10
+      },
+      "narration": "Interval [5, 9) will swap into sorted pair 4; sorted prefix is now 5 interval(s).",
+      "step_index": 20,
+      "variables": {
+        "i": 4,
+        "interval_end": 9,
+        "interval_start": 5
+      }
+    },
+    {
+      "active": [
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": null,
+      "compare": null,
+      "line_map": {
+        "c": 52,
+        "cpp": 25,
+        "java": 31,
+        "py": 16
+      },
+      "markers": {
+        "i": 5,
+        "sorted": 12
+      },
+      "narration": "Interval [8, 9) will stay at sorted pair 5; sorted prefix is now 6 interval(s).",
+      "step_index": 21,
+      "variables": {
+        "i": 5,
+        "interval_end": 9,
+        "interval_start": 8
+      }
+    },
+    {
+      "active": [
+        0,
+        1
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 0,
+        "sorted": 12
+      },
+      "narration": "First interval [1, 4) is always selected; the finish boundary becomes 4.",
+      "step_index": 22,
+      "variables": {
+        "count": 1,
+        "end": 4,
+        "picked": true,
+        "previous_end": null,
+        "scan": 0,
+        "start": 1
+      }
+    },
+    {
+      "active": [
+        2,
+        3
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 1,
+        "sorted": 12
+      },
+      "narration": "Start 3 is before the finish boundary 4, so skip [3, 5).",
+      "step_index": 23,
+      "variables": {
+        "count": 1,
+        "end": 5,
+        "picked": false,
+        "previous_end": 4,
+        "scan": 1,
+        "start": 3
+      }
+    },
+    {
+      "active": [
+        4,
+        5
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 2,
+        "sorted": 12
+      },
+      "narration": "Start 0 is before the finish boundary 4, so skip [0, 6).",
+      "step_index": 24,
+      "variables": {
+        "count": 1,
+        "end": 6,
+        "picked": false,
+        "previous_end": 4,
+        "scan": 2,
+        "start": 0
+      }
+    },
+    {
+      "active": [
+        6,
+        7
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 3,
+        "sorted": 12
+      },
+      "narration": "Start 5 is at or after the finish boundary 4, so select [5, 7) and move the boundary to 7.",
+      "step_index": 25,
+      "variables": {
+        "count": 2,
+        "end": 7,
+        "picked": true,
+        "previous_end": 4,
+        "scan": 3,
+        "start": 5
+      }
+    },
+    {
+      "active": [
+        8,
+        9
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 4,
+        "sorted": 12
+      },
+      "narration": "Start 5 is before the finish boundary 7, so skip [5, 9).",
+      "step_index": 26,
+      "variables": {
+        "count": 2,
+        "end": 9,
+        "picked": false,
+        "previous_end": 7,
+        "scan": 4,
+        "start": 5
+      }
+    },
+    {
+      "active": [
+        10,
+        11
+      ],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 58,
+        "cpp": 38,
+        "java": 45,
+        "py": 21
+      },
+      "markers": {
+        "scan": 5,
+        "sorted": 12
+      },
+      "narration": "Start 8 is at or after the finish boundary 7, so select [8, 9) and move the boundary to 9.",
+      "step_index": 27,
+      "variables": {
+        "count": 3,
+        "end": 9,
+        "picked": true,
+        "previous_end": 7,
+        "scan": 5,
+        "start": 8
+      }
+    },
+    {
+      "active": [],
+      "array": [
+        1,
+        4,
+        3,
+        5,
+        0,
+        6,
+        5,
+        7,
+        5,
+        9,
+        8,
+        9
+      ],
+      "aux": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "compare": null,
+      "line_map": {
+        "c": 64,
+        "cpp": 44,
+        "java": 52,
+        "py": 25
+      },
+      "markers": {
+        "sorted": 12
+      },
+      "narration": "Earliest-finish sweep is complete: 3 non-overlapping interval(s) selected after 15 sort comparisons.",
+      "step_index": 28,
+      "variables": {
+        "comparisons": 15,
+        "count": 3,
+        "n": 6
+      }
+    }
+  ]
+}
