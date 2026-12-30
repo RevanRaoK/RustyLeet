@@ -1,0 +1,300 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    name: Ubuntu (lint, tests, chapters, sheet, smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Install system dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ gcc clang python3 default-jdk \
+            mesa-vulkan-drivers xvfb xauth \
+            libxkbcommon-x11-dev libxkbcommon-dev libxcb1-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev \
+            libxcb-randr0-dev libxcb-xkb-dev libfontconfig1-dev \
+            libwayland-dev libvulkan1 libvulkan-dev libx11-xcb-dev pkg-config
+          clang_major="$(clang --version | sed -n 's/.*clang version \([0-9][0-9]*\).*/\1/p' | head -n1)"
+          if [ -z "$clang_major" ]; then
+            echo "::error::could not determine clang major version"
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends "libclang-rt-${clang_major}-dev"
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Verify all chapters
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/chapters.txt"
+          import json
+
+          with open("content/curriculum.json", encoding="utf-8") as handle:
+              data = json.load(handle)
+          for volume in data["volumes"]:
+              for chapter in volume["chapters"]:
+                  print(chapter["slug"])
+          PY
+          count=0
+          while IFS= read -r slug; do
+            [ -n "$slug" ] || continue
+            count=$((count + 1))
+            echo "::group::verify_chapter ${slug}"
+            scripts/verify_chapter.sh "$slug"
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/chapters.txt"
+          if [ "$count" -eq 0 ]; then
+            echo "::error::no chapters found in content/curriculum.json"
+            exit 1
+          fi
+          echo "Verified ${count} chapters"
+
+      - name: Verify DSA sheet
+        run: python3 scripts/verify_sheet.py
+
+      - name: Build app
+        run: cargo build -p dsa-app
+
+      - name: Headless smoke test (Xvfb + lavapipe)
+        run: |
+          set -euo pipefail
+          ICD="$(ls /usr/share/vulkan/icd.d/*lvp*.json 2>/dev/null | head -n 1 || true)"
+          if [ -z "$ICD" ]; then
+            echo "::error::Mesa lavapipe Vulkan ICD not found under /usr/share/vulkan/icd.d"
+            exit 1
+          fi
+          export VK_ICD_FILENAMES="$ICD"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export DSA_CONTENT_DIR="$GITHUB_WORKSPACE"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg-runtime"
+          mkdir -p "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          set +e
+          xvfb-run -a -s "-screen 0 1280x800x24" timeout 30s target/debug/dsa-app --smoke > smoke.log 2>&1
+          status=$?
+          set -e
+          cat smoke.log
+          if [ "$status" -ne 0 ]; then
+            echo "::error::dsa-app --smoke exited with status $status"
+            exit "$status"
+          fi
+          grep -q "smoke ok" smoke.log
+
+  macos:
+    name: macOS (${{ matrix.target }})
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - aarch64-apple-darwin
+          - x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+          targets: ${{ matrix.target }}
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-${{ matrix.target }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Build release app
+        run: cargo build --release -p dsa-app --target ${{ matrix.target }}
+
+      - name: Package app bundle and DMG
+        run: scripts/package_macos.sh "${{ matrix.target }}"
+
+      - name: Verify DMG contents
+        run: |
+          set -euo pipefail
+          MP="$(mktemp -d "$RUNNER_TEMP/rustyleet-mnt-XXXXXX")"
+          cleanup() {
+            hdiutil detach "$MP" -quiet || true
+            rm -rf "$MP"
+          }
+          trap cleanup EXIT
+          hdiutil attach dist/RustyLeet.dmg -nobrowse -readonly -mountpoint "$MP"
+          APP="$MP/RustyLeet.app"
+          test -x "$APP/Contents/MacOS/RustyLeet"
+          test -f "$APP/Contents/Resources/content/curriculum.json"
+          test -d "$APP/Contents/Resources/snippets"
+          test -f "$APP/Contents/Resources/sheet/problems.json"
+          test -d "$APP/Contents/Resources/assets"
+          test -d "$APP/Contents/Resources/icons/svg"
+          test -n "$(find "$APP/Contents/Resources/snippets" -name tests.json -print -quit)"
+          echo "DMG verified with bundled resources"
+
+  windows:
+    name: Windows (lint, tests, MSI)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.101.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+          components: rustfmt, clippy
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Cache cargo-wix
+        id: cache-cargo-wix
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-wix.exe
+          key: ${{ runner.os }}-cargo-wix-0.3.9
+
+      - name: Install cargo-wix
+        if: steps.cache-cargo-wix.outputs.cache-hit != 'true'
+        run: cargo install cargo-wix --locked --version 0.3.9
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test workspace
+        run: cargo test --workspace
+
+      - name: Verify DSA sheet schema
+        run: python scripts/verify_sheet.py --offline
+
+      - name: Ensure WiX Toolset
+        run: |
+          if (Get-Command candle.exe -ErrorAction SilentlyContinue) {
+            Write-Host "WiX Toolset is on PATH"
+            exit 0
+          }
+          if ($env:WIX -and (Test-Path (Join-Path $env:WIX 'bin\candle.exe'))) {
+            Write-Host "WiX Toolset found via WIX environment variable"
+            exit 0
+          }
+          choco install wixtoolset -y --no-progress
+          $wixBin = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset*" -Directory -ErrorAction SilentlyContinue |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1 |
+            ForEach-Object { Join-Path $_.FullName 'bin' }
+          if (-not $wixBin -or -not (Test-Path (Join-Path $wixBin 'candle.exe'))) {
+            throw "WiX Toolset candle.exe not found after installation"
+          }
+          $wixBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $env:Path = "$wixBin;$env:Path"
+
+      - name: Build release app
+        run: cargo build --release -p dsa-app
+
+      - name: Build Windows MSI
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Test-Path 'target\release\dsa-app.exe')) {
+            throw 'missing target\release\dsa-app.exe'
+          }
+
+          $payload = Join-Path (Get-Location) 'target\wix-payload'
+          if (Test-Path $payload) {
+            Remove-Item -Recurse -Force $payload
+          }
+          New-Item -ItemType Directory -Path $payload | Out-Null
+          foreach ($dir in @('content', 'snippets', 'sheet', 'assets', 'icons')) {
+            if (-not (Test-Path $dir)) {
+              throw "missing data directory: $dir"
+            }
+            Copy-Item -Recurse -Path $dir -Destination $payload
+          }
+
+          $harvestDir = Join-Path (Get-Location) 'target\wix-harvest'
+          New-Item -ItemType Directory -Path $harvestDir -Force | Out-Null
+          $harvestWxs = Join-Path $harvestDir 'payload.wxs'
+          $heat = (Get-Command heat.exe).Source
+          & $heat dir $payload -cg AppFiles -dr APPLICATIONFOLDER -gg -srd -sreg -scom -sfrag -var var.SourceRoot -out $harvestWxs
+          if ($LASTEXITCODE -ne 0) {
+            throw "heat.exe failed with exit code $LASTEXITCODE"
+          }
+
+          cargo wix --nocapture --package dsa-app `
+            --include wix/main.wxs `
+            --include target/wix-harvest/payload.wxs `
+            -C "-dSourceRoot=$payload"
+          if ($LASTEXITCODE -ne 0) {
+            throw "cargo wix failed with exit code $LASTEXITCODE"
+          }
+
+          $msi = Get-ChildItem 'target\wix' -Filter '*.msi' -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+          if (-not $msi) {
+            throw 'no .msi installer was produced under target\wix'
+          }
+          Write-Host "Built MSI: $($msi.FullName)"
+
+      - name: Upload MSI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustyleet-windows-msi
+          path: target/wix/*.msi

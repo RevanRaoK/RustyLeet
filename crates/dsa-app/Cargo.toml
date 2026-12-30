@@ -23,3 +23,6 @@ anyhow.workspace = true
 open.workspace = true
 tracing.workspace = true
 dirs.workspace = true
+
+[package.metadata.wix]
+name = "RustyLeet"
