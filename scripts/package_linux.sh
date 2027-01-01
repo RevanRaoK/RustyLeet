@@ -233,6 +233,10 @@ mkdir -p "$TGZ_ROOT"
 cp -a "$RPM_STAGE/." "$TGZ_ROOT/"
 tar -C "$WORK/rpm-tgz" -czf "$RPM_TOP/SOURCES/rustyleet-$VERSION.tar.gz" "rustyleet-$VERSION"
 cat > "$RPM_TOP/SPECS/rustyleet.spec" <<SPEC
+%global debug_package %{nil}
+%global _enable_debug_packages 0
+%global __debug_install_post %{nil}
+
 Name: rustyleet
 Version: $VERSION
 Release: 1

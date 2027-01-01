@@ -11,6 +11,24 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT"
 
+VERSION="${VERSION:-$(sed -n 's/^version = "\(.*\)"/\1/p' crates/dsa-app/Cargo.toml | head -n1)}"
+if [ -z "$VERSION" ]; then
+  echo "package_macos: could not determine version; set VERSION=<semver>" >&2
+  exit 1
+fi
+
+case "$TARGET" in
+  aarch64-apple-darwin)
+    ARCH="aarch64"
+    ;;
+  x86_64-apple-darwin)
+    ARCH="x86_64"
+    ;;
+  *)
+    ARCH="${TARGET%%-*}"
+    ;;
+esac
+
 BIN="target/$TARGET/release/dsa-app"
 if [ ! -f "$BIN" ]; then
   echo "package_macos: missing binary $BIN; build with cargo build --release -p dsa-app --target $TARGET first" >&2
@@ -21,7 +39,7 @@ APP="dist/RustyLeet.app"
 CONTENTS="$APP/Contents"
 MACOS_DIR="$CONTENTS/MacOS"
 RESOURCES="$CONTENTS/Resources"
-DMG="dist/RustyLeet.dmg"
+DMG="dist/RustyLeet-$VERSION-$ARCH.dmg"
 
 rm -rf "$APP"
 mkdir -p "$MACOS_DIR" "$RESOURCES"
@@ -102,9 +120,9 @@ cat > "$CONTENTS/Info.plist" <<PLIST
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleVersion</key>
-  <string>0.1.0</string>
+  <string>${VERSION}</string>
   <key>CFBundleShortVersionString</key>
-  <string>0.1.0</string>
+  <string>${VERSION}</string>
   <key>LSMinimumSystemVersion</key>
   <string>10.15</string>
 ${ICON_PLIST}

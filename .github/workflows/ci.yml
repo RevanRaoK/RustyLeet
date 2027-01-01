@@ -194,13 +194,18 @@ jobs:
       - name: Verify DMG contents
         run: |
           set -euo pipefail
+          dmg="$(ls dist/RustyLeet-*.dmg | head -n1)"
+          if [ -z "$dmg" ]; then
+            echo "::error::no DMG found under dist/"
+            exit 1
+          fi
           MP="$(mktemp -d "$RUNNER_TEMP/rustyleet-mnt-XXXXXX")"
           cleanup() {
             hdiutil detach "$MP" -quiet || true
             rm -rf "$MP"
           }
           trap cleanup EXIT
-          hdiutil attach dist/RustyLeet.dmg -nobrowse -readonly -mountpoint "$MP"
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$MP"
           APP="$MP/RustyLeet.app"
           test -x "$APP/Contents/MacOS/RustyLeet"
           test -f "$APP/Contents/Resources/content/curriculum.json"
@@ -209,7 +214,14 @@ jobs:
           test -d "$APP/Contents/Resources/assets"
           test -d "$APP/Contents/Resources/icons/svg"
           test -n "$(find "$APP/Contents/Resources/snippets" -name tests.json -print -quit)"
-          echo "DMG verified with bundled resources"
+          echo "DMG verified with bundled resources: $dmg"
+
+      - name: Upload macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustyleet-macos-${{ matrix.target }}
+          path: dist/RustyLeet-*.dmg
+          if-no-files-found: error
 
   windows:
     name: Windows (lint, tests, MSI)
@@ -351,10 +363,95 @@ jobs:
           if (-not $msi) {
             throw 'no .msi installer was produced under target\wix'
           }
-          Write-Host "Built MSI: $($msi.FullName)"
+          $versionLine = Select-String -Path 'crates\dsa-app\Cargo.toml' -Pattern '^version = "([^"]+)"' | Select-Object -First 1
+          if (-not $versionLine) {
+            throw 'could not determine version from crates\dsa-app\Cargo.toml'
+          }
+          $version = $versionLine.Matches[0].Groups[1].Value
+          $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'aarch64' } else { 'x86_64' }
+          New-Item -ItemType Directory -Path 'dist' -Force | Out-Null
+          $outMsi = Join-Path 'dist' "RustyLeet-$version-$arch.msi"
+          Copy-Item -Path $msi.FullName -Destination $outMsi -Force
+          Write-Host "Built MSI: $($msi.FullName) -> $outMsi"
 
       - name: Upload MSI artifact
         uses: actions/upload-artifact@v4
         with:
           name: rustyleet-windows-msi
-          path: target/wix/*.msi
+          path: dist/RustyLeet-*.msi
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs:
+      - ubuntu
+      - macos
+      - windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify tag, artifacts, and checksums
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' crates/dsa-app/Cargo.toml | head -n1)"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::tag $TAG does not match crates/dsa-app/Cargo.toml version $VERSION"
+            exit 1
+          fi
+          ls -lh release-assets
+          for file in \
+            "RustyLeet-${VERSION}-x86_64.AppImage" \
+            "RustyLeet-${VERSION}-x86_64.deb" \
+            "RustyLeet-${VERSION}-x86_64.rpm" \
+            "RustyLeet-${VERSION}-aarch64.dmg" \
+            "RustyLeet-${VERSION}-x86_64.dmg" \
+            "RustyLeet-${VERSION}-x86_64.msi"; do
+            if [ ! -s "release-assets/$file" ]; then
+              echo "::error::missing expected release asset: $file"
+              exit 1
+            fi
+          done
+          (cd release-assets && sha256sum RustyLeet-* > SHA256SUMS.txt)
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Extract release notes and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          if [ -f CHANGELOG.md ]; then
+            awk -v ver="$VERSION" '
+              $0 ~ "^## \\[" ver "\\]" { found=1; next }
+              found && /^## \[/ { exit }
+              found { print }
+            ' CHANGELOG.md > "$NOTES"
+          fi
+          if [ -s "$NOTES" ]; then
+            gh release create "$TAG" \
+              --verify-tag \
+              --title "RustyLeet $TAG" \
+              --notes-file "$NOTES" \
+              --latest \
+              release-assets/*
+          else
+            gh release create "$TAG" \
+              --verify-tag \
+              --title "RustyLeet $TAG" \
+              --generate-notes \
+              --latest \
+              release-assets/*
+          fi

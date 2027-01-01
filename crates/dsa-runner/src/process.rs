@@ -90,8 +90,13 @@ async fn write_stdin(
     let Some(mut stdin) = stdin else {
         return Ok(());
     };
-    let result = stdin.write_all(&data).await;
-    drop(stdin);
+    let result = match stdin.write_all(&data).await {
+        Ok(()) => stdin.close().await,
+        Err(err) => {
+            let _ = stdin.close().await;
+            Err(err)
+        }
+    };
     match result {
         Ok(()) => Ok(()),
         Err(err)
