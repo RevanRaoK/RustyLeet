@@ -182,7 +182,10 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
     }
 
     fn ordered_item(line: &str) -> Option<(String, String)> {
-        let trimmed = line.trim_start();
+        if line.starts_with([' ', '\t']) {
+            return None;
+        }
+        let trimmed = line;
         let digits = trimmed.chars().take_while(char::is_ascii_digit).count();
         if digits == 0 {
             return None;
@@ -298,31 +301,34 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
             i += 1;
             continue;
         }
-        let trimmed = line.trim_start();
-        if let Some(item) = trimmed
-            .strip_prefix("- ")
-            .or_else(|| trimmed.strip_prefix("* "))
-        {
-            flush_paragraph(&mut paragraph, &mut blocks);
-            flush_ordered(&mut ordered, &mut blocks);
-            bullets.push(item.trim().to_string());
-            i += 1;
-            continue;
-        }
-        if let Some((marker, item)) = ordered_item(line) {
-            flush_paragraph(&mut paragraph, &mut blocks);
-            flush_bullets(&mut bullets, &mut blocks);
-            ordered.push((marker, item));
-            i += 1;
-            continue;
-        }
-        if line.starts_with([' ', '\t']) && (!bullets.is_empty() || !ordered.is_empty()) {
+        let indented = line.starts_with([' ', '\t']);
+        if indented && (!bullets.is_empty() || !ordered.is_empty()) {
             let continuation = line.trim();
             if let Some(last) = bullets.last_mut() {
                 append_continuation(last, continuation);
             } else if let Some((_, last)) = ordered.last_mut() {
                 append_continuation(last, continuation);
             }
+            i += 1;
+            continue;
+        }
+        // Only start a list at an unindented line outside a paragraph, so wrapped
+        // prose such as "2. ..." or "- 1)" stays in its paragraph.
+        if !indented
+            && paragraph.is_empty()
+            && ordered.is_empty()
+            && let Some(item) = line.strip_prefix("- ").or_else(|| line.strip_prefix("* "))
+        {
+            bullets.push(item.trim().to_string());
+            i += 1;
+            continue;
+        }
+        if !indented
+            && paragraph.is_empty()
+            && bullets.is_empty()
+            && let Some((marker, item)) = ordered_item(line)
+        {
+            ordered.push((marker, item));
             i += 1;
             continue;
         }
@@ -2509,6 +2515,96 @@ mod tests {
                 ProseBlock::Code("code".to_string()),
             ]
         );
+    }
+
+    #[test]
+    fn wrapped_prose_with_list_like_prefixes_stays_in_paragraph() {
+        let blocks = build_markdown_blocks(
+            "Precedence rules are compact.\n2. When a new operator arrives.\n\nA sentence wraps\n* not a bullet\nand continues.\n",
+        );
+        assert_eq!(
+            blocks,
+            vec![
+                ProseBlock::Paragraph(
+                    "Precedence rules are compact. 2. When a new operator arrives.".to_string(),
+                ),
+                ProseBlock::Paragraph("A sentence wraps * not a bullet and continues.".to_string(),),
+            ]
+        );
+    }
+
+    #[test]
+    fn markdown_blocks_keep_wrapped_prose_from_shipped_lessons() {
+        let expression = include_str!("../../../../content/stacks/expression-parsing.md");
+        let expression_blocks = build_markdown_blocks(expression);
+        assert!(expression_blocks.iter().any(|block| matches!(
+            block,
+            ProseBlock::Paragraph(text)
+                if text.contains("Precedence rules are compact")
+                    && text.contains("2. When a new operator arrives")
+                    && text.contains("until the top is an opening parenthesis")
+        )));
+        assert!(!expression_blocks.iter().any(|block| matches!(
+            block,
+            ProseBlock::Ordered(items)
+                if items
+                    .iter()
+                    .any(|(_, item)| item.starts_with("When a new operator arrives"))
+        )));
+
+        let prefix = include_str!("../../../../content/strings/prefix-hashing.md");
+        let prefix_blocks = build_markdown_blocks(prefix);
+        assert!(prefix_blocks.iter().any(|block| matches!(
+            block,
+            ProseBlock::Paragraph(text)
+                if text.contains("starting at index")
+                    && text.contains("6. Query one compares")
+        )));
+        assert!(!prefix_blocks.iter().any(|block| matches!(
+            block,
+            ProseBlock::Ordered(items)
+                if items
+                    .iter()
+                    .any(|(_, item)| item.starts_with("Query one compares"))
+        )));
+
+        let topo = include_str!("../../../../content/graphs/topological-sort.md");
+        let topo_blocks = build_markdown_blocks(topo);
+        let ordered = topo_blocks
+            .iter()
+            .find_map(|block| match block {
+                ProseBlock::Ordered(items)
+                    if items.iter().any(|(_, item)| item.contains("**Pop 4.**")) =>
+                {
+                    Some(items)
+                }
+                _ => None,
+            })
+            .expect("topological-sort ordered list");
+        let pop4 = ordered
+            .iter()
+            .find(|(_, item)| item.contains("**Pop 4.**"))
+            .expect("Pop 4 item");
+        assert!(pop4.1.contains("5. Heap `[5]`."));
+        assert_eq!(
+            ordered.iter().filter(|(marker, _)| marker == "5.").count(),
+            1
+        );
+
+        let bitmask = include_str!("../../../../content/dp/bitmask-dp.md");
+        assert!(build_markdown_blocks(bitmask).iter().any(|block| matches!(
+            block,
+            ProseBlock::Paragraph(text)
+                if text.contains("Submask enumeration") && text.contains("- 1) & mask)")
+        )));
+
+        let bits = include_str!("../../../../content/math/bit-manipulation.md");
+        assert!(build_markdown_blocks(bits).iter().any(|block| matches!(
+            block,
+            ProseBlock::Paragraph(text)
+                if text.contains("clears the lowest set bit")
+                    && text.contains("- 1` until zero.")
+        )));
     }
 
     #[test]

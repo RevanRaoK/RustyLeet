@@ -237,7 +237,7 @@ Name: rustyleet
 Version: $VERSION
 Release: 1
 Summary: Offline-first native desktop app for learning DSA deeply
-License: MIT
+License: MIT AND CC-BY-SA-4.0
 BuildArch: $RPM_ARCH
 Source0: rustyleet-$VERSION.tar.gz
 
