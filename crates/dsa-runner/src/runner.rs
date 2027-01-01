@@ -148,6 +148,25 @@ pub async fn run_snippet(
     runner.run(req, toolchain, limits).await
 }
 
+/// Compile/prepare the snippet once and execute it once per stdin input.
+pub async fn run_snippet_cases(
+    req: &RunRequest,
+    inputs: &[String],
+    toolchain: &Toolchain,
+    limits: &ExecLimits,
+) -> Result<Vec<RunResult>, RunnerError> {
+    match req.language {
+        Language::Cpp20 => {
+            run_native_cases(req, toolchain, limits, Language::Cpp20, "c++20", inputs).await
+        }
+        Language::C17 => {
+            run_native_cases(req, toolchain, limits, Language::C17, "c17", inputs).await
+        }
+        Language::Python3 => run_python_cases(req, toolchain, limits, inputs).await,
+        Language::Java => run_java_cases(req, toolchain, limits, inputs).await,
+    }
+}
+
 fn create_workdir(req: &RunRequest, language: Language) -> Result<TempDir, RunnerError> {
     let dir = TempDir::create("rustyleet-run").map_err(RunnerError::Io)?;
     let destination = dir.path().join(language.source_filename());
@@ -242,13 +261,42 @@ async fn execute(
     })
 }
 
-async fn run_native(
+async fn execute_inputs(
+    program: PathBuf,
+    args: Vec<String>,
+    dir: &Path,
+    req: &RunRequest,
+    inputs: &[String],
+    limits: &ExecLimits,
+    compiler: String,
+) -> Result<Vec<RunResult>, RunnerError> {
+    let mut results = Vec::with_capacity(inputs.len());
+    for input in inputs {
+        let mut case_req = req.clone();
+        case_req.stdin = input.clone();
+        results.push(
+            execute(
+                program.clone(),
+                args.clone(),
+                dir,
+                &case_req,
+                limits,
+                compiler.clone(),
+            )
+            .await?,
+        );
+    }
+    Ok(results)
+}
+
+async fn run_native_cases(
     req: &RunRequest,
     toolchain: &Toolchain,
     limits: &ExecLimits,
     language: Language,
     std_flag: &str,
-) -> Result<RunResult, RunnerError> {
+    inputs: &[String],
+) -> Result<Vec<RunResult>, RunnerError> {
     let (gnu, clang, gnu_name, clang_name, auto_name, hint) = match language {
         Language::Cpp20 => (
             &toolchain.gpp,
@@ -306,22 +354,45 @@ async fn run_native(
     ]);
 
     compile(dir.path(), compiler_tool, args, language, limits).await?;
-    execute(
+    execute_inputs(
         dir.path().join(binary),
         Vec::new(),
         dir.path(),
         req,
+        inputs,
         limits,
         compiler_tool.program.clone(),
     )
     .await
 }
 
-async fn run_python(
+async fn run_native(
     req: &RunRequest,
     toolchain: &Toolchain,
     limits: &ExecLimits,
+    language: Language,
+    std_flag: &str,
 ) -> Result<RunResult, RunnerError> {
+    run_native_cases(
+        req,
+        toolchain,
+        limits,
+        language,
+        std_flag,
+        std::slice::from_ref(&req.stdin),
+    )
+    .await?
+    .into_iter()
+    .next()
+    .ok_or_else(|| RunnerError::Io(std::io::Error::other("native run produced no result")))
+}
+
+async fn run_python_cases(
+    req: &RunRequest,
+    toolchain: &Toolchain,
+    limits: &ExecLimits,
+    inputs: &[String],
+) -> Result<Vec<RunResult>, RunnerError> {
     let (program, args, compiler) = if let Some(python) = &toolchain.python3 {
         (
             python.path.clone(),
@@ -348,14 +419,27 @@ async fn run_python(
     };
 
     let dir = create_workdir(req, Language::Python3)?;
-    execute(program, args, dir.path(), req, limits, compiler).await
+    execute_inputs(program, args, dir.path(), req, inputs, limits, compiler).await
 }
 
-async fn run_java(
+async fn run_python(
     req: &RunRequest,
     toolchain: &Toolchain,
     limits: &ExecLimits,
 ) -> Result<RunResult, RunnerError> {
+    run_python_cases(req, toolchain, limits, std::slice::from_ref(&req.stdin))
+        .await?
+        .into_iter()
+        .next()
+        .ok_or_else(|| RunnerError::Io(std::io::Error::other("python run produced no result")))
+}
+
+async fn run_java_cases(
+    req: &RunRequest,
+    toolchain: &Toolchain,
+    limits: &ExecLimits,
+    inputs: &[String],
+) -> Result<Vec<RunResult>, RunnerError> {
     let Some(javac) = &toolchain.javac else {
         return Err(RunnerError::MissingTool {
             language: Language::Java,
@@ -382,13 +466,26 @@ async fn run_java(
     compile(dir.path(), javac, compile_args, Language::Java, limits).await?;
 
     let class_path = dir.path().to_string_lossy().into_owned();
-    execute(
+    execute_inputs(
         java.path.clone(),
         vec!["-cp".to_string(), class_path, "Solution".to_string()],
         dir.path(),
         req,
+        inputs,
         limits,
         javac.program.clone(),
     )
     .await
+}
+
+async fn run_java(
+    req: &RunRequest,
+    toolchain: &Toolchain,
+    limits: &ExecLimits,
+) -> Result<RunResult, RunnerError> {
+    run_java_cases(req, toolchain, limits, std::slice::from_ref(&req.stdin))
+        .await?
+        .into_iter()
+        .next()
+        .ok_or_else(|| RunnerError::Io(std::io::Error::other("java run produced no result")))
 }

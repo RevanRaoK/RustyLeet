@@ -8,7 +8,7 @@ use dsa_core::curriculum::Track;
 use dsa_core::trace::LineMap;
 use dsa_runner::{
     CompilerChoice, ExecLimits, Language, RunRequest, RunResult, RunnerError, probe_toolchains,
-    run_snippet,
+    run_snippet_cases,
 };
 use dsa_storage::date::CivilDate;
 use gpui_kit::base::StyledExt as _;
@@ -24,8 +24,8 @@ use crate::keymap::{
     SplitLeftLarge, SplitRight, SplitRightLarge, StepBackward, StepForward, TogglePlay,
 };
 use crate::shell::{RustyLeetApp, SidebarLayout, text_label};
+use crate::state::{CaseRunResult, SplitKey, SplitRatio, apply_split_key, format_split_ratio};
 pub use crate::state::{LessonSession, LoadedLesson, RunState, SPEEDS};
-use crate::state::{SplitKey, SplitRatio, apply_split_key, format_split_ratio};
 use crate::theme::{
     FONT_DISPLAY, FONT_MONO, FONT_SANS, ThemeTokens, flatten_alpha, focus_ring, font_features,
 };
@@ -37,13 +37,35 @@ const SIDEBAR_DOCKED_WIDTH: f32 = 244.0;
 const SPLIT_HANDLE_WIDTH: f32 = 6.0;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CodeTab {
+    pub language: Language,
+    pub code: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ProseBlock {
-    Heading { level: u8, text: String },
+    Heading {
+        level: u8,
+        text: String,
+    },
     Paragraph(String),
     Bullet(Vec<String>),
     Ordered(Vec<(String, String)>),
-    Code(String),
-    Image { alt: String, src: String },
+    Code {
+        lang: Option<String>,
+        code: String,
+    },
+    CodeGroup {
+        tabs: Vec<CodeTab>,
+    },
+    Table {
+        headers: Vec<String>,
+        rows: Vec<Vec<String>>,
+    },
+    Image {
+        alt: String,
+        src: String,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -51,6 +73,7 @@ pub enum InlineSpan {
     Text(String),
     Code(String),
     Bold(String),
+    BoldCode(String),
 }
 
 pub fn load_lesson_session(
@@ -70,13 +93,13 @@ pub fn load_lesson_session(
         sources.insert(language, source);
     }
     let tests_path = dir.join("tests.json");
-    let first_case = match std::fs::read_to_string(&tests_path) {
+    let cases = match std::fs::read_to_string(&tests_path) {
         Ok(source) => {
             let tests: dsa_content::TestFile = serde_json::from_str(&source)
                 .with_context(|| format!("failed to parse {}", tests_path.display()))?;
-            tests.cases.into_iter().next()
+            tests.cases
         }
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => None,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Vec::new(),
         Err(err) => {
             return Err(anyhow::anyhow!(
                 "failed to read {}: {err}",
@@ -92,7 +115,7 @@ pub fn load_lesson_session(
             doc,
             trace,
             sources,
-            first_case,
+            cases,
         },
         language: Language::Cpp20,
         step: 0,
@@ -138,6 +161,15 @@ pub fn apply_trace_step(session: &mut LessonSession, delta: i32) {
     }
 }
 
+pub fn select_featured_case(cases: &[CaseRunResult]) -> Option<&CaseRunResult> {
+    cases.iter().find(|case| !case.passed).or_else(|| {
+        cases.iter().max_by_key(|case| {
+            case.stdin.len() + case.stdout.len() + case.expected.len() + case.name.len()
+        })
+    })
+}
+
+#[cfg(test)]
 pub fn advance_run_state(
     session: &mut LessonSession,
     result: Result<RunResult, RunnerError>,
@@ -148,13 +180,99 @@ pub fn advance_run_state(
             let passed = expected.map(|expected| {
                 result.exit_code == 0 && result.stdout.trim_end() == expected.trim_end()
             });
+            let case = CaseRunResult {
+                name: expected
+                    .map(|_| "case".to_string())
+                    .unwrap_or_else(|| "(no expected output)".to_string()),
+                stdin: String::new(),
+                expected: expected.unwrap_or_default().to_string(),
+                stdout: result.stdout.clone(),
+                stderr: result.stderr.clone(),
+                exit_code: result.exit_code,
+                passed: passed.unwrap_or(result.exit_code == 0),
+            };
             RunState::Done {
                 language: result.language,
                 passed,
-                stdout: result.stdout,
-                stderr: result.stderr,
-                compiler: result.compiler,
+                passed_count: usize::from(case.passed && passed.is_some()),
+                total_count: usize::from(passed.is_some()),
+                cases: vec![case],
+                stdout: result.stdout.clone(),
+                stderr: result.stderr.clone(),
+                compiler: result.compiler.clone(),
                 duration_ms: result.duration_ms,
+            }
+        }
+        Err(err) => RunState::Failed(err.to_string()),
+    };
+}
+
+pub fn advance_run_state_cases(
+    session: &mut LessonSession,
+    language: Language,
+    expected_cases: &[dsa_content::TestCase],
+    result: Result<Vec<RunResult>, RunnerError>,
+) {
+    session.run_state = match result {
+        Ok(results) => {
+            let compiler = results
+                .first()
+                .map(|result| result.compiler.clone())
+                .unwrap_or_default();
+            let duration_ms = results.iter().map(|result| result.duration_ms).sum();
+            let language = results
+                .first()
+                .map(|result| result.language)
+                .unwrap_or(language);
+            let mut case_results = Vec::with_capacity(results.len());
+            let mut passed_count = 0usize;
+            for (index, run) in results.into_iter().enumerate() {
+                let expected_case = expected_cases.get(index);
+                let name = expected_case
+                    .map(|case| case.name.clone())
+                    .unwrap_or_else(|| format!("case {}", index + 1));
+                let stdin = expected_case
+                    .map(|case| case.stdin.clone())
+                    .unwrap_or_default();
+                let expected = expected_case
+                    .map(|case| case.expected_stdout.clone())
+                    .unwrap_or_default();
+                let passed = match expected_case {
+                    Some(_) => run.exit_code == 0 && run.stdout.trim_end() == expected.trim_end(),
+                    None => run.exit_code == 0,
+                };
+                if passed {
+                    passed_count += 1;
+                }
+                case_results.push(CaseRunResult {
+                    name,
+                    stdin,
+                    expected,
+                    stdout: run.stdout,
+                    stderr: run.stderr,
+                    exit_code: run.exit_code,
+                    passed,
+                });
+            }
+            let total_count = expected_cases.len();
+            let passed = if total_count == 0 {
+                None
+            } else {
+                Some(passed_count == total_count)
+            };
+            let featured = select_featured_case(&case_results);
+            let stdout = featured.map(|case| case.stdout.clone()).unwrap_or_default();
+            let stderr = featured.map(|case| case.stderr.clone()).unwrap_or_default();
+            RunState::Done {
+                language,
+                passed,
+                passed_count,
+                total_count,
+                cases: case_results,
+                stdout,
+                stderr,
+                compiler,
+                duration_ms,
             }
         }
         Err(err) => RunState::Failed(err.to_string()),
@@ -234,18 +352,76 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
         Some((alt.trim().to_string(), src.to_string()))
     }
 
-    fn fence_marker(line: &str) -> Option<(char, usize)> {
+    fn fence_open(line: &str) -> Option<(char, usize, Option<String>)> {
         let trimmed = line.trim_start();
         let marker = trimmed.chars().next()?;
         if marker != '`' && marker != '~' {
             return None;
         }
         let count = trimmed.chars().take_while(|&ch| ch == marker).count();
-        if count >= 3 {
-            Some((marker, count))
-        } else {
-            None
+        if count < 3 {
+            return None;
         }
+        let info = trimmed[count..].trim();
+        let lang = info
+            .split_whitespace()
+            .next()
+            .map(str::to_ascii_lowercase)
+            .filter(|value| !value.is_empty());
+        Some((marker, count, lang))
+    }
+
+    fn split_table_row(line: &str) -> Option<Vec<String>> {
+        let trimmed = line.trim();
+        if !trimmed.contains('|') {
+            return None;
+        }
+        let mut cells = Vec::new();
+        let mut current = String::new();
+        let mut in_code = false;
+        for ch in trimmed.chars() {
+            if ch == '`' {
+                in_code = !in_code;
+                current.push(ch);
+            } else if ch == '|' && !in_code {
+                cells.push(std::mem::take(&mut current));
+            } else {
+                current.push(ch);
+            }
+        }
+        cells.push(current);
+        if trimmed.starts_with('|') && cells.first().is_some_and(|cell| cell.trim().is_empty()) {
+            cells.remove(0);
+        }
+        if trimmed.ends_with('|') && cells.last().is_some_and(|cell| cell.trim().is_empty()) {
+            cells.pop();
+        }
+        if cells.is_empty() {
+            None
+        } else {
+            Some(
+                cells
+                    .into_iter()
+                    .map(|cell| cell.trim().to_string())
+                    .collect(),
+            )
+        }
+    }
+
+    fn table_delimiter_columns(line: &str) -> Option<usize> {
+        let cells = split_table_row(line)?;
+        if cells.is_empty() {
+            return None;
+        }
+        for cell in &cells {
+            let cell = cell.trim();
+            let cell = cell.strip_prefix(':').unwrap_or(cell);
+            let cell = cell.strip_suffix(':').unwrap_or(cell);
+            if cell.len() < 3 || !cell.chars().all(|ch| ch == '-') {
+                return None;
+            }
+        }
+        Some(cells.len())
     }
 
     let lines: Vec<&str> = text
@@ -259,7 +435,7 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
     let mut i = 0;
     while i < lines.len() {
         let line = lines[i];
-        if let Some((marker, fence_len)) = fence_marker(line) {
+        if let Some((marker, fence_len, lang)) = fence_open(line) {
             flush_paragraph(&mut paragraph, &mut blocks);
             flush_bullets(&mut bullets, &mut blocks);
             flush_ordered(&mut ordered, &mut blocks);
@@ -275,7 +451,10 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
                 code_lines.push(lines[i]);
                 i += 1;
             }
-            blocks.push(ProseBlock::Code(code_lines.join("\n")));
+            blocks.push(ProseBlock::Code {
+                lang,
+                code: code_lines.join("\n"),
+            });
             continue;
         }
         if line.trim().is_empty() {
@@ -299,6 +478,36 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
             flush_ordered(&mut ordered, &mut blocks);
             blocks.push(ProseBlock::Image { alt, src });
             i += 1;
+            continue;
+        }
+        if line.contains('|')
+            && i + 1 < lines.len()
+            && let Some(headers) = split_table_row(line)
+            && let Some(columns) = table_delimiter_columns(lines[i + 1])
+            && columns == headers.len()
+        {
+            flush_paragraph(&mut paragraph, &mut blocks);
+            flush_bullets(&mut bullets, &mut blocks);
+            flush_ordered(&mut ordered, &mut blocks);
+            i += 2;
+            let mut rows = Vec::new();
+            while i < lines.len() {
+                let row_line = lines[i];
+                if row_line.trim().is_empty() || !row_line.contains('|') {
+                    break;
+                }
+                let Some(mut cells) = split_table_row(row_line) else {
+                    break;
+                };
+                if cells.len() < headers.len() {
+                    cells.resize(headers.len(), String::new());
+                } else if cells.len() > headers.len() {
+                    cells.truncate(headers.len());
+                }
+                rows.push(cells);
+                i += 1;
+            }
+            blocks.push(ProseBlock::Table { headers, rows });
             continue;
         }
         let indented = line.starts_with([' ', '\t']);
@@ -340,10 +549,138 @@ pub fn build_markdown_blocks(text: &str) -> Vec<ProseBlock> {
     flush_paragraph(&mut paragraph, &mut blocks);
     flush_bullets(&mut bullets, &mut blocks);
     flush_ordered(&mut ordered, &mut blocks);
-    blocks
+    group_code_blocks(blocks)
+}
+
+fn code_language(info: &str) -> Option<Language> {
+    match info.trim().to_ascii_lowercase().as_str() {
+        "cpp" | "c++" | "c++20" => Some(Language::Cpp20),
+        "c" | "c17" => Some(Language::C17),
+        "python" | "py" | "python3" | "python3.12" => Some(Language::Python3),
+        "java" => Some(Language::Java),
+        _ => None,
+    }
+}
+
+fn label_language(text: &str) -> Option<Language> {
+    let cleaned = text
+        .trim()
+        .trim_matches(|ch: char| ch == '*' || ch == ':' || ch.is_whitespace());
+    match cleaned.to_ascii_lowercase().as_str() {
+        "c++20" => Some(Language::Cpp20),
+        "c17" => Some(Language::C17),
+        "python 3.12+" | "python 3.12" => Some(Language::Python3),
+        "java" => Some(Language::Java),
+        _ => None,
+    }
+}
+
+fn label_block_language(block: &ProseBlock) -> Option<Language> {
+    match block {
+        ProseBlock::Paragraph(text) => label_language(text),
+        ProseBlock::Heading { text, .. } => label_language(text),
+        _ => None,
+    }
+}
+
+fn code_block_language(block: &ProseBlock) -> Option<(Language, &str)> {
+    match block {
+        ProseBlock::Code {
+            lang: Some(lang),
+            code,
+        } => code_language(lang).map(|language| (language, code.as_str())),
+        _ => None,
+    }
+}
+
+fn group_code_blocks(blocks: Vec<ProseBlock>) -> Vec<ProseBlock> {
+    let mut grouped = Vec::new();
+    let mut index = 0usize;
+    while index < blocks.len() {
+        let group_start = if let Some((language, _)) = code_block_language(&blocks[index]) {
+            Some((index, language))
+        } else if let Some(label) = label_block_language(&blocks[index]) {
+            if index + 1 < blocks.len()
+                && let Some((next_language, _)) = code_block_language(&blocks[index + 1])
+                && next_language == label
+            {
+                Some((index + 1, next_language))
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        let Some((code_index, _)) = group_start else {
+            grouped.push(blocks[index].clone());
+            index += 1;
+            continue;
+        };
+        let mut tabs = Vec::new();
+        let mut cursor = code_index;
+        while cursor < blocks.len() {
+            if let Some((language, code)) = code_block_language(&blocks[cursor]) {
+                if tabs.iter().any(|tab: &CodeTab| tab.language == language) {
+                    break;
+                }
+                tabs.push(CodeTab {
+                    language,
+                    code: code.to_string(),
+                });
+                cursor += 1;
+                continue;
+            }
+            if let Some(label) = label_block_language(&blocks[cursor])
+                && cursor + 1 < blocks.len()
+                && let Some((next_language, _)) = code_block_language(&blocks[cursor + 1])
+                && next_language == label
+                && !tabs
+                    .iter()
+                    .any(|tab: &CodeTab| tab.language == next_language)
+            {
+                cursor += 1;
+                continue;
+            }
+            break;
+        }
+        if tabs.len() >= 2 {
+            tabs.sort_by_key(|tab| {
+                Language::ALL
+                    .iter()
+                    .position(|language| *language == tab.language)
+                    .unwrap_or(usize::MAX)
+            });
+            grouped.push(ProseBlock::CodeGroup { tabs });
+            index = cursor;
+        } else {
+            grouped.push(blocks[index].clone());
+            index += 1;
+        }
+    }
+    grouped
+}
+
+pub fn selected_code_tab_index(tabs: &[CodeTab], language: Language) -> usize {
+    tabs.iter()
+        .position(|tab| tab.language == language)
+        .unwrap_or(0)
+}
+
+pub fn toc_display_label(title: &str) -> String {
+    if let Some((before, _)) = title.split_once(':') {
+        let short = before.trim();
+        if !short.is_empty() {
+            return short.to_string();
+        }
+    }
+    title.trim().to_string()
 }
 
 pub fn parse_inline(text: &str) -> Vec<InlineSpan> {
+    parse_inline_styled(text, false)
+}
+
+fn parse_inline_styled(text: &str, bold: bool) -> Vec<InlineSpan> {
     let mut spans = Vec::new();
     let mut buffer = String::new();
     let mut rest = text;
@@ -353,9 +690,19 @@ pub fn parse_inline(text: &str) -> Vec<InlineSpan> {
             && end > 0
         {
             if !buffer.is_empty() {
-                spans.push(InlineSpan::Text(std::mem::take(&mut buffer)));
+                let value = std::mem::take(&mut buffer);
+                spans.push(if bold {
+                    InlineSpan::Bold(value)
+                } else {
+                    InlineSpan::Text(value)
+                });
             }
-            spans.push(InlineSpan::Code(after[..end].to_string()));
+            let code = after[..end].to_string();
+            spans.push(if bold {
+                InlineSpan::BoldCode(code)
+            } else {
+                InlineSpan::Code(code)
+            });
             rest = &after[end + 1..];
             continue;
         }
@@ -364,9 +711,14 @@ pub fn parse_inline(text: &str) -> Vec<InlineSpan> {
             && end > 0
         {
             if !buffer.is_empty() {
-                spans.push(InlineSpan::Text(std::mem::take(&mut buffer)));
+                let value = std::mem::take(&mut buffer);
+                spans.push(if bold {
+                    InlineSpan::Bold(value)
+                } else {
+                    InlineSpan::Text(value)
+                });
             }
-            spans.push(InlineSpan::Bold(after[..end].to_string()));
+            spans.extend(parse_inline_styled(&after[..end], true));
             rest = &after[end + 2..];
             continue;
         }
@@ -377,7 +729,11 @@ pub fn parse_inline(text: &str) -> Vec<InlineSpan> {
         rest = &rest[ch.len_utf8()..];
     }
     if !buffer.is_empty() {
-        spans.push(InlineSpan::Text(buffer));
+        spans.push(if bold {
+            InlineSpan::Bold(buffer)
+        } else {
+            InlineSpan::Text(buffer)
+        });
     }
     spans
 }
@@ -461,12 +817,17 @@ fn render_inline_text(
     let plain: String = spans
         .iter()
         .map(|span| match span {
-            InlineSpan::Text(value) | InlineSpan::Code(value) | InlineSpan::Bold(value) => {
-                value.as_str()
-            }
+            InlineSpan::Text(value)
+            | InlineSpan::Code(value)
+            | InlineSpan::Bold(value)
+            | InlineSpan::BoldCode(value) => value.as_str(),
         })
         .collect();
-    let mut container = div().id(id).aria_label(plain.clone());
+    let mut container = div()
+        .id(id)
+        .aria_label(plain.clone())
+        .w_full()
+        .min_w(px(0.));
     if plain.is_empty() {
         return container;
     }
@@ -478,6 +839,9 @@ fn render_inline_text(
                 (value, FONT_MONO, FontWeight::NORMAL, Some(tokens.surface_2))
             }
             InlineSpan::Bold(value) => (value, FONT_SANS, FontWeight::BOLD, None),
+            InlineSpan::BoldCode(value) => {
+                (value, FONT_MONO, FontWeight::BOLD, Some(tokens.surface_2))
+            }
         };
         if content.is_empty() {
             continue;
@@ -501,7 +865,14 @@ fn render_inline_text(
     container
 }
 
-fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> AnyElement {
+fn render_prose_block(
+    tokens: &ThemeTokens,
+    block: &ProseBlock,
+    id: String,
+    selected_language: Language,
+    cx: &mut Context<RustyLeetApp>,
+) -> AnyElement {
+    let ring_color = rgb(tokens.accent_text);
     match block {
         ProseBlock::Heading { level, text } => {
             let size = match level {
@@ -514,6 +885,8 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
                 .id(id.clone())
                 .role(Role::Heading)
                 .aria_level(*level as usize)
+                .w_full()
+                .min_w(px(0.))
                 .font_family(FONT_DISPLAY)
                 .font_weight(FontWeight::BOLD)
                 .text_size(px(size))
@@ -525,15 +898,18 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
             .text_size(px(15.))
             .into_any_element(),
         ProseBlock::Bullet(items) => {
-            let mut list = div().id(id.clone()).flex().flex_col().gap(px(4.));
+            let mut list = div().id(id.clone()).w_full().flex().flex_col().gap(px(4.));
             for (index, item) in items.iter().enumerate() {
                 list = list.child(
                     div()
+                        .w_full()
+                        .min_w(px(0.))
                         .h_flex()
                         .items_start()
                         .gap(px(8.))
                         .child(
                             div()
+                                .flex_shrink_0()
                                 .text_size(px(15.))
                                 .text_color(rgb(tokens.ink_muted))
                                 .child(text_label(format!("{id}-bullet-{index}"), "•")),
@@ -546,17 +922,20 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
                                 tokens.ink_secondary,
                             )
                             .text_size(px(15.))
-                            .flex_1(),
+                            .flex_1()
+                            .min_w(px(0.)),
                         ),
                 );
             }
             list.into_any_element()
         }
         ProseBlock::Ordered(items) => {
-            let mut list = div().id(id.clone()).flex().flex_col().gap(px(4.));
+            let mut list = div().id(id.clone()).w_full().flex().flex_col().gap(px(4.));
             for (index, (marker, item)) in items.iter().enumerate() {
                 list = list.child(
                     div()
+                        .w_full()
+                        .min_w(px(0.))
                         .h_flex()
                         .items_start()
                         .gap(px(8.))
@@ -583,9 +962,10 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
             }
             list.into_any_element()
         }
-        ProseBlock::Code(code) => div()
+        ProseBlock::Code { code, .. } => div()
             .id(id.clone())
             .w_full()
+            .min_w(px(0.))
             .overflow_x_scroll()
             .rounded(px(8.))
             .border_1()
@@ -598,6 +978,189 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
             .text_color(rgb(tokens.ink))
             .child(text_label(format!("{id}-code"), code.clone()))
             .into_any_element(),
+        ProseBlock::CodeGroup { tabs } => {
+            let selected = selected_code_tab_index(tabs, selected_language);
+            let active_code = tabs
+                .get(selected)
+                .map(|tab| tab.code.clone())
+                .unwrap_or_default();
+            let mut tab_row = div()
+                .id(format!("{id}-tabs"))
+                .role(Role::TabList)
+                .aria_label("Code languages")
+                .w_full()
+                .h_flex()
+                .flex_wrap()
+                .gap(px(4.))
+                .px(px(8.))
+                .py(px(6.))
+                .border_b_1()
+                .border_color(rgb(tokens.line))
+                .bg(rgb(tokens.surface_2));
+            for (index, tab) in tabs.iter().enumerate() {
+                let is_selected = index == selected;
+                let tab_language = tab.language;
+                let tab_id = format!("{id}-tab-{}", tab.language.source_filename());
+                let bg = if is_selected {
+                    rgb(tokens.accent)
+                } else {
+                    rgb(tokens.surface)
+                };
+                let fg = if is_selected {
+                    rgb(0xFFFFFF)
+                } else {
+                    rgb(tokens.ink_secondary)
+                };
+                let hover = if is_selected {
+                    rgb(tokens.accent)
+                } else {
+                    rgb(tokens.control_border)
+                };
+                let border = if is_selected {
+                    rgb(tokens.accent)
+                } else {
+                    rgb(tokens.control_border)
+                };
+                let weight = if is_selected {
+                    FontWeight::SEMIBOLD
+                } else {
+                    FontWeight::NORMAL
+                };
+                tab_row = tab_row.child(
+                    div()
+                        .id(tab_id.clone())
+                        .role(Role::Tab)
+                        .aria_label(tab.language.label())
+                        .aria_selected(is_selected)
+                        .h_flex()
+                        .justify_center()
+                        .h(px(26.))
+                        .px(px(9.))
+                        .rounded(px(5.))
+                        .border_1()
+                        .border_color(border)
+                        .bg(bg)
+                        .text_size(px(12.))
+                        .font_family(FONT_MONO)
+                        .font_weight(weight)
+                        .text_color(fg)
+                        .key_context(CONTEXT_BUTTON)
+                        .tab_index(0)
+                        .cursor_pointer()
+                        .hover(move |style| style.bg(hover))
+                        .focus_visible(move |style| style.shadow(focus_ring(ring_color)))
+                        .on_click(cx.listener(move |this, _: &ClickEvent, _window, cx| {
+                            if let Some(session) = &mut this.lesson_session {
+                                session.language = tab_language;
+                            }
+                            cx.notify();
+                        }))
+                        .child(text_label(format!("{tab_id}-label"), tab.language.label())),
+                );
+            }
+            div()
+                .id(id.clone())
+                .w_full()
+                .min_w(px(0.))
+                .rounded(px(8.))
+                .border_1()
+                .border_color(rgb(tokens.line))
+                .bg(rgb(tokens.surface_code))
+                .overflow_hidden()
+                .child(tab_row)
+                .child(
+                    div()
+                        .id(format!("{id}-code-scroll"))
+                        .w_full()
+                        .min_w(px(0.))
+                        .overflow_x_scroll()
+                        .p(px(10.))
+                        .font_family(FONT_MONO)
+                        .font_features(font_features())
+                        .text_size(px(12.))
+                        .text_color(rgb(tokens.ink))
+                        .child(text_label(format!("{id}-code"), active_code)),
+                )
+                .into_any_element()
+        }
+        ProseBlock::Table { headers, rows } => {
+            let columns = headers.len().max(1);
+            let mut table = div()
+                .id(id.clone())
+                .min_w(px(440.))
+                .flex()
+                .flex_col()
+                .rounded(px(6.))
+                .border_1()
+                .border_color(rgb(tokens.line))
+                .overflow_hidden();
+            let mut header_row = div()
+                .id(format!("{id}-head"))
+                .h_flex()
+                .w_full()
+                .bg(rgb(tokens.surface_2))
+                .border_b_1()
+                .border_color(rgb(tokens.line));
+            for (col, cell) in headers.iter().enumerate() {
+                let cell_id = format!("{id}-h-{col}");
+                let mut cell_el = div()
+                    .id(cell_id.clone())
+                    .flex_1()
+                    .min_w(px(110.))
+                    .px(px(10.))
+                    .py(px(7.))
+                    .text_size(px(12.))
+                    .text_color(rgb(tokens.ink));
+                if col + 1 < columns {
+                    cell_el = cell_el.border_r_1().border_color(rgb(tokens.line));
+                }
+                header_row = header_row.child(cell_el.child(render_inline_text(
+                    format!("{cell_id}-text"),
+                    cell,
+                    tokens,
+                    tokens.ink,
+                )));
+            }
+            table = table.child(header_row);
+            for (row_index, row) in rows.iter().enumerate() {
+                let mut row_el = div()
+                    .id(format!("{id}-r-{row_index}"))
+                    .h_flex()
+                    .w_full()
+                    .bg(rgb(tokens.surface));
+                if row_index + 1 < rows.len() {
+                    row_el = row_el.border_b_1().border_color(rgb(tokens.line));
+                }
+                for col in 0..columns {
+                    let cell_text = row.get(col).map(String::as_str).unwrap_or("");
+                    let cell_id = format!("{id}-r-{row_index}-c-{col}");
+                    let mut cell_el = div()
+                        .id(cell_id.clone())
+                        .flex_1()
+                        .min_w(px(110.))
+                        .px(px(10.))
+                        .py(px(6.))
+                        .text_size(px(12.));
+                    if col + 1 < columns {
+                        cell_el = cell_el.border_r_1().border_color(rgb(tokens.line));
+                    }
+                    row_el = row_el.child(cell_el.child(render_inline_text(
+                        format!("{cell_id}-text"),
+                        cell_text,
+                        tokens,
+                        tokens.ink_secondary,
+                    )));
+                }
+                table = table.child(row_el);
+            }
+            div()
+                .id(format!("{id}-scroll"))
+                .w_full()
+                .min_w(px(0.))
+                .overflow_x_scroll()
+                .child(table)
+                .into_any_element()
+        }
         ProseBlock::Image { alt, src } => {
             let path = format!("content/{}", src.trim_start_matches('/'));
             div()
@@ -605,6 +1168,7 @@ fn render_prose_block(tokens: &ThemeTokens, block: &ProseBlock, id: String) -> A
                 .role(Role::Image)
                 .aria_label(alt.clone())
                 .w_full()
+                .min_w(px(0.))
                 .flex()
                 .justify_center()
                 .rounded(px(8.))
@@ -628,6 +1192,8 @@ fn render_prose_markdown(
     text: &str,
     prefix: &str,
     container: gpui_kit::Stateful<Div>,
+    selected_language: Language,
+    cx: &mut Context<RustyLeetApp>,
 ) -> gpui_kit::Stateful<Div> {
     let mut out = container;
     for (index, block) in build_markdown_blocks(text).into_iter().enumerate() {
@@ -635,6 +1201,8 @@ fn render_prose_markdown(
             tokens,
             &block,
             format!("{prefix}-{index}"),
+            selected_language,
+            cx,
         ));
     }
     out
@@ -647,6 +1215,8 @@ fn render_run_output(tokens: &ThemeTokens, id: &str, label: &str, text: &str) ->
         text.to_string()
     };
     div()
+        .w_full()
+        .min_w(px(0.))
         .flex()
         .flex_col()
         .gap(px(2.))
@@ -666,6 +1236,82 @@ fn render_run_output(tokens: &ThemeTokens, id: &str, label: &str, text: &str) ->
                 .text_color(rgb(tokens.ink))
                 .child(text_label(format!("{id}-text"), body)),
         )
+}
+
+fn render_case_card(
+    tokens: &ThemeTokens,
+    id: &str,
+    case: &CaseRunResult,
+) -> gpui_kit::Stateful<Div> {
+    let (status, color) = if case.passed {
+        ("PASS", tokens.success)
+    } else {
+        ("FAIL", tokens.danger)
+    };
+    let header = div()
+        .h_flex()
+        .justify_between()
+        .gap(px(8.))
+        .child(
+            div()
+                .font_family(FONT_MONO)
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_size(px(12.))
+                .text_color(rgb(color))
+                .child(text_label(format!("{id}-status"), status)),
+        )
+        .child(
+            div()
+                .font_family(FONT_MONO)
+                .text_size(px(12.))
+                .text_color(rgb(tokens.ink))
+                .child(text_label(format!("{id}-name"), case.name.clone())),
+        );
+    let pair = div()
+        .h_flex()
+        .items_start()
+        .gap(px(8.))
+        .child(div().flex_1().min_w(px(0.)).child(render_run_output(
+            tokens,
+            &format!("{id}-stdin"),
+            "stdin",
+            &case.stdin,
+        )))
+        .child(div().flex_1().min_w(px(0.)).child(render_run_output(
+            tokens,
+            &format!("{id}-stdout"),
+            "stdout",
+            &case.stdout,
+        )));
+    let mut card = div()
+        .id(id.to_string())
+        .w_full()
+        .min_w(px(0.))
+        .flex()
+        .flex_col()
+        .gap(px(4.))
+        .p(px(8.))
+        .rounded(px(6.))
+        .border_1()
+        .border_color(rgb(tokens.line))
+        .bg(rgb(tokens.surface))
+        .child(header)
+        .child(pair)
+        .child(render_run_output(
+            tokens,
+            &format!("{id}-expected"),
+            "expected",
+            &case.expected,
+        ));
+    if !case.stderr.is_empty() {
+        card = card.child(render_run_output(
+            tokens,
+            &format!("{id}-stderr"),
+            "stderr",
+            &case.stderr,
+        ));
+    }
+    card
 }
 
 fn render_run_drawer(
@@ -730,7 +1376,7 @@ fn render_run_drawer(
         .role(Role::Status)
         .aria_label("Local run output")
         .flex_shrink_0()
-        .max_h(px(220.))
+        .max_h(px(320.))
         .overflow_y_scroll()
         .border_t_1()
         .border_color(rgb(tokens.line))
@@ -750,7 +1396,7 @@ fn render_run_drawer(
                     .text_color(rgb(tokens.ink_muted))
                     .child(text_label(
                         "lesson-run-idle",
-                        "Press Run locally to execute the current snippet with the first test case.",
+                        "Press Run locally to execute the current snippet against every test case.",
                     )),
             );
         }
@@ -771,58 +1417,119 @@ fn render_run_drawer(
         RunState::Done {
             language: ran_language,
             passed,
+            passed_count,
+            total_count,
+            cases,
             stdout,
             stderr,
             compiler,
             duration_ms,
         } => {
-            let (label, color) = match passed {
-                Some(true) => ("PASS", tokens.success),
-                Some(false) => ("FAIL", tokens.danger),
-                None => ("RAN (no expected output)", tokens.ink_secondary),
+            let (label, color) = match (passed, total_count) {
+                (Some(true), total) => (format!("PASS {passed_count}/{total}"), tokens.success),
+                (Some(false), total) => (format!("FAIL {passed_count}/{total}"), tokens.danger),
+                _ => ("RAN (no expected output)".to_string(), tokens.ink_secondary),
             };
             let summary = format!("{label} · {} · {} ms", ran_language.label(), duration_ms);
-            drawer = drawer
-                .child(
-                    div()
-                        .id("lesson-run-status")
-                        .role(Role::Status)
-                        .aria_label(summary.clone())
-                        .h_flex()
-                        .flex_wrap()
-                        .gap(px(8.))
-                        .px(px(8.))
-                        .py(px(4.))
-                        .rounded(px(6.))
-                        .bg(rgb(tokens.surface))
-                        .font_family(FONT_MONO)
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .text_size(px(12.))
-                        .text_color(rgb(color))
-                        .child(text_label("lesson-run-status-text", summary))
-                        .child(
-                            div()
-                                .font_weight(FontWeight::NORMAL)
-                                .text_color(rgb(tokens.ink_muted))
-                                .child(text_label(
-                                    "lesson-run-compiler",
-                                    format!("compiler: {compiler}"),
-                                )),
-                        ),
-                )
-                .child(render_run_output(
-                    tokens,
-                    "lesson-run-stdout",
-                    "stdout",
-                    stdout,
-                ));
-            if !stderr.is_empty() {
-                drawer = drawer.child(render_run_output(
-                    tokens,
-                    "lesson-run-stderr",
-                    "stderr",
-                    stderr,
-                ));
+            drawer = drawer.child(
+                div()
+                    .id("lesson-run-status")
+                    .role(Role::Status)
+                    .aria_label(summary.clone())
+                    .h_flex()
+                    .flex_wrap()
+                    .gap(px(8.))
+                    .px(px(8.))
+                    .py(px(4.))
+                    .rounded(px(6.))
+                    .bg(rgb(tokens.surface))
+                    .font_family(FONT_MONO)
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_size(px(12.))
+                    .text_color(rgb(color))
+                    .child(text_label("lesson-run-status-text", summary))
+                    .child(
+                        div()
+                            .font_weight(FontWeight::NORMAL)
+                            .text_color(rgb(tokens.ink_muted))
+                            .child(text_label(
+                                "lesson-run-compiler",
+                                format!("compiler: {compiler}"),
+                            )),
+                    ),
+            );
+            if !cases.is_empty() {
+                let featured_index = cases
+                    .iter()
+                    .enumerate()
+                    .find_map(|(index, case)| (!case.passed).then_some(index))
+                    .or_else(|| {
+                        cases
+                            .iter()
+                            .enumerate()
+                            .max_by_key(|(_, case)| {
+                                case.stdin.len()
+                                    + case.stdout.len()
+                                    + case.expected.len()
+                                    + case.name.len()
+                            })
+                            .map(|(index, _)| index)
+                    });
+                let mut list = div()
+                    .id("lesson-run-case-list")
+                    .w_full()
+                    .min_w(px(0.))
+                    .max_h(px(190.))
+                    .overflow_y_scroll()
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.));
+                if let Some(index) = featured_index {
+                    list = list.child(render_case_card(
+                        tokens,
+                        "lesson-run-case-featured",
+                        &cases[index],
+                    ));
+                }
+                for (index, case) in cases.iter().enumerate() {
+                    if Some(index) == featured_index {
+                        continue;
+                    }
+                    list = list.child(render_case_card(
+                        tokens,
+                        &format!("lesson-run-case-{index}"),
+                        case,
+                    ));
+                }
+                drawer = drawer
+                    .child(
+                        div()
+                            .font_family(FONT_MONO)
+                            .text_size(px(12.))
+                            .text_color(rgb(tokens.ink_muted))
+                            .child(text_label(
+                                "lesson-run-cases-label",
+                                format!("Cases · {passed_count}/{total_count} passed"),
+                            )),
+                    )
+                    .child(list);
+            } else {
+                if !stdout.is_empty() {
+                    drawer = drawer.child(render_run_output(
+                        tokens,
+                        "lesson-run-stdout",
+                        "stdout",
+                        stdout,
+                    ));
+                }
+                if !stderr.is_empty() {
+                    drawer = drawer.child(render_run_output(
+                        tokens,
+                        "lesson-run-stderr",
+                        "stderr",
+                        stderr,
+                    ));
+                }
             }
         }
         RunState::Failed(message) => {
@@ -1025,18 +1732,19 @@ impl RustyLeetApp {
         }
         let language = session.language;
         let slug = session.loaded.chapter_slug.clone();
-        let stdin = session
-            .loaded
-            .first_case
-            .as_ref()
-            .map(|case| case.stdin.clone());
-        let expected = session
-            .loaded
-            .first_case
-            .as_ref()
-            .map(|case| case.expected_stdout.clone());
+        let cases = session.loaded.cases.clone();
+        let inputs: Vec<String> = if cases.is_empty() {
+            vec![String::new()]
+        } else {
+            cases.iter().map(|case| case.stdin.clone()).collect()
+        };
         session.run_state = RunState::Running;
-        let request = run_request_for(&self.paths, &slug, language, stdin.as_deref());
+        let request = run_request_for(
+            &self.paths,
+            &slug,
+            language,
+            inputs.first().map(String::as_str),
+        );
         self.run_token = self.run_token.wrapping_add(1);
         let token = self.run_token;
         cx.spawn(async move |this, cx| {
@@ -1044,7 +1752,7 @@ impl RustyLeetApp {
                 .background_spawn(async move {
                     let toolchain = probe_toolchains();
                     let limits = ExecLimits::default();
-                    smol::block_on(run_snippet(&request, &toolchain, &limits))
+                    smol::block_on(run_snippet_cases(&request, &inputs, &toolchain, &limits))
                 })
                 .await;
             let _ = this.update(cx, |app, cx| {
@@ -1052,7 +1760,7 @@ impl RustyLeetApp {
                     return;
                 }
                 if let Some(session) = app.lesson_session.as_mut() {
-                    advance_run_state(session, result, expected.as_deref());
+                    advance_run_state_cases(session, language, &cases, result);
                 }
                 cx.notify();
             });
@@ -1266,7 +1974,8 @@ impl RustyLeetApp {
             let id = format!("lesson-toc-{}", section.id);
             let slug = chapter_slug.clone();
             let section_id = section.id.clone();
-            let label = section.title.clone();
+            let full_title = section.title.clone();
+            let label = toc_display_label(&full_title);
             let bg = if active {
                 rgb(tokens.accent)
             } else {
@@ -1296,7 +2005,7 @@ impl RustyLeetApp {
                 div()
                     .id(id.clone())
                     .role(Role::Tab)
-                    .aria_label(format!("Jump to {label}"))
+                    .aria_label(format!("Jump to {full_title}"))
                     .aria_selected(active)
                     .h_flex()
                     .justify_center()
@@ -1419,6 +2128,8 @@ impl RustyLeetApp {
                                 tokens,
                                 &prose,
                                 format!("prose-{}-{block_index}", section.id),
+                                language,
+                                cx,
                             ));
                             block_index += 1;
                         }
@@ -1525,7 +2236,8 @@ impl RustyLeetApp {
                                             )),
                                     ),
                             );
-                        card = render_prose_markdown(tokens, &callout.body, &id, card);
+                        card =
+                            render_prose_markdown(tokens, &callout.body, &id, card, language, cx);
                         section_el = section_el.child(card);
                         block_index += 1;
                     }
@@ -1551,7 +2263,7 @@ impl RustyLeetApp {
                                     .text_color(rgb(tokens.ink))
                                     .child(text_label(format!("{id}-title"), proof.title.clone())),
                             );
-                        card = render_prose_markdown(tokens, &proof.body, &id, card);
+                        card = render_prose_markdown(tokens, &proof.body, &id, card, language, cx);
                         section_el = section_el.child(card);
                         block_index += 1;
                     }
@@ -2024,7 +2736,7 @@ impl RustyLeetApp {
             .aria_value(format!("Step {} of {}", step + 1, step_count))
             .relative()
             .flex_1()
-            .min_w(px(80.))
+            .min_w(px(36.))
             .h(px(18.))
             .flex()
             .items_center()
@@ -2096,7 +2808,7 @@ impl RustyLeetApp {
             .h_flex()
             .justify_center()
             .h(px(28.))
-            .px(px(10.))
+            .px(px(8.))
             .rounded(px(6.))
             .border_1()
             .border_color(rgb(tokens.control_border))
@@ -2115,10 +2827,7 @@ impl RustyLeetApp {
                 }
                 cx.notify();
             }))
-            .child(text_label(
-                "lesson-speed-label",
-                format!("Speed {}", format_speed(speed_value)),
-            ));
+            .child(text_label("lesson-speed-label", format_speed(speed_value)));
 
         let run_label = if matches!(session.run_state, RunState::Running) {
             "Running..."
@@ -2132,7 +2841,7 @@ impl RustyLeetApp {
             .h_flex()
             .justify_center()
             .h(px(28.))
-            .px(px(12.))
+            .px(px(10.))
             .rounded(px(6.))
             .border_1()
             .border_color(rgb(tokens.accent))
@@ -2151,10 +2860,8 @@ impl RustyLeetApp {
 
         let transport = div()
             .flex()
-            .flex_col()
             .flex_shrink_0()
-            .gap(px(8.))
-            .px(px(14.))
+            .px(px(10.))
             .py(px(8.))
             .border_t_1()
             .border_color(rgb(tokens.line))
@@ -2162,18 +2869,13 @@ impl RustyLeetApp {
             .child(
                 div()
                     .h_flex()
-                    .gap(px(8.))
+                    .items_center()
+                    .gap(px(6.))
                     .child(reset_button)
                     .child(prev_button)
                     .child(play_button)
                     .child(next_button)
-                    .child(scrubber),
-            )
-            .child(
-                div()
-                    .h_flex()
-                    .justify_between()
-                    .gap(px(8.))
+                    .child(scrubber)
                     .child(speed_button)
                     .child(run_button),
             );
@@ -2307,7 +3009,7 @@ mod tests {
                 doc,
                 trace: sample_trace(steps),
                 sources: BTreeMap::new(),
-                first_case: None,
+                cases: Vec::new(),
             },
             language: Language::Cpp20,
             step: 0,
@@ -2481,7 +3183,10 @@ mod tests {
                 },
                 ProseBlock::Paragraph("Use `left` and **right** pointers.".to_string()),
                 ProseBlock::Bullet(vec!["one".to_string(), "two".to_string()]),
-                ProseBlock::Code("let x = 1;\n## not a heading".to_string()),
+                ProseBlock::Code {
+                    lang: Some("rust".to_string()),
+                    code: "let x = 1;\n## not a heading".to_string(),
+                },
                 ProseBlock::Image {
                     alt: "Merge diagram".to_string(),
                     src: "figures/merge.svg".to_string(),
@@ -2512,9 +3217,159 @@ mod tests {
                     level: 2,
                     text: "Heading".to_string(),
                 },
-                ProseBlock::Code("code".to_string()),
+                ProseBlock::Code {
+                    lang: Some("text".to_string()),
+                    code: "code".to_string(),
+                },
             ]
         );
+    }
+
+    #[test]
+    fn markdown_groups_consecutive_language_blocks_with_labels() {
+        let input = "Intro:\n\nC++20:\n\n```cpp\nint a = 1;\n```\n\n**C17:**\n\n```c\nint b = 2;\n```\n\n### Python 3.12+\n\n```python\na = 3\n```\n\nJava:\n\n```java\nint d = 4;\n```\n\n```text\npseudocode\n```\n";
+        let blocks = build_markdown_blocks(input);
+        assert_eq!(blocks[0], ProseBlock::Paragraph("Intro:".to_string()));
+        assert_eq!(
+            blocks[1],
+            ProseBlock::CodeGroup {
+                tabs: vec![
+                    CodeTab {
+                        language: Language::Cpp20,
+                        code: "int a = 1;".to_string(),
+                    },
+                    CodeTab {
+                        language: Language::C17,
+                        code: "int b = 2;".to_string(),
+                    },
+                    CodeTab {
+                        language: Language::Python3,
+                        code: "a = 3".to_string(),
+                    },
+                    CodeTab {
+                        language: Language::Java,
+                        code: "int d = 4;".to_string(),
+                    },
+                ],
+            }
+        );
+        assert_eq!(
+            blocks[2],
+            ProseBlock::Code {
+                lang: Some("text".to_string()),
+                code: "pseudocode".to_string(),
+            }
+        );
+        assert_eq!(blocks.len(), 3);
+
+        let single = build_markdown_blocks("```cpp\nint only = 1;\n```\n");
+        assert_eq!(
+            single,
+            vec![ProseBlock::Code {
+                lang: Some("cpp".to_string()),
+                code: "int only = 1;".to_string(),
+            }]
+        );
+
+        let merge = include_str!("../../../../content/sorting/merge-sort.md");
+        assert!(build_markdown_blocks(merge).iter().any(|block| matches!(
+            block,
+            ProseBlock::CodeGroup { tabs }
+                if tabs.len() == 4
+                    && tabs.iter().any(|tab| tab.language == Language::Cpp20)
+                    && tabs.iter().any(|tab| tab.language == Language::C17)
+                    && tabs.iter().any(|tab| tab.language == Language::Python3)
+                    && tabs.iter().any(|tab| tab.language == Language::Java)
+        )));
+    }
+
+    #[test]
+    fn real_chapters_load_all_cases_and_group_code_tabs() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let paths = ContentPaths::new(root);
+        for slug in [
+            "foundations/big-o-constraints",
+            "foundations/memory-cache",
+            "sorting/merge-sort",
+        ] {
+            let session =
+                load_lesson_session(&paths, slug).unwrap_or_else(|err| panic!("{slug}: {err:#}"));
+            assert!(
+                !session.loaded.cases.is_empty(),
+                "{slug} should load all test cases"
+            );
+            let blocks: Vec<ProseBlock> = session
+                .loaded
+                .doc
+                .sections
+                .iter()
+                .flat_map(|section| section.blocks.iter())
+                .filter_map(|block| match block {
+                    Block::Markdown(text)
+                    | Block::Callout(dsa_content::CalloutBlock { body: text, .. }) => {
+                        Some(build_markdown_blocks(text))
+                    }
+                    _ => None,
+                })
+                .flatten()
+                .collect();
+            assert!(
+                blocks.iter().any(|block| matches!(
+                    block,
+                    ProseBlock::CodeGroup { tabs } if tabs.len() == 4
+                )),
+                "{slug} should contain a four-language code group"
+            );
+            if slug == "foundations/big-o-constraints" {
+                assert!(blocks.iter().any(|block| matches!(
+                    block,
+                    ProseBlock::Table { headers, .. }
+                        if headers.first().map(String::as_str) == Some("Loop shape")
+                )));
+            }
+        }
+    }
+
+    #[test]
+    fn selected_code_tab_falls_back_to_first_tab() {
+        let tabs = vec![
+            CodeTab {
+                language: Language::Cpp20,
+                code: "cpp".to_string(),
+            },
+            CodeTab {
+                language: Language::Java,
+                code: "java".to_string(),
+            },
+        ];
+        assert_eq!(selected_code_tab_index(&tabs, Language::Java), 1);
+        assert_eq!(selected_code_tab_index(&tabs, Language::Python3), 0);
+    }
+
+    #[test]
+    fn markdown_parses_gfm_table_from_big_o_lesson() {
+        let big_o = include_str!("../../../../content/foundations/big-o-constraints.md");
+        let blocks = build_markdown_blocks(big_o);
+        let table = blocks
+            .iter()
+            .find_map(|block| match block {
+                ProseBlock::Table { headers, rows } => Some((headers, rows)),
+                _ => None,
+            })
+            .expect("table block in big-o lesson");
+        assert_eq!(
+            table.0,
+            &vec![
+                "Loop shape".to_string(),
+                "Count".to_string(),
+                "At n = 1,000".to_string(),
+                "At n = 100,000".to_string(),
+            ]
+        );
+        assert_eq!(table.1.len(), 4);
+        assert_eq!(table.1[0][0], "single pass");
+        assert_eq!(table.1[0][1], "`n`");
+        assert_eq!(table.1[3][0], "nested pair loop");
     }
 
     #[test]
@@ -2632,6 +3487,109 @@ mod tests {
             parse_inline("plain **unclosed"),
             vec![InlineSpan::Text("plain **unclosed".to_string())]
         );
+        assert_eq!(
+            parse_inline("**Treating `log n` as base-sensitive.**"),
+            vec![
+                InlineSpan::Bold("Treating ".to_string()),
+                InlineSpan::BoldCode("log n".to_string()),
+                InlineSpan::Bold(" as base-sensitive.".to_string()),
+            ]
+        );
+        let rendered: String = parse_inline("**Treating `log n` as base-sensitive.**")
+            .into_iter()
+            .map(|span| match span {
+                InlineSpan::Text(value)
+                | InlineSpan::Code(value)
+                | InlineSpan::Bold(value)
+                | InlineSpan::BoldCode(value) => value,
+            })
+            .collect();
+        assert_eq!(rendered, "Treating log n as base-sensitive.");
+        assert!(!rendered.contains('`'));
+    }
+
+    #[test]
+    fn toc_display_label_shortens_colon_headings() {
+        assert_eq!(
+            toc_display_label("Brute Force: Checking Every Pair"),
+            "Brute Force"
+        );
+        assert_eq!(
+            toc_display_label("Why Merge Sort exists"),
+            "Why Merge Sort exists"
+        );
+        assert_eq!(toc_display_label(": leading"), ": leading");
+    }
+
+    #[test]
+    fn run_state_cases_finishes_all_cases_and_picks_nontrivial_featured() {
+        let mut session = sample_session(1);
+        let cases = vec![
+            dsa_content::TestCase {
+                name: "empty".to_string(),
+                stdin: "0\n".to_string(),
+                expected_stdout: "\n".to_string(),
+            },
+            dsa_content::TestCase {
+                name: "large".to_string(),
+                stdin: "5\n5 4 3 2 1\n".to_string(),
+                expected_stdout: "1 2 3 4 5\n".to_string(),
+            },
+        ];
+        let result = |name_stdout: &str, exit_code: i32| RunResult {
+            language: Language::Cpp20,
+            compiler: "g++".to_string(),
+            stdout: name_stdout.to_string(),
+            stderr: String::new(),
+            exit_code,
+            duration_ms: 4,
+        };
+        advance_run_state_cases(
+            &mut session,
+            Language::Cpp20,
+            &cases,
+            Ok(vec![result("\n", 0), result("1 2 3 4 5\n", 0)]),
+        );
+        match &session.run_state {
+            RunState::Done {
+                passed,
+                passed_count,
+                total_count,
+                cases,
+                ..
+            } => {
+                assert_eq!(*passed, Some(true));
+                assert_eq!(*passed_count, 2);
+                assert_eq!(*total_count, 2);
+                assert_eq!(cases.len(), 2);
+                let featured = select_featured_case(cases).unwrap();
+                assert_eq!(featured.name, "large");
+                assert_eq!(featured.stdin, "5\n5 4 3 2 1\n");
+                assert_eq!(featured.stdout, "1 2 3 4 5\n");
+                assert_eq!(featured.expected, "1 2 3 4 5\n");
+            }
+            other => panic!("expected Done, got {other:?}"),
+        }
+
+        advance_run_state_cases(
+            &mut session,
+            Language::Cpp20,
+            &cases,
+            Ok(vec![result("\n", 0), result("wrong\n", 0)]),
+        );
+        match &session.run_state {
+            RunState::Done {
+                passed,
+                passed_count,
+                total_count,
+                ..
+            } => {
+                assert_eq!(*passed, Some(false));
+                assert_eq!(*passed_count, 1);
+                assert_eq!(*total_count, 2);
+            }
+            other => panic!("expected Done, got {other:?}"),
+        }
     }
 
     #[test]
@@ -2698,7 +3656,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             dir.join("tests.json"),
-            r#"{"cases":[{"name":"basic","stdin":"2\n1\n","expected_stdout":"1 2\n"}]}"#,
+            r#"{"cases":[{"name":"basic","stdin":"2\n1\n","expected_stdout":"1 2\n"},{"name":"empty","stdin":"0\n","expected_stdout":"\n"}]}"#,
         )
         .unwrap();
         std::fs::write(dir.join("solution.cpp"), "// cpp").unwrap();
@@ -2728,12 +3686,19 @@ mod tests {
             Some("// java")
         );
         assert_eq!(
-            session.loaded.first_case,
-            Some(dsa_content::TestCase {
-                name: "basic".to_string(),
-                stdin: "2\n1\n".to_string(),
-                expected_stdout: "1 2\n".to_string(),
-            })
+            session.loaded.cases,
+            vec![
+                dsa_content::TestCase {
+                    name: "basic".to_string(),
+                    stdin: "2\n1\n".to_string(),
+                    expected_stdout: "1 2\n".to_string(),
+                },
+                dsa_content::TestCase {
+                    name: "empty".to_string(),
+                    stdin: "0\n".to_string(),
+                    expected_stdout: "\n".to_string(),
+                },
+            ]
         );
         assert_eq!(session.language, Language::Cpp20);
         assert_eq!(session.step, 0);

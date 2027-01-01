@@ -9,5 +9,5 @@ pub use errors::{Phase, RunnerError, parse_diagnostic_location};
 pub use probe::{ToolInfo, Toolchain, probe_toolchains, probe_with_path};
 pub use runner::{
     CompilerChoice, ExecLimits, Language, LanguageRunner, RunRequest, RunResult, run_snippet,
-    runner_for,
+    run_snippet_cases, runner_for,
 };

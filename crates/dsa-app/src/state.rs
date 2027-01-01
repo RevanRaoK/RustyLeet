@@ -168,7 +168,18 @@ pub struct LoadedLesson {
     pub doc: LessonDoc,
     pub trace: Trace,
     pub sources: BTreeMap<Language, String>,
-    pub first_case: Option<TestCase>,
+    pub cases: Vec<TestCase>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CaseRunResult {
+    pub name: String,
+    pub stdin: String,
+    pub expected: String,
+    pub stdout: String,
+    pub stderr: String,
+    pub exit_code: i32,
+    pub passed: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -190,6 +201,9 @@ pub enum RunState {
     Done {
         language: Language,
         passed: Option<bool>,
+        passed_count: usize,
+        total_count: usize,
+        cases: Vec<CaseRunResult>,
         stdout: String,
         stderr: String,
         compiler: String,

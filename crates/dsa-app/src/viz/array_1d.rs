@@ -156,6 +156,18 @@ fn tag_color(state: BarState, palette: &VizPalette) -> u32 {
     }
 }
 
+fn clamp_label_span(anchor_x: f32, anchor_w: f32, desired_w: f32) -> (f32, f32) {
+    let width = desired_w.clamp(0.0, CHART_WIDTH);
+    let centered = anchor_x + (anchor_w - width) / 2.0;
+    let max_left = (CHART_WIDTH - width).max(0.0);
+    (centered.clamp(0.0, max_left), width)
+}
+
+pub fn chip_width_for_label(label: &str, bar_w: f32) -> f32 {
+    let text_width = label.chars().count() as f32 * 7.5 + 16.0;
+    text_width.max(52.0).max(bar_w).clamp(0.0, CHART_WIDTH)
+}
+
 fn render_aux(aux: &[i64], palette: &VizPalette) -> Option<Div> {
     if aux.is_empty() {
         return None;
@@ -188,8 +200,7 @@ fn render_aux(aux: &[i64], palette: &VizPalette) -> Option<Div> {
             } else {
                 (base + geom.y + geom.h + 2.0).min(base + AUX_HEIGHT + 2.0)
             };
-            let label_w = geom.w.max(40.0);
-            let label_left = (geom.x + (geom.w - label_w) / 2.0).max(0.0);
+            let (label_left, label_w) = clamp_label_span(geom.x, geom.w, geom.w.max(40.0));
             plot = plot.child(
                 div()
                     .absolute()
@@ -301,8 +312,7 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
             } else {
                 (TOP_PAD + geom.y + geom.h + 2.0).min(TOP_PAD + CHART_HEIGHT + 2.0)
             };
-            let label_w = geom.w.max(44.0);
-            let label_left = (geom.x + (geom.w - label_w) / 2.0).max(0.0);
+            let (label_left, label_w) = clamp_label_span(geom.x, geom.w, geom.w.max(44.0));
             plot = plot.child(
                 div()
                     .absolute()
@@ -318,8 +328,7 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
             );
         }
         if show_labels || index % index_skip == 0 {
-            let label_w = geom.w.max(24.0);
-            let label_left = (geom.x + (geom.w - label_w) / 2.0).max(0.0);
+            let (label_left, label_w) = clamp_label_span(geom.x, geom.w, geom.w.max(24.0));
             plot = plot.child(
                 div()
                     .absolute()
@@ -343,8 +352,8 @@ pub fn render(step: &Array1DStep, tokens: &ThemeTokens) -> AnyElement {
                 ));
         if show_tag {
             let color = tag_color(cues.state, &palette);
-            let chip_w = 56.0_f32.max(geom.w);
-            let chip_left = (geom.x + (geom.w - chip_w) / 2.0).max(0.0);
+            let (chip_left, chip_w) =
+                clamp_label_span(geom.x, geom.w, chip_width_for_label(&label, geom.w));
             let mut chip = div()
                 .absolute()
                 .left(px(chip_left))
@@ -452,6 +461,38 @@ mod tests {
         assert_eq!(tiny, array_bars_layout(&many, 2.0, 100.0));
         assert!(tiny.iter().all(|b| b.x.is_finite() && b.y.is_finite()));
         assert!(tiny.last().unwrap().x + tiny.last().unwrap().w <= 2.01);
+    }
+
+    #[test]
+    fn long_marker_labels_stay_within_chart_bounds() {
+        let markers = BTreeMap::from([
+            ("quadratic".to_string(), 3usize),
+            ("sorted".to_string(), 0usize),
+        ]);
+        let s = step(vec![1, 2, 3, 4], vec![], Some([3, 0]), markers);
+        let cues = bar_cues(&s, 3);
+        let label = bar_label(&cues);
+        assert_eq!(label, "quadratic·cmp");
+
+        let geoms = array_bars_layout(&s.array, CHART_WIDTH, CHART_HEIGHT);
+        let last = geoms.last().expect("bar geometry");
+        let chip_w = chip_width_for_label(&label, last.w);
+        let (chip_left, chip_w) = clamp_label_span(last.x, last.w, chip_w);
+        assert!(chip_w >= label.chars().count() as f32 * 7.0);
+        assert!(chip_left >= 0.0);
+        assert!(chip_left + chip_w <= CHART_WIDTH + 0.01);
+
+        for desired in [last.w.max(44.0), last.w.max(24.0)] {
+            let (left, width) = clamp_label_span(last.x, last.w, desired);
+            assert!(left >= 0.0);
+            assert!(left + width <= CHART_WIDTH + 0.01);
+        }
+
+        let aux_geoms = array_bars_layout(&[1, 2, 3, 100], CHART_WIDTH, AUX_HEIGHT);
+        let aux_last = aux_geoms.last().expect("aux geometry");
+        let (left, width) = clamp_label_span(aux_last.x, aux_last.w, aux_last.w.max(40.0));
+        assert!(left >= 0.0);
+        assert!(left + width <= CHART_WIDTH + 0.01);
     }
 
     #[test]

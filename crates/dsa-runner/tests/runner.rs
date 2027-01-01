@@ -5,6 +5,7 @@ use std::time::Duration;
 
 use dsa_runner::{
     CompilerChoice, ExecLimits, Language, RunRequest, RunnerError, Toolchain, run_snippet,
+    run_snippet_cases,
 };
 
 static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
@@ -353,6 +354,51 @@ fn python3_nonzero_exit_returns_result() {
     let result = run(&req, &tc).expect("nonzero exit is still a RunResult");
     assert_eq!(result.exit_code, 3);
     assert_eq!(result.stdout, "partial\n");
+}
+
+#[test]
+fn run_cases_executes_every_input_and_returns_results_in_order() {
+    let tc = dsa_runner::probe_toolchains();
+    if tc.python3.is_none() && tc.uv.is_none() {
+        eprintln!(
+            "skip run_cases_executes_every_input_and_returns_results_in_order: no Python runner"
+        );
+        return;
+    }
+    let fix = Fixture::new(
+        "py",
+        "import sys\nline = sys.stdin.readline().strip()\nprint(f'got:{line}')\n",
+    );
+    let req = request(
+        Language::Python3,
+        &fix.source(),
+        "",
+        false,
+        CompilerChoice::Auto,
+    );
+    let inputs = vec![
+        "first\n".to_string(),
+        "second\n".to_string(),
+        "\n".to_string(),
+    ];
+    let results = smol::block_on(run_snippet_cases(
+        &req,
+        &inputs,
+        &tc,
+        &ExecLimits::default(),
+    ))
+    .expect("batch cases should run");
+    assert_eq!(results.len(), 3);
+    assert_eq!(results[0].stdout, "got:first\n");
+    assert_eq!(results[1].stdout, "got:second\n");
+    assert_eq!(results[2].stdout, "got:\n");
+    assert!(results.iter().all(|result| result.exit_code == 0));
+    assert!(
+        results
+            .iter()
+            .all(|result| result.language == Language::Python3)
+    );
+    assert!(!results[0].compiler.is_empty());
 }
 
 #[test]
