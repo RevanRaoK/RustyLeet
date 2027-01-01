@@ -31,8 +31,8 @@ use crate::theme::{
 };
 use crate::viz;
 
-// ~68ch at the 15px body size.
-const PROSE_MEASURE_PX: f32 = 68.0 * 8.25;
+// Symmetric 2rem horizontal margin inside the prose pane.
+const PROSE_MARGIN_X: f32 = 32.0;
 const SIDEBAR_DOCKED_WIDTH: f32 = 244.0;
 const SPLIT_HANDLE_WIDTH: f32 = 6.0;
 
@@ -876,10 +876,10 @@ fn render_prose_block(
     match block {
         ProseBlock::Heading { level, text } => {
             let size = match level {
-                1 => 24.0,
-                2 => 20.0,
-                3 => 16.0,
-                _ => 14.0,
+                1 => 26.0,
+                2 => 22.0,
+                3 => 18.0,
+                _ => 16.0,
             };
             div()
                 .id(id.clone())
@@ -895,7 +895,7 @@ fn render_prose_block(
                 .into_any_element()
         }
         ProseBlock::Paragraph(text) => render_inline_text(id, text, tokens, tokens.ink_secondary)
-            .text_size(px(15.))
+            .text_size(px(17.))
             .into_any_element(),
         ProseBlock::Bullet(items) => {
             let mut list = div().id(id.clone()).w_full().flex().flex_col().gap(px(4.));
@@ -910,7 +910,7 @@ fn render_prose_block(
                         .child(
                             div()
                                 .flex_shrink_0()
-                                .text_size(px(15.))
+                                .text_size(px(17.))
                                 .text_color(rgb(tokens.ink_muted))
                                 .child(text_label(format!("{id}-bullet-{index}"), "•")),
                         )
@@ -921,7 +921,7 @@ fn render_prose_block(
                                 tokens,
                                 tokens.ink_secondary,
                             )
-                            .text_size(px(15.))
+                            .text_size(px(17.))
                             .flex_1()
                             .min_w(px(0.)),
                         ),
@@ -942,8 +942,8 @@ fn render_prose_block(
                         .child(
                             div()
                                 .flex_shrink_0()
-                                .min_w(px(22.))
-                                .text_size(px(15.))
+                                .min_w(px(24.))
+                                .text_size(px(17.))
                                 .text_color(rgb(tokens.ink_muted))
                                 .child(text_label(format!("{id}-marker-{index}"), marker.clone())),
                         )
@@ -954,7 +954,7 @@ fn render_prose_block(
                                 tokens,
                                 tokens.ink_secondary,
                             )
-                            .text_size(px(15.))
+                            .text_size(px(17.))
                             .flex_1()
                             .min_w(px(0.)),
                         ),
@@ -974,7 +974,7 @@ fn render_prose_block(
             .p(px(10.))
             .font_family(FONT_MONO)
             .font_features(font_features())
-            .text_size(px(12.))
+            .text_size(px(14.))
             .text_color(rgb(tokens.ink))
             .child(text_label(format!("{id}-code"), code.clone()))
             .into_any_element(),
@@ -1077,7 +1077,7 @@ fn render_prose_block(
                         .p(px(10.))
                         .font_family(FONT_MONO)
                         .font_features(font_features())
-                        .text_size(px(12.))
+                        .text_size(px(14.))
                         .text_color(rgb(tokens.ink))
                         .child(text_label(format!("{id}-code"), active_code)),
                 )
@@ -1109,7 +1109,7 @@ fn render_prose_block(
                     .min_w(px(110.))
                     .px(px(10.))
                     .py(px(7.))
-                    .text_size(px(12.))
+                    .text_size(px(14.))
                     .text_color(rgb(tokens.ink));
                 if col + 1 < columns {
                     cell_el = cell_el.border_r_1().border_color(rgb(tokens.line));
@@ -1140,7 +1140,7 @@ fn render_prose_block(
                         .min_w(px(110.))
                         .px(px(10.))
                         .py(px(6.))
-                        .text_size(px(12.));
+                        .text_size(px(14.));
                     if col + 1 < columns {
                         cell_el = cell_el.border_r_1().border_color(rgb(tokens.line));
                     }
@@ -1885,7 +1885,7 @@ impl RustyLeetApp {
             .flex_shrink_0()
             .flex_col()
             .gap(px(6.))
-            .px(px(22.))
+            .px(px(PROSE_MARGIN_X))
             .pt(px(16.))
             .pb(px(10.))
             .child(
@@ -1898,7 +1898,7 @@ impl RustyLeetApp {
                         div()
                             .font_family(FONT_DISPLAY)
                             .font_weight(FontWeight::BOLD)
-                            .text_size(px(24.))
+                            .text_size(px(26.))
                             .text_color(rgb(tokens.ink))
                             .child(text_label("lesson-title", title)),
                     )
@@ -1955,7 +1955,7 @@ impl RustyLeetApp {
             )
             .child(
                 div()
-                    .text_size(px(13.))
+                    .text_size(px(15.))
                     .text_color(rgb(tokens.ink_secondary))
                     .child(text_label("lesson-summary", summary)),
             );
@@ -1967,7 +1967,7 @@ impl RustyLeetApp {
             .flex()
             .flex_row()
             .gap(px(6.))
-            .px(px(22.))
+            .px(px(PROSE_MARGIN_X))
             .py(px(8.));
         for (index, section) in visible_sections.iter().enumerate() {
             let active = active_toc.as_deref() == Some(section.id.as_str());
@@ -2047,7 +2047,8 @@ impl RustyLeetApp {
             .min_h(px(0.))
             .overflow_y_scroll()
             .track_scroll(&self.lesson_scroll)
-            .px(px(22.))
+            .w_full()
+            .px(px(PROSE_MARGIN_X))
             .py(px(18.))
             .gap(px(22.))
             .on_scroll(cx.listener(|this, _event: &ScrollEvent, window, cx| {
@@ -2074,7 +2075,6 @@ impl RustyLeetApp {
             let mut section_el = div()
                 .id(format!("lesson-section-{}", section.id))
                 .w_full()
-                .max_w(px(PROSE_MEASURE_PX))
                 .flex()
                 .flex_col()
                 .gap(px(10.));
@@ -2091,7 +2091,7 @@ impl RustyLeetApp {
                             div()
                                 .font_family(FONT_DISPLAY)
                                 .font_weight(FontWeight::BOLD)
-                                .text_size(px(20.))
+                                .text_size(px(22.))
                                 .text_color(rgb(tokens.ink))
                                 .child(text_label(
                                     format!("lesson-section-title-{}", section.id),
@@ -2168,7 +2168,7 @@ impl RustyLeetApp {
                                             div()
                                                 .font_family(FONT_SANS)
                                                 .font_weight(FontWeight::SEMIBOLD)
-                                                .text_size(px(13.))
+                                                .text_size(px(15.))
                                                 .text_color(rgb(tokens.ink))
                                                 .child(text_label(
                                                     format!("{id}-title"),
@@ -2193,7 +2193,7 @@ impl RustyLeetApp {
                                 )
                                 .child(
                                     div()
-                                        .text_size(px(12.))
+                                        .text_size(px(14.))
                                         .text_color(rgb(tokens.ink_muted))
                                         .child(text_label(format!("{id}-hint"), "Step in lab")),
                                 ),
@@ -2228,7 +2228,7 @@ impl RustyLeetApp {
                                         div()
                                             .font_family(FONT_SANS)
                                             .font_weight(FontWeight::SEMIBOLD)
-                                            .text_size(px(13.))
+                                            .text_size(px(15.))
                                             .text_color(rgb(tokens.ink))
                                             .child(text_label(
                                                 format!("{id}-title"),
@@ -2259,7 +2259,7 @@ impl RustyLeetApp {
                                 div()
                                     .font_family(FONT_SANS)
                                     .font_weight(FontWeight::SEMIBOLD)
-                                    .text_size(px(13.))
+                                    .text_size(px(15.))
                                     .text_color(rgb(tokens.ink))
                                     .child(text_label(format!("{id}-title"), proof.title.clone())),
                             );
