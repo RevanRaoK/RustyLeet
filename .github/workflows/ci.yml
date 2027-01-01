@@ -141,10 +141,13 @@ jobs:
           deb="$(ls dist/RustyLeet-*-x86_64.deb | head -n1)"
           rpm_file="$(ls dist/RustyLeet-*-x86_64.rpm | head -n1)"
           appimage="$(ls dist/RustyLeet-*-x86_64.AppImage | head -n1)"
-          dpkg-deb -c "$deb" | grep -q 'opt/rustyleet/RustyLeet'
-          dpkg-deb -c "$deb" | grep -q 'opt/rustyleet/content/curriculum.json'
-          rpm -qpl "$rpm_file" | grep -q '/opt/rustyleet/RustyLeet'
-          file "$appimage" | grep -q 'ELF'
+          deb_contents="$(dpkg-deb -c "$deb")"
+          grep -q 'opt/rustyleet/RustyLeet' <<< "$deb_contents"
+          grep -q 'opt/rustyleet/content/curriculum.json' <<< "$deb_contents"
+          rpm_contents="$(rpm -qpl "$rpm_file")"
+          grep -q '/opt/rustyleet/RustyLeet' <<< "$rpm_contents"
+          file_info="$(file "$appimage")"
+          grep -q 'ELF' <<< "$file_info"
 
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4

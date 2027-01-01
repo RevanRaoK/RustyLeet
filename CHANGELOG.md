@@ -19,6 +19,6 @@ Initial public release of **RustyLeet**, an offline-first native Rust desktop ap
 - **Cross-platform packaging and release automation** for Linux (`.AppImage`, `.deb`, `.rpm`), macOS (`aarch64` & `x86_64` `.dmg`), and Windows (`.msi`), with `SHA256SUMS.txt` generated on `v*` tag releases.
 
 ### Fixed
-- **Windows stdin delivery (`dsa-runner`):** flush and close `ChildStdin` explicitly via `stdin.close().await` so buffered bytes in `blocking::Unblock` are delivered to child processes before EOF.
+- **Windows stdin delivery & line endings (`dsa-runner`):** flush and close `ChildStdin` explicitly via `stdin.close().await` so buffered bytes in `blocking::Unblock` are delivered to child processes before EOF, and normalize `\r\n` to `\n` when decoding `stdout`/`stderr` in `RunResult`.
 - **Linux RPM packaging (`scripts/package_linux.sh`):** disable RPM debuginfo extraction (`debug_package`, `_enable_debug_packages`, `__debug_install_post`) so repackaging the prebuilt release binary does not fail when `eu-strip` is absent.
 - **macOS DMG naming & versioning (`scripts/package_macos.sh`):** derive version from `crates/dsa-app/Cargo.toml` for `Info.plist` and output architecture-specific filenames (`RustyLeet-<version>-<arch>.dmg`).

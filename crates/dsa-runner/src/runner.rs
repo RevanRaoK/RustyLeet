@@ -233,6 +233,10 @@ async fn compile(
     })
 }
 
+fn decode_output(bytes: &[u8]) -> String {
+    String::from_utf8_lossy(bytes).replace("\r\n", "\n")
+}
+
 async fn execute(
     program: PathBuf,
     args: Vec<String>,
@@ -254,8 +258,8 @@ async fn execute(
     Ok(RunResult {
         language: req.language,
         compiler,
-        stdout: String::from_utf8_lossy(&output.stdout).into_owned(),
-        stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+        stdout: decode_output(&output.stdout),
+        stderr: decode_output(&output.stderr),
         exit_code: output.exit_code,
         duration_ms: started.elapsed().as_millis(),
     })
