@@ -16,7 +16,7 @@ Initial public release of **RustyLeet**, an offline-first native Rust desktop ap
 - **Local code runner** probing `gcc`/`g++`, `clang`/`clang++`, `python3`/`uv`, and `javac`/`java` with a scoped temp directory, `2 s` timeout, and `64 KB` output cap (runs with local user permissions; not sandboxed).
 - **520-problem DSA Sheet** with validated free-first external practice links (`LeetCode` free → `GeeksforGeeks` → `Code360` / `NeetCode`).
 - **Local SQLite persistence** backing progress tracking, Solve Twice spaced-repetition queue (3-day / 14-day blind re-solves), month-wise activity heatmap, and Mistake Log.
-- **Cross-platform packaging and release automation** for Linux (`.AppImage`, `.deb`, `.rpm`), macOS (`aarch64` & `x86_64` `.dmg`), and Windows (`.msi`), with `SHA256SUMS.txt` generated on `v*` tag releases.
+- **Cross-platform native installers and release automation** for Debian/Ubuntu (`.deb`), Fedora/RHEL/openSUSE (`.rpm`), Arch-based Linux (`.pkg.tar.zst`), universal Linux (`.AppImage`), macOS (`aarch64` & `x86_64` `.dmg` with `/Applications` symlink + `.pkg` Installer), and Windows (`.msi`), with `SHA256SUMS.txt` generated on `v*` tag releases.
 
 ### Fixed
 - **Windows stdin delivery & line endings (`dsa-runner`):** flush and close `ChildStdin` explicitly via `stdin.close().await` so buffered bytes in `blocking::Unblock` are delivered to child processes before EOF, and normalize `\r\n` to `\n` when decoding `stdout`/`stderr` in `RunResult`.

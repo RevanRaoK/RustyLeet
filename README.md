@@ -48,7 +48,7 @@ RustyLeet/
 │   ├── brand/          # Hero app logo SVG (rustyleet-logo.svg) & monochrome mark
 │   └── fonts/          # Bundled offline OFL fonts (Bricolage Grotesque, IBM Plex Sans, JetBrains Mono)
 ├── mockups/            # Approved interactive HTML visual reference (Full Dota 2)
-├── scripts/            # verify_chapter.sh, verify_sheet.py, package_macos.sh, package_linux.sh
+├── scripts/            # verify_chapter.sh, verify_sheet.py, package_{linux,arch,macos}.sh
 ├── wix/                # WiX v3 template metadata for the Windows MSI (cargo-wix)
 └── docs/superpowers/   # Design specification
 ```
@@ -71,6 +71,19 @@ RustyLeet/
 > With the usual distro build packages installed (`libxkbcommon-x11-dev`, `libxkbcommon-dev`, `libwayland-dev`, `libxcb1-dev`, `pkg-config`), no `LIBRARY_PATH` workaround is needed.
 
 > **Execution boundary:** User code runs inside a scoped temporary directory with a `2 s` timeout and `64 KB` output cap, **with your local user permissions** (it is not VM/container sandboxed).
+
+## Installing Prebuilt Releases
+
+Download the installer for your platform from the [GitHub Releases](https://github.com/RevanRaoK/RustyLeet/releases) page:
+
+- **Debian / Ubuntu / Linux Mint / Pop!_OS (`.deb`):** `sudo apt install ./RustyLeet-<version>-x86_64.deb`
+- **Fedora / RHEL / openSUSE (`.rpm`):** `sudo dnf install ./RustyLeet-<version>-x86_64.rpm`
+- **Arch / EndeavourOS / Manjaro / CachyOS (`.pkg.tar.zst`):** `sudo pacman -U ./RustyLeet-<version>-x86_64.pkg.tar.zst`
+- **Universal Linux (`.AppImage`):** `chmod +x RustyLeet-<version>-x86_64.AppImage && ./RustyLeet-<version>-x86_64.AppImage`
+- **macOS (Apple Silicon `aarch64` / Intel `x86_64`):** run `RustyLeet-<version>-<arch>.pkg` to install straight into `/Applications`, or open `RustyLeet-<version>-<arch>.dmg` and drag `RustyLeet.app` onto `Applications` *(unsigned builds trigger Gatekeeper on first launch; allow via System Settings → Privacy & Security or `xattr -dr com.apple.quarantine /Applications/RustyLeet.app`)*.
+- **Windows (`.msi`):** run `RustyLeet-<version>-x86_64.msi` *(unsigned builds may show SmartScreen; click More info → Run anyway)*.
+
+Verify downloads against `SHA256SUMS.txt`.
 
 ## Running Locally
 
@@ -100,9 +113,10 @@ python3 scripts/verify_sheet.py                # schema + live URL check
 The GitHub Actions matrix in `.github/workflows/ci.yml` has three jobs:
 
 - **Ubuntu:** installs GCC, Clang with ASan/UBSan runtime, Python 3, JDK, Xvfb, and Mesa `lavapipe`; runs `cargo fmt --check`, Clippy, workspace tests, `scripts/verify_chapter.sh` for every chapter in `content/curriculum.json` (both GCC and Clang, including sanitizer debug passes), the online `verify_sheet.py`, and a headless `dsa-app --smoke` run under Xvfb with `VK_ICD_FILENAMES` pointing at the lavapipe ICD. It then builds the release app, runs `scripts/package_linux.sh` to produce `.AppImage`, `.deb`, and `.rpm` artifacts under `dist/` (each bundling the binary beside `content/`, `snippets/`, `sheet/`, `assets/`, and `icons/`), verifies their contents, and uploads them as workflow artifacts.
-- **macOS:** builds for `aarch64-apple-darwin` and `x86_64-apple-darwin`, runs `cargo test --workspace`, runs `scripts/package_macos.sh <target>` to assemble `dist/RustyLeet.app` (manual bundle with bundled data dirs in `Contents/Resources`, optional `AppIcon.icns` generated only when conversion tools exist) and `dist/RustyLeet-<version>-<arch>.dmg` via `hdiutil`, mounts and verifies the DMG contents, and uploads it as a workflow artifact.
+- **Arch Linux:** builds natively inside `archlinux:base-devel` with Rust `1.101.0`, runs `scripts/package_arch.sh` (`makepkg`) to produce `dist/RustyLeet-<version>-x86_64.pkg.tar.zst`, verifies the archive contents, installs it with `pacman -U`, checks `ldd /opt/rustyleet/RustyLeet` for missing shared libraries, and uploads it as a workflow artifact.
+- **macOS:** builds for `aarch64-apple-darwin` and `x86_64-apple-darwin`, runs `cargo test --workspace`, runs `scripts/package_macos.sh <target>` to assemble `dist/RustyLeet.app` (manual bundle with bundled data dirs in `Contents/Resources`, optional `AppIcon.icns` generated only when conversion tools exist), `dist/RustyLeet-<version>-<arch>.dmg` (with an `/Applications` symlink), and a non-relocatable `dist/RustyLeet-<version>-<arch>.pkg` installer via `pkgbuild`, verifies both, and uploads them as workflow artifacts.
 - **Windows:** runs `cargo fmt --check`, Clippy, workspace tests, `python scripts/verify_sheet.py --offline`, builds the release binary, harvests the data folders with `heat.exe`, builds a WiX v3 MSI via `cargo-wix` using `wix/main.wxs` (installs `RustyLeet.exe` plus `content`, `snippets`, `sheet`, `assets`, `icons` beside it), and uploads `dist/RustyLeet-<version>-<arch>.msi`.
-- **Release (on `v*` tags):** waits for Ubuntu, both macOS targets, and Windows to pass, verifies the tag matches `crates/dsa-app/Cargo.toml`, generates `SHA256SUMS.txt`, and publishes a GitHub Release with all 6 installers and checksums attached.
+- **Release (on `v*` tags):** waits for Ubuntu, Arch Linux, both macOS targets, and Windows to pass, verifies the tag matches `crates/dsa-app/Cargo.toml`, generates `SHA256SUMS.txt`, and publishes (or updates with `--clobber`) the GitHub Release with all 9 installers and checksums attached.
 
 Local Linux CI-style smoke check:
 

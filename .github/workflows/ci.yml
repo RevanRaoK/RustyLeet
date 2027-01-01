@@ -159,6 +159,68 @@ jobs:
             dist/RustyLeet-*.rpm
           if-no-files-found: error
 
+  arch:
+    name: Arch Linux (pkg.tar.zst)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install Arch dependencies
+        run: |
+          set -euo pipefail
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed \
+            rustup gcc pkgconf libxkbcommon libxkbcommon-x11 libxcb \
+            fontconfig vulkan-icd-loader wayland zstd tar file git desktop-file-utils
+          rustup toolchain install 1.101.0 --profile minimal
+          rustup default 1.101.0
+
+      - uses: actions/checkout@v4
+
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: arch-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Build release app
+        run: cargo build --release -p dsa-app
+
+      - name: Package Arch pacman artifact
+        run: |
+          set -euo pipefail
+          useradd -m builder
+          OUT_DIR="$(mktemp -d /tmp/rustyleet-arch-out-XXXXXX)"
+          chown builder:builder "$OUT_DIR"
+          su -s /bin/bash builder -c "DIST_DIR='$OUT_DIR' bash '$GITHUB_WORKSPACE/scripts/package_arch.sh'"
+          mkdir -p dist
+          cp "$OUT_DIR"/RustyLeet-*.pkg.tar.zst dist/
+          rm -rf "$OUT_DIR"
+
+      - name: Verify Arch package
+        run: |
+          set -euo pipefail
+          pkg="$(ls dist/RustyLeet-*-x86_64.pkg.tar.zst | head -n1)"
+          ls -lh "$pkg"
+          pkg_contents="$(pacman -Qlp "$pkg")"
+          grep -q '/opt/rustyleet/RustyLeet' <<< "$pkg_contents"
+          grep -q '/opt/rustyleet/content/curriculum.json' <<< "$pkg_contents"
+          grep -q '/usr/bin/rustyleet' <<< "$pkg_contents"
+          grep -q '/usr/share/applications/rustyleet.desktop' <<< "$pkg_contents"
+          pacman -U --noconfirm "$pkg"
+          ldd_out="$(ldd /opt/rustyleet/RustyLeet)"
+          echo "$ldd_out"
+          ! grep -q 'not found' <<< "$ldd_out"
+
+      - name: Upload Arch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustyleet-arch-x86_64
+          path: dist/RustyLeet-*.pkg.tar.zst
+          if-no-files-found: error
+
   macos:
     name: macOS (${{ matrix.target }})
     runs-on: macos-latest
@@ -194,12 +256,13 @@ jobs:
       - name: Package app bundle and DMG
         run: scripts/package_macos.sh "${{ matrix.target }}"
 
-      - name: Verify DMG contents
+      - name: Verify DMG and PKG contents
         run: |
           set -euo pipefail
           dmg="$(ls dist/RustyLeet-*.dmg | head -n1)"
-          if [ -z "$dmg" ]; then
-            echo "::error::no DMG found under dist/"
+          pkg="$(ls dist/RustyLeet-*.pkg | head -n1)"
+          if [ -z "$dmg" ] || [ -z "$pkg" ]; then
+            echo "::error::missing DMG or PKG under dist/"
             exit 1
           fi
           MP="$(mktemp -d "$RUNNER_TEMP/rustyleet-mnt-XXXXXX")"
@@ -210,6 +273,7 @@ jobs:
           trap cleanup EXIT
           hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$MP"
           APP="$MP/RustyLeet.app"
+          test -L "$MP/Applications"
           test -x "$APP/Contents/MacOS/RustyLeet"
           test -f "$APP/Contents/Resources/content/curriculum.json"
           test -d "$APP/Contents/Resources/snippets"
@@ -217,13 +281,18 @@ jobs:
           test -d "$APP/Contents/Resources/assets"
           test -d "$APP/Contents/Resources/icons/svg"
           test -n "$(find "$APP/Contents/Resources/snippets" -name tests.json -print -quit)"
-          echo "DMG verified with bundled resources: $dmg"
+          pkg_files="$(pkgutil --payload-files "$pkg")"
+          grep -q 'RustyLeet.app/Contents/MacOS/RustyLeet' <<< "$pkg_files"
+          grep -q 'RustyLeet.app/Contents/Resources/content/curriculum.json' <<< "$pkg_files"
+          echo "DMG and PKG verified with bundled resources: $dmg, $pkg"
 
-      - name: Upload macOS DMG artifact
+      - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
           name: rustyleet-macos-${{ matrix.target }}
-          path: dist/RustyLeet-*.dmg
+          path: |
+            dist/RustyLeet-*.dmg
+            dist/RustyLeet-*.pkg
           if-no-files-found: error
 
   windows:
@@ -388,6 +457,7 @@ jobs:
     name: Publish GitHub Release
     needs:
       - ubuntu
+      - arch
       - macos
       - windows
     if: startsWith(github.ref, 'refs/tags/v')
@@ -417,8 +487,11 @@ jobs:
             "RustyLeet-${VERSION}-x86_64.AppImage" \
             "RustyLeet-${VERSION}-x86_64.deb" \
             "RustyLeet-${VERSION}-x86_64.rpm" \
+            "RustyLeet-${VERSION}-x86_64.pkg.tar.zst" \
             "RustyLeet-${VERSION}-aarch64.dmg" \
+            "RustyLeet-${VERSION}-aarch64.pkg" \
             "RustyLeet-${VERSION}-x86_64.dmg" \
+            "RustyLeet-${VERSION}-x86_64.pkg" \
             "RustyLeet-${VERSION}-x86_64.msi"; do
             if [ ! -s "release-assets/$file" ]; then
               echo "::error::missing expected release asset: $file"
@@ -443,7 +516,12 @@ jobs:
               found { print }
             ' CHANGELOG.md > "$NOTES"
           fi
-          if [ -s "$NOTES" ]; then
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -s "$NOTES" ]; then
+              gh release edit "$TAG" --title "RustyLeet $TAG" --notes-file "$NOTES" --latest
+            fi
+            gh release upload "$TAG" --clobber release-assets/*
+          elif [ -s "$NOTES" ]; then
             gh release create "$TAG" \
               --verify-tag \
               --title "RustyLeet $TAG" \

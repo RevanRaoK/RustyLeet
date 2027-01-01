@@ -40,6 +40,7 @@ CONTENTS="$APP/Contents"
 MACOS_DIR="$CONTENTS/MacOS"
 RESOURCES="$CONTENTS/Resources"
 DMG="dist/RustyLeet-$VERSION-$ARCH.dmg"
+PKG="dist/RustyLeet-$VERSION-$ARCH.pkg"
 
 rm -rf "$APP"
 mkdir -p "$MACOS_DIR" "$RESOURCES"
@@ -142,8 +143,42 @@ for required in \
   fi
 done
 
+DMG_STAGE="$TMP_DIR/dmg-stage"
+mkdir -p "$DMG_STAGE"
+ditto "$APP" "$DMG_STAGE/RustyLeet.app"
+ln -s /Applications "$DMG_STAGE/Applications"
+
 rm -f "$DMG"
-hdiutil create -volname RustyLeet -srcfolder "$APP" -ov -format UDZO "$DMG"
+hdiutil create -volname RustyLeet -srcfolder "$DMG_STAGE" -ov -format UDZO "$DMG"
+
+# Build a native macOS Installer .pkg targeting /Applications/RustyLeet.app.
+PKG_ROOT="$TMP_DIR/pkg-root"
+mkdir -p "$PKG_ROOT"
+ditto "$APP" "$PKG_ROOT/RustyLeet.app"
+COMPONENT_PLIST="$TMP_DIR/component.plist"
+pkgbuild --analyze --root "$PKG_ROOT" "$COMPONENT_PLIST"
+python3 - "$COMPONENT_PLIST" <<'PY'
+import plistlib
+import sys
+
+path = sys.argv[1]
+with open(path, "rb") as handle:
+    components = plistlib.load(handle)
+for item in components:
+    item["BundleIsRelocatable"] = False
+with open(path, "wb") as handle:
+    plistlib.dump(components, handle)
+PY
+
+rm -f "$PKG"
+pkgbuild \
+  --root "$PKG_ROOT" \
+  --component-plist "$COMPONENT_PLIST" \
+  --install-location /Applications \
+  --identifier dev.rustyleet.app \
+  --version "$VERSION" \
+  "$PKG"
 
 echo "package_macos: app bundle: $ROOT/$APP"
 echo "package_macos: dmg: $ROOT/$DMG"
+echo "package_macos: pkg: $ROOT/$PKG"
